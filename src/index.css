@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme{
+    --color-primary: #f4f4f4;
+    --color-secondary: #30364F;
+    --color-accent: #3e32b6;
+}
+
+:root {
+  --font-primary: 'Inter', sans-serif;
+  --font-secondary: 'Roboto', sans-serif;
+}
+
+button, input {
+  font-family: var(--font-primary);
+}
+
+h1, h2, h3, h4, h5, h6, p, span  {
+  font-family: var(--font-secondary);
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3e9dc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0e2f3d;
+  border-radius: 4px;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0e2f3d #f3e9dc;
+}
+
+input::placeholder {
+ color: #9aa5b1;
+}
+
+.admin-sidebar-bg {
+ background-image: linear-gradient(to bottom, #0d1228, #0d1228, #0d1328, #0d1327, #0d1327);
+}
