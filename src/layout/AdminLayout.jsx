@@ -3,13 +3,16 @@ import AdminSidebar from "../pages/AdminSidebar.jsx";
 
 const AdminLayout = () => {
   return (
-    <div>
+    <div className="flex">
       <AdminSidebar />
-      <div className="bg-[#090f1b] min-h-screen w-full pl-[200px]">
+      <div className="w-full lg:w-[calc(100%-250px)] min-h-screen lg:ml-[250px] bg-[#050a16] p-4">
         <Outlet />
       </div>
     </div>
   );
+}
+{
+  /*bg-[#090f1b] */
 }
 
 export default AdminLayout

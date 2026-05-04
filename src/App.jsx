@@ -9,6 +9,10 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import HomePage from "./pages/HomePage";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
+import AdminAddProductPage from "./pages/Admin/AdminAddProductPage.jsx";
+import AdminOrderPage from "./pages/Admin/AdminOrderPage.jsx";
+import AdminEditProductPage from "./pages/Admin/AdminEditProductPage.jsx";
+import AdminProductPage from "./pages/Admin/AdminProductPage.jsx";
 
 function App() {
  
@@ -26,6 +30,10 @@ function App() {
           {/* Admin Layout */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="products" element={<AdminProductPage />} />
+            <Route path="add-product" element={<AdminAddProductPage />} />
+            <Route path="orders" element={<AdminOrderPage />} />
+            <Route path="products/edit/:id" element={<AdminEditProductPage />} />
           </Route>
 
           {/* Main Layout */}

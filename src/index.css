@@ -11,12 +11,23 @@
   --font-secondary: 'Roboto', sans-serif;
 }
 
-button, input {
+button, input, table {
   font-family: var(--font-primary);
 }
 
 h1, h2, h3, h4, h5, h6, p, span  {
   font-family: var(--font-secondary);
+}
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  font-weight: 600;
+}
+
+td {
+  font-weight: 400;
 }
 
 /* Chrome, Edge, Safari */
@@ -45,4 +56,18 @@ input::placeholder {
 
 .admin-sidebar-bg {
  background-image: linear-gradient(to bottom, #0d1228, #0d1228, #0d1328, #0d1327, #0d1327);
+}
+.admin-page-header {
+ background-image: linear-gradient(to right, #272999, #2c2999, #302899, #332898, #372798, #3b2698, #3f2699, #432599, #49249a, #4f249b, #55239c, #5a229d);
+}
+
+.admin-product-bt-bg{
+  background-image: linear-gradient(to right bottom, #4d3fe7, #4944e8, #4649e8, #424de9, #3f51e9);
+}
+
+.main-header-bg{
+  background-image: linear-gradient(to right, #060d1d, #060d1d, #060d1c, #060c1c, #060c1c);
+}
+.main-footer-bt-sub-bg{
+  background-image: linear-gradient(to right, #4a39bf, #4c3ac2, #4e3bc5, #503dc9, #523ecc);
 }
