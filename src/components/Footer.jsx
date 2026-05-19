@@ -132,11 +132,11 @@ const Footer = () => {
       </div>
 
       {/* FLOAT BUTTONS */}
-      <div className="fixed bottom-6 left-6 bg-green-500 text-white p-4 rounded-full shadow-lg ">
+      <div className="fixed bottom-6 left-6 bg-green-500 text-white p-4 rounded-full shadow-lg z-13">
         <FaWhatsapp size={20} />
       </div>
 
-      <div className="fixed bottom-6 right-6 bg-[#43219f] text-white p-3 rounded-full ">
+      <div className="fixed bottom-6 right-6 bg-[#43219f] text-white p-3 rounded-full z-13">
         ↑
       </div>
     </div>

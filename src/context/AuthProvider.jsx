@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const response = await api.post("/auth/login", { email, password });
-      const { accessToken, user } = response.data.data.data;
+      const { accessToken, user } = response.data.data;
       setAccessToken(accessToken);
       setUser(user);
       return response;
@@ -23,10 +23,10 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const googleLogin = async (credential) => {
+  const googleLog = async (credential) => {
     setLoading(true);
     try {
-      const response = await api.post("/auth/google", {
+      const response = await api.post("/auth/googleLogin", {
         access_token: credential,
       });
       const { accessToken, user } = response.data.data;
@@ -63,7 +63,6 @@ export const AuthProvider = ({ children }) => {
       } catch {
         clearAccessToken();
         setUser(null);
-        // window.location.href = "/login"; // Redirect to login on failure
       } finally {
         setLoading(false);
       }
@@ -72,7 +71,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, login, googleLogin, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, googleLog, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

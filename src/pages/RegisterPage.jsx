@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../utils/api.js";
 import { GoogleLogin } from "@react-oauth/google";
-import { useAuthContext } from "../context/useAuthContext.js";
+
 
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
@@ -17,7 +17,7 @@ const RegisterPage = () => {
   });
 
   const navigate = useNavigate();
-  const { googleLogin } = useAuthContext();
+
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -53,20 +53,7 @@ const RegisterPage = () => {
     }
   };
 
-  const handleGoogleSuccess = async (credentialResponse) => {
-    try {
-      await googleLogin(credentialResponse.credential);
-      toast.success("Google registration successful! Redirecting...");
-      navigate("/user/dashboard");
-    } catch (error) {
-      console.error("Google registration failed:", error);
-      toast.error("Google registration failed. Please try again.");
-    }
-  };
-
-  const handleGoogleError = () => {
-    toast.error("Google registration failed. Please try again.");
-  };
+  
 
   return (
     <div className="w-full h-screen flex justify-center items-center bg-[url('/login-image-bg-1.png')] bg-cover bg-center">
@@ -115,16 +102,7 @@ const RegisterPage = () => {
           >
             Sign up
           </button>
-          <div className="w-3/4 mt-4 flex justify-center">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={handleGoogleError}
-              useOneTap={false}
-              theme="outline"
-              size="large"
-              use_fedcm_for_prompt={false}
-            />
-          </div>
+         
 
           <p className=" w-3/4 text-sm text-center text-white mt-6 mb-6">
             Already have an account?{" "}

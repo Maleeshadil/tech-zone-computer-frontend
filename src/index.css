@@ -6,9 +6,10 @@
     --color-accent: #3e32b6;
 }
 
+
 :root {
-  --font-primary: 'Inter', sans-serif;
-  --font-secondary: 'Roboto', sans-serif;
+  --font-primary: "Inter", sans-serif;
+  --font-secondary: "Cormorant Garamond", serif;
 }
 
 button, input, table {
@@ -70,4 +71,13 @@ input::placeholder {
 }
 .main-footer-bt-sub-bg{
   background-image: linear-gradient(to right, #4a39bf, #4c3ac2, #4e3bc5, #503dc9, #523ecc);
+}
+.home-header-section-h1{
+  background-image: linear-gradient(to right, #7047db, #664bdd, #5c4edf, #5051e1, #4354e2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.home-shop-now-btn-bg{
+background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, #3b49c6);
 }

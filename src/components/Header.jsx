@@ -6,7 +6,7 @@ import { LuPanelRightClose } from "react-icons/lu";
 
 const Header = () => {
   return (
-    <div className="w-full top-0 h-[70px] main-header-bg relative lg:flex items-center justify-center shrink-0">
+    <div className="w-full top-0 h-[70px] main-header-bg relative lg:flex items-center justify-center shrink-0 border-b-2 border-white/10">
       {/* Mobile Menu Icon */}
       {/* <GiHamburgerMenu
         onClick={() => {

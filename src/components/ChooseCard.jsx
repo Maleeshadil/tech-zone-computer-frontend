@@ -1,0 +1,77 @@
+import { GrDocumentPerformance } from "react-icons/gr";
+import { VscWorkspaceTrusted } from "react-icons/vsc";
+import { CiDeliveryTruck } from "react-icons/ci";
+import { IoPricetagOutline } from "react-icons/io5";
+
+const features = [
+  {
+    icon: <GrDocumentPerformance size={22} />,
+    title: "High Performance",
+    description:
+      "Powerful performance for gaming, streaming & professional work.",
+  },
+  {
+    icon: <VscWorkspaceTrusted size={22} />,
+    title: "Trusted Brands",
+    description:
+      "We partner with top global brands to ensure the best quality.",
+  },
+  {
+    icon: <CiDeliveryTruck size={22} />,
+    title: "Fast Delivery",
+    description: "Islandwide delivery with safe & secure packaging guaranteed.",
+  },
+  {
+    icon: <IoPricetagOutline size={22} />,
+    title: "Best Prices",
+    description:
+      "Competitive prices with regular discounts and special offers.",
+  },
+];
+
+const ChooseCard = () => {
+  return (
+    <section className="bg-[#0b1220] py-16">
+      <div className="max-w-6xl mx-auto px-4 text-center">
+        {/* Heading */}
+        <h2 className="text-2xl md:text-3xl font-bold text-white">
+          Why Choose <span className="home-header-section-h1">Tech Zone?</span>
+        </h2>
+        <p className="text-gray-400 mt-2 mb-10 leading-tight">
+          We provide the best experience for gamers & professionals
+        </p>
+
+        {/* Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="w-full max-w-[280px] mx-auto h-auto min-h-[230px] p-6 rounded-2xl 
+              bg-gradient-to-b from-[#0f172a] to-[#0b1220] 
+              border border-white/10 
+              flex flex-col items-center justify-center text-center
+              hover:scale-105 hover:border-[#6c63ff]/40 transition duration-300"
+            >
+              {/* Icon circle */}
+              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#3a2386] mb-4 text-[#c3bedd]">
+                {feature.icon}
+              </div>
+
+              {/* Title */}
+              <h3 className="text-white font-semibold text-base md:text-lg mb-2">
+                {feature.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ChooseCard;

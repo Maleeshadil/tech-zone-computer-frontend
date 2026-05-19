@@ -6,12 +6,11 @@ import { AuthProvider } from "./context/AuthProvider.jsx";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { Toaster } from "react-hot-toast";
 
-const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <GoogleOAuthProvider clientId={googleClientId}>
-      <Toaster position="top-right"  />
+    <GoogleOAuthProvider clientId="539867632881-2ua1mch3j0omo4jlau0maf8qg26unlq1.apps.googleusercontent.com">
+      <Toaster position="top-right" />
       <AuthProvider>
         <App />
       </AuthProvider>
