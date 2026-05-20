@@ -4,21 +4,24 @@
     --color-primary: #f4f4f4;
     --color-secondary: #30364F;
     --color-accent: #3e32b6;
+    
+    --font-cormorant: "Cormorant Garamond", serif;
+    --font-inter: "Inter", sans-serif;
 }
 
 
-:root {
+/* :root {
   --font-primary: "Inter", sans-serif;
   --font-secondary: "Cormorant Garamond", serif;
-}
+} */
 
-button, input, table {
+/* button, input, table {
   font-family: var(--font-primary);
 }
 
 h1, h2, h3, h4, h5, h6, p, span  {
   font-family: var(--font-secondary);
-}
+} */
 .numeric {
   font-variant-numeric: tabular-nums;
 }
@@ -80,4 +83,8 @@ input::placeholder {
 }
 .home-shop-now-btn-bg{
 background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, #3b49c6);
+}
+
+.register-icon-bg{
+  background-image: linear-gradient(to right, #5028cf, #4432cd, #3839cb, #2c3fc8, #2044c4);
 }
