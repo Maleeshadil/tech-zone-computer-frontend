@@ -13,6 +13,8 @@ import AdminAddProductPage from "./pages/Admin/AdminAddProductPage.jsx";
 import AdminOrderPage from "./pages/Admin/AdminOrderPage.jsx";
 import AdminEditProductPage from "./pages/Admin/AdminEditProductPage.jsx";
 import AdminProductPage from "./pages/Admin/AdminProductPage.jsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
+import TermsAndCondition from "./pages/TermsAndCondition.jsx";
 
 function App() {
  
@@ -39,7 +41,8 @@ function App() {
           {/* Main Layout */}
           <Route element={<RootLayout />}>
             <Route path="/" element={<HomePage />} />
-            {/* <Route path="/dashboard" element={<Dashboard />} /> */}
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-and-conditions" element={<TermsAndCondition />} />
           </Route>
         </Routes>
       </Router>

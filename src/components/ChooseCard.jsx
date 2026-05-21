@@ -32,21 +32,21 @@ const features = [
 const ChooseCard = () => {
   return (
     <section className="bg-[#0b1220] py-16">
-      <div className="max-w-6xl mx-auto px-4 text-center">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
         {/* Heading */}
-        <h2 className="text-2xl md:text-3xl font-bold text-white">
+        <h2 className="text-3xl md:text-4xl font-bold text-white font-cormorant">
           Why Choose <span className="home-header-section-h1">Tech Zone?</span>
         </h2>
-        <p className="text-gray-400 mt-2 mb-10 leading-tight">
+        <p className="text-gray-400 mt-2 mb-10 text-base font-inter leading-relaxed">
           We provide the best experience for gamers & professionals
         </p>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 justify-items-center">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="w-full max-w-[280px] mx-auto h-auto min-h-[230px] p-6 rounded-2xl 
+              className="w-full min-h-[250px] mx-auto p-6 rounded-2xl 
               bg-gradient-to-b from-[#0f172a] to-[#0b1220] 
               border border-white/10 
               flex flex-col items-center justify-center text-center
@@ -58,12 +58,12 @@ const ChooseCard = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-white font-semibold text-base md:text-lg mb-2">
+              <h3 className="text-white font-semibold lg:text-base text-lg font-cormorant md:text-lg mb-2">
                 {feature.title}
               </h3>
 
               {/* Description */}
-              <p className="text-gray-400 text-xs md:text-sm leading-relaxed">
+              <p className="text-gray-400 text-[14px] md:text-s font-inter leading-relaxed">
                 {feature.description}
               </p>
             </div>

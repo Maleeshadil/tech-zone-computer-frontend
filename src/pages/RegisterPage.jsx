@@ -390,11 +390,17 @@ const RegisterPage = () => {
             />
             <p className="text-white text-sm">
               By signing up, you agree to our{" "}
-              <Link to="/terms" className="text-blue-500 hover:underline">
+              <Link
+                to="/terms-and-conditions"
+                className="text-blue-500 hover:underline"
+              >
                 Terms of Service
               </Link>{" "}
               and{" "}
-              <Link to="/privacy" className="text-blue-500 hover:underline">
+              <Link
+                to="/privacy-policy"
+                className="text-blue-500 hover:underline"
+              >
                 Privacy Policy
               </Link>
             </p>

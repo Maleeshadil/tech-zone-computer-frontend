@@ -7,7 +7,7 @@ import { NavLink } from "react-router-dom";
 
 const BottomNav = () => {
   return (
-    <div className="flex lg:hidden w-full fixed bottom-0 h-[80px] p-2 justify-evenly items-center bg-[#0e1629] z-11 rounded-tr-lg rounded-tl-lg shadow-2xl">
+    <div className="flex lg:hidden w-full fixed bottom-0 h-[80px] p-2  justify-evenly items-center bg-[#0e1629] z-11 rounded-tr-lg rounded-tl-lg shadow-2xl">
       <NavLink
         to="/"
         className={({ isActive }) =>
@@ -21,7 +21,7 @@ const BottomNav = () => {
             >
               <GoHome />
             </div>
-            <span className="text-sm tracking-wider">Home</span>
+            <span className="text-sm tracking-wider font-inter ">Home</span>
           </>
         )}
       </NavLink>
@@ -36,9 +36,9 @@ const BottomNav = () => {
             <div
               className={`text-2xl p-3 ${isActive ? "bg-[#6636e5]/10 rounded-full" : ""}`}
             >
-                <PiShoppingBagLight />
+              <PiShoppingBagLight />
             </div>
-            <span className="text-sm tracking-wider">Shop</span>
+            <span className="text-sm tracking-wider font-inter">Shop</span>
           </>
         )}
       </NavLink>
@@ -49,12 +49,12 @@ const BottomNav = () => {
         <div className="text-2xl p-3 bg-[#111d39] rounded-full shadow-lg ">
           <CiSearch />
         </div>
-        <span className="text-sm tracking-wider">Search</span>
+        <span className="text-sm tracking-wider font-inter">Search</span>
       </NavLink>
       <NavLink
         to="/cart"
         className={({ isActive }) =>
-          `flex flex-col items-center justify-center gap-1 ${isActive ? "text-[#6636e5]" : "text-[#cbcac8] hover:text-[#6636e5]"}`
+          `relative flex flex-col items-center justify-center gap-1 ${isActive ? "text-[#6636e5]" : "text-[#cbcac8] hover:text-[#6636e5]"}`
         }
       >
         {({ isActive }) => (
@@ -64,7 +64,10 @@ const BottomNav = () => {
             >
               <CiShoppingCart />
             </div>
-            <span className="text-sm tracking-wider">Cart</span>
+            <span className="text-sm tracking-wider font-inter">Cart</span>
+            <span className="absolute top-2 right-1 bg-[#6636e5] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+              0
+            </span>
           </>
         )}
       </NavLink>
@@ -81,7 +84,7 @@ const BottomNav = () => {
             >
               <CiUser />
             </div>
-            <span className="text-sm tracking-wider">Login</span>
+            <span className="text-[12px] tracking-wider font-inter">Login</span>
           </>
         )}
       </NavLink>

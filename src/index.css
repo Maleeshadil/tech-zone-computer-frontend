@@ -88,3 +88,9 @@ background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, 
 .register-icon-bg{
   background-image: linear-gradient(to right, #5028cf, #4432cd, #3839cb, #2c3fc8, #2044c4);
 }
+.active-text-color{
+  background-image: linear-gradient(to right, #5e329d, #5a3a9f, #5641a0, #5348a1, #514ea1);
+   -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

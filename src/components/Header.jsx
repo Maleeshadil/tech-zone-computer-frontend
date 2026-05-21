@@ -1,8 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { BiCart } from "react-icons/bi";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { LuPanelRightClose } from "react-icons/lu";
-
 
 const Header = () => {
   return (
@@ -36,23 +35,43 @@ const Header = () => {
         </div>
       </Link>
       <div className="h-full lg:flex items-center justify-center hidden gap-10">
-        <Link to="/" className="text-md font-semibold text-[#e6ebee]">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `text-sm font-inter tracking-[3px] font-semibold text-[#cbcac8]  ${isActive ? "border-b-1 pb-1 border-[#663dba] active-text-color " : " hover:text-[#6636e5] transition duration-300"}`
+          }
+        >
           Home
-        </Link>
-        <Link to="/products" className="text-md font-semibold text-[#e6ebee]">
+        </NavLink>
+        <NavLink
+          to="/products"
+          className={({ isActive }) =>
+            `text-sm font-inter tracking-[3px] font-semibold text-[#cbcac8] ${isActive ? "border-b-1 pb-1 border-[#663dba] active-text-color " : " hover:text-[#6636e5]"}`
+          }
+        >
           Products
-        </Link>
-        <Link to="/contact" className="text-md font-semibold text-[#e6ebee]">
+        </NavLink>
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            `text-sm font-inter tracking-[3px] font-semibold text-[#cbcac8] ${isActive ? "border-b-1 pb-1 border-[#663dba] active-text-color " : " hover:text-[#6636e5]"}`
+          }
+        >
           Contact Us
+        </NavLink>
+      </div>
+      <div className="absolute right-10 lg:flex hidden">
+        <Link
+          to="/cart"
+          className="relative w-[50px] h-[50px] flex justify-center items-center  bg-[#030c1a] border-2 border-white/10 rounded-l-2xl rounded-r-2xl"
+        >
+          <BiCart className="text-[#e6ebee] text-2xl" />
+          <p className="absolute -top-2 -right-2 bg-[#5419e8] text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-medium shadow-md">
+            1
+          </p>
         </Link>
       </div>
-      <Link
-        to="/cart"
-        className="w-[50px] h-[50px] absolute right-10 lg:flex justify-center items-center hidden bg-[#030c1a] border-2 border-white/10 rounded-l-2xl rounded-r-2xl"
-      >
-        <BiCart className="text-[#e6ebee] text-2xl" />
-      </Link>
-     
     </div>
   );
 };

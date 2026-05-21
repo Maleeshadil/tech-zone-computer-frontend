@@ -27,30 +27,31 @@ const HomePage = () => {
   }, []);
   return (
     <div>
-      <section className="w-full h-[400px] md:h-[500px] bg-[#00010a] text-[#f5f5f6] flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-4 grid grid-cols-2 gap-4 items-center">
+      <section className="relative overflow-hidden w-full min-h-[300px] md:min-h-[500px] bg-[#00010a] text-[#f5f5f6] flex items-center">
+        <div className="absolute inset-0 bg-black/40 lg:hidden"></div>
+        <div className="w-full max-w-7xl mx-auto px-4 lg:grid lg:grid-cols-2 gap-4 items-center relative">
           {/* Badge */}
-          <div className="pr-2">
-            <span className="text-[10px] md:text-sm bg-blue-900/40 text-blue-400 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-blue-500/30">
+          <div className="pr-2 relative z-10 ">
+            <span className="text-[10px] md:text-sm font-inter bg-blue-900/40 text-blue-400 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-blue-500/30">
               #1 Computer Store in Sri Lanka
             </span>
 
-            <h1 className="mt-4 text-[26px] md:text-5xl lg:text-6xl font-bold leading-tight">
+            <h1 className="mt-4 text-[26px] md:text-5xl lg:text-6xl font-bold font-inter leading-tight">
               Power Your Setup <br />
               with <span className="home-header-section-h1">Tech Zone</span>
             </h1>
-            <p className="mt-4 text-gray-400 text-sm md:text-base leading-relaxed">
+            <p className="mt-4 text-gray-400 text-sm font-inter md:text-base leading-relaxed">
               High-performance laptops, gaming PCs, graphics cards, <br></br>and
               accessories at the best prices.
             </p>
 
             <div className="mt-4 flex gap-2 md:gap-4">
-              <button className="flex items-center gap-1 md:gap-2 whitespace-nowrap home-shop-now-btn-bg text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-medium hover:opacity-90 transition-opacity">
+              <button className="flex items-center gap-1 md:gap-2 whitespace-nowrap home-shop-now-btn-bg text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-inter font-medium tracking-[1px] hover:opacity-90 transition-opacity">
                 <BiShoppingBag size={16} className="md:w-5 md:h-5" />
                 Shop Now
               </button>
 
-              <button className="flex items-center gap-1 md:gap-2 whitespace-nowrap border border-white/20 text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-medium hover:bg-white/5 transition-colors">
+              <button className="flex items-center gap-1 md:gap-2 whitespace-nowrap border border-white/20 text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-inter font-medium tracking-[1px] hover:bg-white/5 transition-colors">
                 Explore Products
                 <IoIosArrowForward size={16} className="md:w-5 md:h-5" />
               </button>
@@ -62,38 +63,38 @@ const HomePage = () => {
                 <h3 className="text-sm md:text-lg font-bold text-white">
                   {count >= 5000 ? "5000+" : count}
                 </h3>
-                <p className="tracking-wide">Happy Customers</p>
+                <p className="tracking-wider font-inter">Happy Customers</p>
               </div>
 
               <div>
                 <h3 className="text-sm md:text-lg font-bold text-white">
                   100%
                 </h3>
-                <p className="tracking-wide">Original</p>
+                <p className="tracking-wider font-inter">Original</p>
               </div>
 
               <div>
                 <h3 className="text-sm md:text-lg font-bold text-white">
                   1 Year
                 </h3>
-                <p className="tracking-wide">Warranty</p>
+                <p className="tracking-wider font-inter">Warranty</p>
               </div>
 
               <div>
                 <h3 className="text-sm md:text-lg font-bold text-white">
                   Fast
                 </h3>
-                <p className="tracking-wide">Delivery</p>
+                <p className="tracking-wider font-inter">Delivery</p>
               </div>
             </div>
           </div>
 
           {/* RIGHT - Image */}
-          <div className="flex justify-end items-center ">
+          <div className="absolute inset-0 lg:relative flex justify-center lg:justify-end items-center opacity-30 lg:opacity-100">
             <img
               src="Header-3.png"
               alt="Gaming Setup"
-              className="w-full h-[400px] object-contain drop-shadow-2xl"
+              className="w-full h-full lg:h-[400px] object-cover lg:object-contain drop-shadow-2xl"
             />
           </div>
         </div>
