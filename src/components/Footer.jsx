@@ -7,7 +7,7 @@ import { FiClock } from "react-icons/fi";
 
 const Footer = () => {
   return (
-    <div className="w-full bg-[#080e1f] relative px-10 py-14">
+    <div className="w-full bg-[#080e1f] relative px-10 py-14 border-t border-[#343a4b]">
       <div className="grid md:grid-cols-4 gap-10">
         {/* About Us */}
         <div className=" z-10">
@@ -38,7 +38,7 @@ const Footer = () => {
               href="https://www.facebook.com/techzone"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-white/10 bg-[#0e1629] p-2 rounded-full text-[#ffffff] hover:text-[#6636e5] transition-colors duration-300"
+              className="border border-white/10 bg-[#0e1629] p-2 rounded-full text-[#ffffff] hover:text-[#6636e5] active:text-[#6636e5]  transition-colors duration-300"
             >
               <FaFacebookF />
             </a>
@@ -46,7 +46,7 @@ const Footer = () => {
               href="https://www.instagram.com/techzone"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-white/10 bg-[#0e1629] p-2 rounded-full text-[#ffffff] hover:text-[#6636e5] transition-colors duration-300"
+              className="border border-white/10 bg-[#0e1629] p-2 rounded-full text-[#ffffff] hover:text-[#6636e5] active:text-[#6636e5]  transition-colors duration-300"
             >
               <FaInstagram />
             </a>
@@ -54,7 +54,7 @@ const Footer = () => {
               href="https://wa.me/1234567890"
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-white/10 bg-[#0e1629]  p-2 rounded-full text-[#ffffff] hover:text-[#6636e5] transition-colors duration-300"
+              className="border border-white/10 bg-[#0e1629]  p-2 rounded-full text-[#ffffff] hover:text-[#6636e5] active:text-[#6636e5]  transition-colors duration-300"
             >
               <FaWhatsapp />
             </a>
@@ -67,17 +67,17 @@ const Footer = () => {
             Quick Links
           </h3>
           <ul className="space-y-3 text-[#cbd5db] text-sm">
-            <li className="hover:text-[#6636e5] uppercase font-inter tracking-[2px] text-[12px]  transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5] uppercase font-inter tracking-[2px] text-[12px]  transition-colors duration-300 py-1">
               <Link to="/">Home</Link>
             </li>
-            <li className="hover:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
               <Link to="/about">About Us</Link>
             </li>
-            <li className="hover:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
               <Link to="/products">Products</Link>
             </li>
-            <li className="hover:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
-              <Link to="/contact">Contact</Link>
+            <li className="hover:text-[#6636e5] active:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
+              <Link to="/contact-us">Contact</Link>
             </li>
           </ul>
         </div>
@@ -137,13 +137,13 @@ const Footer = () => {
         <div className="flex items-center justify-center lg:flex  gap-4 mt-2 tracking-[2px] lg:text-[14px] text-[12px]">
           <Link
             to="/privacy-policy"
-            className="hover:text-[#6636e5] transition-colors duration-300"
+            className="hover:text-[#6636e5] active:text-[#6636e5] transition-colors duration-300"
           >
             Privacy Policy
           </Link>
           <Link
             to="terms-and-conditions"
-            className="hover:text-[#6636e5] transition-colors duration-300"
+            className="hover:text-[#6636e5] active:text-[#6636e5] transition-colors duration-300"
           >
             Terms of Service
           </Link>

@@ -31,7 +31,7 @@ const features = [
 
 const ChooseCard = () => {
   return (
-    <section className="bg-[#0b1220] py-16">
+    <section className="bg-[#080E1F] py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
         {/* Heading */}
         <h2 className="text-3xl md:text-4xl font-bold text-white font-cormorant">
@@ -47,10 +47,10 @@ const ChooseCard = () => {
             <div
               key={index}
               className="w-full min-h-[250px] mx-auto p-6 rounded-2xl 
-              bg-gradient-to-b from-[#0f172a] to-[#0b1220] 
+              bg-gradient-to-b from-[#0E1527] to-[#0F1527] 
               border border-white/10 
               flex flex-col items-center justify-center text-center
-              hover:scale-105 hover:border-[#6c63ff]/40 transition duration-300"
+              hover:scale-105 hover:border-[#6c63ff]/40 active:border-[#6c63ff]/40 active:scale-95 transition duration-300"
             >
               {/* Icon circle */}
               <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#3a2386] mb-4 text-[#c3bedd]">

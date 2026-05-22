@@ -7,7 +7,7 @@ import { NavLink } from "react-router-dom";
 
 const BottomNav = () => {
   return (
-    <div className="flex lg:hidden w-full fixed bottom-0 h-[80px] p-2  justify-evenly items-center bg-[#0e1629] z-11 rounded-tr-lg rounded-tl-lg shadow-2xl">
+    <div className="flex lg:hidden w-full fixed bottom-0 h-[80px] p-2  justify-evenly items-center bg-[#0E1729] z-11 rounded-tr-2xl rounded-tl-2xl shadow-2xl">
       <NavLink
         to="/"
         className={({ isActive }) =>

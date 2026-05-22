@@ -53,7 +53,7 @@ const Header = () => {
           Products
         </NavLink>
         <NavLink
-          to="/contact"
+          to="/contact-us"
           className={({ isActive }) =>
             `text-sm font-inter tracking-[3px] font-semibold text-[#cbcac8] ${isActive ? "border-b-1 pb-1 border-[#663dba] active-text-color " : " hover:text-[#6636e5]"}`
           }
