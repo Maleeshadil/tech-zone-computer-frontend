@@ -21,7 +21,7 @@ const Footer = () => {
             />
             <div className="flex flex-col leading-tight font-inter">
               <h3 className="text-[#eaebee] font-semibold tracking-wider flex">
-                THCH ZO<h3 className="text-[#c0b9f6]">NE</h3>
+                THCH ZO<span className="text-[#c0b9f6]">NE</span>
               </h3>
               <span className="text-[#6a6c7a] tracking-wider text-[8px]">
                 COMPUTER SOLUTIONS

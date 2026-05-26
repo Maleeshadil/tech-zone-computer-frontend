@@ -17,9 +17,12 @@ import TermsAndCondition from "./pages/TermsAndCondition.jsx";
 import ScrollToTop from "./pages/ScrollToTop";
 import ContactUs from "./pages/ContactUs.jsx";
 import ForgetPassword from "./pages/ForgetPassword.jsx";
-import ResetPassword from "./pages/ResetPassword.jsx"
+import ResetPassword from "./pages/ResetPassword.jsx";
 import ResetLinkExpired from "./pages/ResetLinkExpired.jsx";
 import ResetLinkInvalid from "./pages/ResetLinkInvalid.jsx";
+import ProtectedRoute from "./routes/ProtectedRoute.jsx";
+import AdminRoute from "./routes/AdminRoute.jsx";
+import PublicRoute from "./routes/PublicRoute.jsx";
 
 function App() {
   return (
@@ -27,29 +30,38 @@ function App() {
       <Router>
         <ScrollToTop />
         <Routes>
-          {/* Auth Layout */}
-          <Route element={<AuthLayout />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/forget-password" element={<ForgetPassword />} />
-            <Route path="/reset-password/:token" element={<ResetPassword />} />
-            <Route path="/reset-expired" element={<ResetLinkExpired />} />
-            <Route path="/invalid-reset-link" element={<ResetLinkInvalid />} />
+          {/* Auth Layout */} {/* PUBLIC AUTH (only for guests) */}
+          <Route element={<PublicRoute />}>
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/forget-password" element={<ForgetPassword />} />
+              <Route
+                path="/reset-password/:token"
+                element={<ResetPassword />}
+              />
+              <Route path="/reset-expired" element={<ResetLinkExpired />} />
+              <Route
+                path="/invalid-reset-link"
+                element={<ResetLinkInvalid />}
+              />
+            </Route>
           </Route>
-
-          {/* Admin Layout */}
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="products" element={<AdminProductPage />} />
-            <Route path="add-product" element={<AdminAddProductPage />} />
-            <Route path="orders" element={<AdminOrderPage />} />
-            <Route
-              path="products/edit/:id"
-              element={<AdminEditProductPage />}
-            />
+          {/* Admin Layout */} {/* ADMIN ONLY */}
+          <Route element={<AdminRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="products" element={<AdminProductPage />} />
+              <Route path="add-product" element={<AdminAddProductPage />} />
+              <Route path="orders" element={<AdminOrderPage />} />
+              <Route
+                path="products/edit/:id"
+                element={<AdminEditProductPage />}
+              />
+            </Route>
           </Route>
-
           {/* Main Layout */}
+          {/* PUBLIC MAIN SITE */}
           <Route element={<RootLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
