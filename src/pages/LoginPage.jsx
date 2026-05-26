@@ -170,7 +170,7 @@ const LoginPage = () => {
           <p className=" w-[85%] lg:w-3/4 mb-6 text-sm font-cormorant font-semibold text-right text-white ">
             Forget password?{" "}
             <Link
-              to="/forgot-password"
+              to="/forget-password"
               className="text-blue-700 hover:underline"
             >
               Click here

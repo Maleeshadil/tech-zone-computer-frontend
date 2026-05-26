@@ -16,6 +16,10 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsAndCondition from "./pages/TermsAndCondition.jsx";
 import ScrollToTop from "./pages/ScrollToTop";
 import ContactUs from "./pages/ContactUs.jsx";
+import ForgetPassword from "./pages/ForgetPassword.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx"
+import ResetLinkExpired from "./pages/ResetLinkExpired.jsx";
+import ResetLinkInvalid from "./pages/ResetLinkInvalid.jsx";
 
 function App() {
   return (
@@ -27,6 +31,10 @@ function App() {
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forget-password" element={<ForgetPassword />} />
+            <Route path="/reset-password/:token" element={<ResetPassword />} />
+            <Route path="/reset-expired" element={<ResetLinkExpired />} />
+            <Route path="/invalid-reset-link" element={<ResetLinkInvalid />} />
           </Route>
 
           {/* Admin Layout */}

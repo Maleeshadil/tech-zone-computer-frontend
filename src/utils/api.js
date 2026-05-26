@@ -17,35 +17,58 @@ api.interceptors.request.use((config) => {
 });
 
 // Add a response interceptor to handle refreshing the access token on 401 errors
-api.interceptors.response.use(
-  (response) => response,
-  async (error) => {
+
+// Variables to manage token refreshing state and queue
+let isRefreshing = false;
+let failedQueue = [];
+
+const processQueue = (error, token = null) => {
+  failedQueue.forEach((prom) => {
+    if (error) prom.reject(error);
+    else prom.resolve(token);
+  });
+  failedQueue = [];
+};
+
+api.interceptors.response.use(response => response, async error => {
     const originalRequest = error.config;
 
-    // Check if the error is a 401 and we haven't already tried to refresh the token
-    if (
-      error.response &&
-      error.response.status === 401 &&
-      !originalRequest._retry
-    ) {
-      originalRequest._retry = true;
+    if (error.response && error.response.status === 401 && !originalRequest._retry) {
+        if (isRefreshing) {
+            return new Promise(function (resolve, reject) {
+                failedQueue.push({ resolve, reject });
+            }).then(token => {
+                originalRequest.headers['Authorization'] = 'Bearer ' + token;
+                return api(originalRequest);
+            }).catch(err => {
+                return Promise.reject(err);
+            });
+        }
 
-      try {
-        const refreshResponse = await api.get("/auth/refresh-token");
-        const newAccessToken = refreshResponse.data.data.accessToken;
-        // Update the access token in the token store
-        setAccessToken(newAccessToken);
-        // Update the original request with the new access token
-        originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
-        // Retry the original request
-        return api(originalRequest);
-      } catch (error) {
-        clearAccessToken();
-        return Promise.reject(error);
-      }
+        originalRequest._retry = true;
+        isRefreshing = true;
+
+        try {
+          const res = await api.get("/auth/refresh-token"); // sends cookie automatically
+          const { accessToken } = res.data;
+          setAccessToken(accessToken); // store in memory
+          api.defaults.headers.common["Authorization"] =
+            "Bearer " + accessToken;
+          processQueue(null, accessToken);
+          return api(originalRequest);
+        } catch (err) {
+          clearAccessToken();
+          processQueue(err, null);
+          return Promise.reject(err);
+        } finally {
+          isRefreshing = false;
+        }
     }
+
     return Promise.reject(error);
-  },
+
+
+}
 );
 
 export default api;

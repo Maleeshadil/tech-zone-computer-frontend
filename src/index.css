@@ -94,3 +94,18 @@ background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, 
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.reset-link-btn{
+  background-image: linear-gradient(to right, #4422d5, #3731d7, #283cd8, #1746d8, #004ed7);
+}
+.tz-color{
+  background-image: linear-gradient(to right, #205bf1, #2e52f4, #3e46f6, #4e38f7, #5e23f7);
+    -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.forget-password-header-h1{
+  background-image: linear-gradient(to right, #5530e5, #5531e6, #5533e7, #5534e9, #5535ea);
+   -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
