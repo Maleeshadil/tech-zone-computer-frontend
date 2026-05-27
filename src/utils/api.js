@@ -33,7 +33,15 @@ const processQueue = (error, token = null) => {
 api.interceptors.response.use(response => response, async error => {
     const originalRequest = error.config;
 
-    if (error.response && error.response.status === 401 && !originalRequest._retry) {
+    // Don't retry refresh for the refresh-token endpoint itself (prevents infinite loop)
+    const isRefreshRequest = originalRequest.url?.includes("/auth/refresh-token");
+
+    if (
+      error.response &&
+      error.response.status === 401 &&
+      !originalRequest._retry &&
+      !isRefreshRequest
+    ) {
         if (isRefreshing) {
             return new Promise(function (resolve, reject) {
                 failedQueue.push({ resolve, reject });
@@ -50,7 +58,7 @@ api.interceptors.response.use(response => response, async error => {
 
         try {
           const res = await api.get("/auth/refresh-token"); // sends cookie automatically
-          const { accessToken } = res.data;
+          const { accessToken } = res.data.data;
           setAccessToken(accessToken); // store in memory
           api.defaults.headers.common["Authorization"] =
             "Bearer " + accessToken;
@@ -66,9 +74,6 @@ api.interceptors.response.use(response => response, async error => {
     }
 
     return Promise.reject(error);
-
-
-}
-);
+});
 
 export default api;

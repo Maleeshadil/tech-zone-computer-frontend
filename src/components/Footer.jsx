@@ -136,7 +136,7 @@ const Footer = () => {
             <span className="text-[#1867ac] text-sm">Maleesha Dilshan</span>
           </span>
         </p>
-        <div className="flex items-center justify-center lg:flex  gap-4 mt-2 tracking-[2px] lg:text-[14px] text-[12px]">
+        <div className="flex items-center justify-center lg:flex  gap-4 mt-2 lg:mt-0 tracking-[2px] lg:text-[14px] text-[12px]">
           <Link
             to="/privacy-policy"
             className="hover:text-[#6636e5] active:text-[#6636e5] transition-colors duration-300"
@@ -150,8 +150,12 @@ const Footer = () => {
             Terms of Service
           </Link>
         </div>
+        <div className="flex items-center justify-center lg:flex gap-2 lg:text-[14px] text-[12px] mt-2 lg:mt-0">
+          <img src="Amex.png" alt="Amex" className="w-8" />
+          <img src="Version=Logo.png" alt="Visa" className="w-8" />
+          <img src="Version=with Text.png" alt="MasterCard" className="w-8" />
+        </div>
       </div>
-     
 
       {/* FLOAT BUTTONS */}
       {/* <div className="fixed bottom-6 left-6 bg-green-500 text-white p-4 rounded-full shadow-lg z-13">

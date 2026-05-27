@@ -20,6 +20,7 @@ import ForgetPassword from "./pages/ForgetPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
 import ResetLinkExpired from "./pages/ResetLinkExpired.jsx";
 import ResetLinkInvalid from "./pages/ResetLinkInvalid.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import AdminRoute from "./routes/AdminRoute.jsx";
 import PublicRoute from "./routes/PublicRoute.jsx";
@@ -71,6 +72,8 @@ function App() {
             />
             <Route path="/contact-us" element={<ContactUs />} />
           </Route>
+          {/* 404 Catch All */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>
     </>

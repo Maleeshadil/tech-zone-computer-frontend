@@ -4,8 +4,11 @@ import { CiSearch } from "react-icons/ci";
 import { CiUser } from "react-icons/ci";
 import { PiShoppingBagLight } from "react-icons/pi";
 import { NavLink } from "react-router-dom";
+import { useAuthContext } from "../context/useAuthContext.js";
+import UserData from "./UserData.jsx";
 
 const BottomNav = () => {
+    const { user } = useAuthContext();
   return (
     <div className="flex lg:hidden w-full fixed bottom-0 h-[80px] p-2  justify-evenly items-center bg-[#0E1729] z-11 rounded-tr-2xl rounded-tl-2xl shadow-2xl">
       <NavLink
@@ -71,23 +74,27 @@ const BottomNav = () => {
           </>
         )}
       </NavLink>
-      <NavLink
-        to="/profile"
-        className={({ isActive }) =>
-          `flex flex-col items-center justify-center gap-1 ${isActive ? "text-[#6636e5]" : "text-[#cbcac8] hover:text-[#6636e5]"}`
-        }
-      >
-        {({ isActive }) => (
-          <>
-            <div
-              className={`text-2xl p-3 ${isActive ? "bg-[#6636e5]/10 rounded-full" : ""}`}
-            >
-              <CiUser />
-            </div>
-            <span className="text-[12px] tracking-wider font-inter">Login</span>
-          </>
-        )}
-      </NavLink>
+      {user ? (
+        <UserData className="hover:text-[#6636e5]" />
+      ) : (
+        <NavLink
+          to="/login"
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center gap-1 ${isActive ? "text-[#6636e5]" : "text-[#cbcac8] hover:text-[#6636e5]"}`
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <div
+                className={`text-2xl p-3 ${isActive ? "bg-[#6636e5]/10 rounded-full" : ""}`}
+              >
+                <CiUser />
+              </div>
+              <span className="text-sm tracking-wider font-inter">Login</span>
+            </>
+          )}
+        </NavLink>
+      )}
     </div>
   );
 };

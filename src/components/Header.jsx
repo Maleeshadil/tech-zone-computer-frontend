@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { BiCart } from "react-icons/bi";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { LuPanelRightClose } from "react-icons/lu";
+import UserData from "./UserData";
 
 const Header = () => {
   return (
@@ -27,7 +28,7 @@ const Header = () => {
         />
         <div className="flex flex-col  leading-tight">
           <h3 className="text-[#eaebee] font-semibold tracking-wider flex">
-            THCH ZO<span className="text-[#c0b9f6]">NE</span>
+            TECH ZO<span className="text-[#c0b9f6]">NE</span>
           </h3>
           <span className="text-[#6a6c7a] tracking-wider text-[8px]">
             COMPUTER SOLUTIONS
@@ -60,6 +61,9 @@ const Header = () => {
         >
           Contact Us
         </NavLink>
+      </div>
+      <div className="absolute right-30 lg:flex hidden text-sm font-inter tracking-[3px] font-semibold text-[#cbcac8]">
+        <UserData />
       </div>
       <div className="absolute right-10 lg:flex hidden">
         <Link
