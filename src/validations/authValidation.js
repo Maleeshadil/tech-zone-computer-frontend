@@ -16,8 +16,8 @@ export const validationResetPassword = (formaData) => {
     
     if(!formaData.password.trim()){
         errors.password = "Password is required"
-    }else if(formaData.password.length < 6){
-        errors.password = "Password need to be 6 characters or more"
+    }else if(formaData.password.length < 8){
+        errors.password = "Password need to be 8 characters or more"
     }
 
     if(!formaData.confirmPassword.trim()){
@@ -28,3 +28,41 @@ export const validationResetPassword = (formaData) => {
 
     return errors;
 }
+
+export const ValidationUserInfo = (userInfo) => {
+    const errors = {}
+
+    if(!userInfo.firstName.trim()){
+        errors.firstName = "First name is required"
+    }
+
+    if(!userInfo.lastName.trim()){
+        errors.lastName = "Last name is required"
+    }
+
+    return errors
+}
+
+export const validatePasswordChange = (formData) => {
+    const errors = {}
+
+    if(!formData.currentPassword){
+      errors.currentPassword = "Current password is required"
+    }
+
+    if(!formData.newPassword){
+      errors.newPassword = "New password is required"
+    }else if(formData.newPassword.length < 8){
+      errors.newPassword = "New password must be at least 8 characters long"
+    }
+
+     if (!formData.confirmPassword) {
+       errors.confirmPassword = "Confirm password is required";
+     }
+
+    if(formData.newPassword !== formData.confirmPassword){
+      errors.confirmPassword = "Passwords do not match"
+    }
+
+    return errors
+  }

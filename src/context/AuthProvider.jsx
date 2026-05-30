@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { setAccessToken, clearAccessToken } from "../utils/tokenStore.js";
 import api from "../utils/api.js";
 import { AuthContext } from "./authContext.js";
+import ThreeDotsAnimation from "../components/ThreeDotsAnimation.jsx";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const initialized = useRef(false);
 
   const login = async (email, password) => {
     setLoading(true);
@@ -49,15 +51,22 @@ export const AuthProvider = ({ children }) => {
     } finally {
       clearAccessToken();
       setUser(null);
+      setLoading(false);
     }
   };
 
   // Auto login on refresh
   useEffect(() => {
+    if (initialized.current) return;
+
+    initialized.current = true;
+
     const initAuth = async () => {
       try {
         const res = await api.get("/auth/refresh-token");
+
         const { accessToken, user } = res.data.data;
+
         setAccessToken(accessToken);
         setUser(user);
       } catch {
@@ -67,6 +76,7 @@ export const AuthProvider = ({ children }) => {
         setLoading(false);
       }
     };
+
     initAuth();
   }, []);
 

@@ -1,6 +1,4 @@
 import { useEffect, useState, useRef } from "react";
-import api from "../utils/api";
-import { getAccessToken } from "../utils/tokenStore";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import { CiUser } from "react-icons/ci";
@@ -13,33 +11,10 @@ import {
 import { useAuthContext } from "../context/useAuthContext.js";
 
 const UserData = () => {
-  const [user, setUser] = useState(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const navigate = useNavigate();
-  const { logout } = useAuthContext();
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const token = getAccessToken();
-        if (!token) return;
-
-        const response = await api.get("/auth/me");
-
-        console.log("user data:", response.data);
-
-        setUser(response.data.data);
-      } catch (error) {
-        console.error("Failed to fetch user data:", error);
-        toast.error(
-          error.response?.data?.message || "Failed to fetch user data:",
-        );
-      }
-    };
-
-    fetchUser();
-  }, []);
+  const { logout,user } = useAuthContext();
 
   const handleDropdownAction = async (action) => {
     setIsDropdownOpen(false);
@@ -100,7 +75,7 @@ const UserData = () => {
                   src={user.image}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
-                  alt={user.firstName}
+                  alt={user.name}
                 />
               </div>
               <IoChevronDown
@@ -114,7 +89,7 @@ const UserData = () => {
                 {/* User Info Header */}
                 <div className="px-4 py-3 border-b border-white/10 bg-gradient-to-r from-[#5419e8]/10 to-transparent">
                   <p className="text-[#cbcac8] font-inter text-sm font-medium tracking-[1px]">
-                    {user.firstName} {user.lastName}
+                    {user.name} 
                   </p>
                   <p className="text-[#6a6c7a] font-inter text-xs tracking-wider">
                     {user.email}
@@ -155,7 +130,7 @@ const UserData = () => {
 
           <div className="hidden lg:block">
             <p className="text-[#cbcac8] font-inter text-sm font-medium tracking-[1px]">
-              {user.firstName}
+              {user.name}
             </p>
             <p className="text-[#6a6c7a] font-inter text-xs tracking-wider">
               Welcome back

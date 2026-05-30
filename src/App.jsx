@@ -24,6 +24,7 @@ import NotFound from "./pages/NotFound.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import AdminRoute from "./routes/AdminRoute.jsx";
 import PublicRoute from "./routes/PublicRoute.jsx";
+import Setting from "./pages/Setting.jsx";
 
 function App() {
   return (
@@ -49,17 +50,15 @@ function App() {
             </Route>
           </Route>
           {/* Admin Layout */} {/* ADMIN ONLY */}
-          <Route element={<AdminRoute />}>
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="products" element={<AdminProductPage />} />
-              <Route path="add-product" element={<AdminAddProductPage />} />
-              <Route path="orders" element={<AdminOrderPage />} />
-              <Route
-                path="products/edit/:id"
-                element={<AdminEditProductPage />}
-              />
-            </Route>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="products" element={<AdminProductPage />} />
+            <Route path="add-product" element={<AdminAddProductPage />} />
+            <Route path="orders" element={<AdminOrderPage />} />
+            <Route
+              path="products/edit/:id"
+              element={<AdminEditProductPage />}
+            />
           </Route>
           {/* Main Layout */}
           {/* PUBLIC MAIN SITE */}
@@ -71,6 +70,7 @@ function App() {
               element={<TermsAndCondition />}
             />
             <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/settings" element={<Setting />} />
           </Route>
           {/* 404 Catch All */}
           <Route path="*" element={<NotFound />} />
