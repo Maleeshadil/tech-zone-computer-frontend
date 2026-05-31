@@ -14,7 +14,6 @@ import AdminEditProductPage from "./pages/Admin/AdminEditProductPage.jsx";
 import AdminProductPage from "./pages/Admin/AdminProductPage.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsAndCondition from "./pages/TermsAndCondition.jsx";
-import ScrollToTop from "./pages/ScrollToTop";
 import ContactUs from "./pages/ContactUs.jsx";
 import ForgetPassword from "./pages/ForgetPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
@@ -25,12 +24,15 @@ import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import AdminRoute from "./routes/AdminRoute.jsx";
 import PublicRoute from "./routes/PublicRoute.jsx";
 import Setting from "./pages/Setting.jsx";
+import ScrollManager from "./pages/ScrollManager.jsx";
+import WhatsAppButton from "./components/WhatsAppButton.jsx";
 
 function App() {
   return (
     <>
       <Router>
-        <ScrollToTop />
+        <ScrollManager />
+        <WhatsAppButton />
         <Routes>
           {/* Auth Layout */} {/* PUBLIC AUTH (only for guests) */}
           <Route element={<PublicRoute />}>

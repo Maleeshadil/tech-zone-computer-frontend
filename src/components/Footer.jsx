@@ -4,8 +4,7 @@ import { FiPhone, FiMail } from "react-icons/fi";
 import { FaLocationArrow } from "react-icons/fa6";
 import { GrLocationPin } from "react-icons/gr";
 import { FiClock } from "react-icons/fi";
-import { FaCcVisa, FaCcMastercard, FaCcAmex } from "react-icons/fa";
-
+import { FaArrowUp } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -156,15 +155,6 @@ const Footer = () => {
           <img src="Version=with Text.png" alt="MasterCard" className="w-8" />
         </div>
       </div>
-
-      {/* FLOAT BUTTONS */}
-      {/* <div className="fixed bottom-6 left-6 bg-green-500 text-white p-4 rounded-full shadow-lg z-13">
-        <FaWhatsapp size={20} />
-      </div>
-
-      <div className="fixed bottom-6 right-6 bg-[#43219f] text-white p-3 rounded-full z-13">
-        ↑
-      </div> */}
     </div>
   );
 };
