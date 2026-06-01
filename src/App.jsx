@@ -26,6 +26,7 @@ import PublicRoute from "./routes/PublicRoute.jsx";
 import Setting from "./pages/Setting.jsx";
 import ScrollManager from "./pages/ScrollManager.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
+import CustomerReview from "./pages/CustomerReview.jsx";
 
 function App() {
   return (
@@ -73,6 +74,7 @@ function App() {
             />
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/settings" element={<Setting />} />
+            <Route path="/reviews" element={<CustomerReview />} />
           </Route>
           {/* 404 Catch All */}
           <Route path="*" element={<NotFound />} />

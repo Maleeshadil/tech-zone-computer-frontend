@@ -1,4 +1,3 @@
-import React from "react";
 import { GoHome } from "react-icons/go";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { Link } from "react-router-dom";
@@ -17,7 +16,6 @@ const TermsAndCondition = () => {
           <div className="absolute inset-0 bg-black/60 lg:bg-black/20"></div>
         </div>
 
-      
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-14 lg:py-0 lg:grid lg:grid-cols-2 gap-4 items-center">
           {/* LEFT CONTENT */}
           <div className="pr-2">
@@ -65,8 +63,8 @@ const TermsAndCondition = () => {
             </h1>
 
             <p className="lg:flex hidden mt-5 text-gray-300 text-sm md:text-base leading-relaxed">
-              Your privacy is important to us. This policy explains how <br/> Tech
-              Zone collects, uses, and protects your information.
+              Your privacy is important to us. This policy explains how <br />{" "}
+              Tech Zone collects, uses, and protects your information.
             </p>
             <p className="lg:hidden mt-5 text-gray-300 text-sm md:text-base leading-relaxed ">
               Your privacy is important to us. This policy explains how Tech

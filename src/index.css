@@ -109,3 +109,10 @@ background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, 
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.submit-btn-bg{
+background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, #3b49c6);
+}
+
+.icon-bg{
+  background-image: linear-gradient(to bottom, #0f40de, #2737da, #352bd6, #421dd1, #4c02cc);
+}
