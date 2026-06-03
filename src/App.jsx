@@ -24,16 +24,12 @@ import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import AdminRoute from "./routes/AdminRoute.jsx";
 import PublicRoute from "./routes/PublicRoute.jsx";
 import Setting from "./pages/Setting.jsx";
-import ScrollManager from "./pages/ScrollManager.jsx";
-import WhatsAppButton from "./components/WhatsAppButton.jsx";
 import CustomerReview from "./pages/CustomerReview.jsx";
 
 function App() {
   return (
     <>
       <Router>
-        <ScrollManager />
-        <WhatsAppButton />
         <Routes>
           {/* Auth Layout */} {/* PUBLIC AUTH (only for guests) */}
           <Route element={<PublicRoute />}>

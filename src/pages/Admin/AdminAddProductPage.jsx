@@ -4,10 +4,90 @@ import {
   AiOutlineCheck,
   AiOutlineClose,
   AiOutlineInfoCircle,
+  AiOutlineCloseCircle,
 } from "react-icons/ai";
 import { Link } from "react-router-dom";
+import { productValidation } from "../../validations/ProductValidation";
+import { useState ,useRef} from "react";
+import api from "../../utils/api";
+import mediaUpload from "../../utils/mediaUpload";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const AdminAddProductPage = () => {
+  const navigate = useNavigate();
+   const fileInputRef = useRef(null);
+
+  const [productData, setProductData] = useState({
+    name: "",
+    altNames: "",
+    price: "",
+    labelledPrice: "",
+    description: "",
+    images: [],
+    brand: "",
+    model: "",
+    stock: "",
+    category: "",
+    isAvailable: true,
+    isNewArrival: false,
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+
+    setProductData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+
+    // Clear the error for this field if it exists
+    if (errors[name]) {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: "",
+      }));
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const newErrors = productValidation(productData);
+    console.log("Validation errors:", newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    try {
+      const uploadImages = async (files) => {
+        const urls = await Promise.all(files.map((file) => mediaUpload(file)));
+
+        return urls;
+      };
+
+      const uploadedImageUrls = await uploadImages(productData.images);
+
+      const productDataToSubmit = {
+        ...productData,
+        images: uploadedImageUrls,
+      };
+
+      const res = await api.post("/products", productDataToSubmit);
+
+      toast.success(res.data.message || "Product created successfully!");
+
+      navigate("/admin/products");
+    } catch (error) {
+      console.error("Failed to create product:", error);
+
+      toast.error(error.response?.data?.message || "Failed to create product.");
+    }
+  };
+
   return (
     <div className=" h-full flex flex-col items-center text-white border-2 border-white/10 rounded-lg bg-[#0e1423]">
       <div className="min-h-[100px] w-full admin-page-header p-4 rounded-tl-lg rounded-tr-lg shadow-2xl">
@@ -30,12 +110,18 @@ const AdminAddProductPage = () => {
 
           {/* Right Section (Buttons) */}
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <button className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-[#17b156] text-xs md:text-sm text-white rounded flex items-center justify-center gap-2 hover:bg-[#149647] transition-colors">
-              <AiOutlineCheck />{" "}
+            <button 
+              onClick={handleSubmit}
+              className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-[#17b156] text-xs md:text-sm text-white rounded flex items-center justify-center gap-2 hover:bg-[#149647] transition-colors"
+            >
+              <AiOutlineCheck />
               <span className="hidden sm:inline">Save product</span>
               <span className="sm:hidden">Save</span>
             </button>
-            <Link to="/admin/products" className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-transparent border-2 border-white/10 rounded text-xs md:text-sm text-white flex items-center justify-center gap-2 hover:bg-white/5 transition-colors">
+            <Link
+              to="/admin/products"
+              className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-transparent border-2 border-white/10 rounded text-xs md:text-sm text-white flex items-center justify-center gap-2 hover:bg-white/5 transition-colors"
+            >
               <AiOutlineClose />
               Cancel
             </Link>
@@ -44,23 +130,20 @@ const AdminAddProductPage = () => {
       </div>
       <div className="w-full p-2 md:p-4">
         <div className="border border-white/2 p-3 md:p-4 bg-[#0e1624] w-full flex flex-wrap shadow-2xl rounded-lg">
-          <div className="w-full md:w-1/4 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Product ID
-            </label>
-            <input
-              type="text"
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
-            />
-          </div>
-          <div className="w-full md:w-3/4 p-2">
+          <div className="w-full  p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
               Name
             </label>
             <input
               type="text"
+              name="name"
+              value={productData.name}
+              onChange={handleInputChange}
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
             />
+            {errors.name && (
+              <p className="text-red-500 text-xs mt-1">{errors.name}</p>
+            )}
           </div>
           <div className="w-full p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
@@ -68,8 +151,14 @@ const AdminAddProductPage = () => {
             </label>
             <input
               type="text"
+              name="altNames"
+              value={productData.altNames}
+              onChange={handleInputChange}
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
             />
+            {errors.altNames && (
+              <p className="text-red-500 text-xs mt-1">{errors.altNames}</p>
+            )}
           </div>
           <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
@@ -77,8 +166,14 @@ const AdminAddProductPage = () => {
             </label>
             <input
               type="number"
+              name="price"
+              value={productData.price}
+              onChange={handleInputChange}
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
             />
+            {errors.price && (
+              <p className="text-red-500 text-xs mt-1">{errors.price}</p>
+            )}
           </div>
           <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
@@ -86,18 +181,32 @@ const AdminAddProductPage = () => {
             </label>
             <input
               type="number"
+              name="labelledPrice"
+              value={productData.labelledPrice}
+              onChange={handleInputChange}
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
             />
+            {errors.labelledPrice && (
+              <p className="text-red-500 text-xs mt-1">{errors.labelledPrice}</p>
+            )}
           </div>
           <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
               Category
             </label>
-            <select className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white">
+            <select
+              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              name="category"
+              value={productData.category}
+              onChange={handleInputChange}
+            >
               <option>Laptop</option>
               <option>Desktop</option>
               <option>Mobile</option>
             </select>
+            {errors.category && (
+              <p className="text-red-500 text-xs mt-1">{errors.category}</p>
+            )}
           </div>
           <div className="w-full p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
@@ -105,16 +214,53 @@ const AdminAddProductPage = () => {
             </label>
             <div className="flex flex-col sm:flex-row gap-2 items-start sm:items-center">
               <input
+                ref={fileInputRef}
                 type="file"
                 multiple
-                className="border-2 border-dashed border-[#2b384c] rounded-md p-2 px-4 text-xs md:text-sm hover:border-[#4F5BDB] transition-colors w-full sm:w-auto"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  const files = Array.from(e.target.files);
+                  setProductData((prevData) => ({
+                    ...prevData,
+                    images: [...prevData.images, ...files],
+                  }));
+                }}
               />
               <span className="text-xs md:text-sm text-white/60">
-                files chosen
+                {productData.images.length} {productData.images.length === 1 ? 'file' : 'files'} chosen
               </span>
+              {errors.images && (
+                <p className="text-red-500 text-xs mt-1">{errors.images}</p>
+              )}
             </div>
             <div className="flex gap-2 mt-2 flex-wrap">
-              <button className="w-16 h-16 sm:w-20 sm:h-20 border-2 border-dashed border-[#2b384c] rounded-md flex items-center justify-center hover:border-[#4F5BDB] transition-colors">
+              {productData.images.map((file, index) => (
+                <div key={index} className="relative w-16 h-16 sm:w-20 sm:h-20">
+                  <img
+                    src={URL.createObjectURL(file)}
+                    alt={`preview-${index}`}
+                    className="w-full h-full object-cover rounded-md border-2 border-[#2b384c]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProductData((prevData) => ({
+                        ...prevData,
+                        images: prevData.images.filter((_, i) => i !== index),
+                      }));
+                    }}
+                    className="absolute -top-2 -right-2 bg-red-500 rounded-full p-0.5 hover:bg-red-600 transition-colors"
+                  >
+                    <AiOutlineCloseCircle className="text-white text-lg" />
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-16 h-16 sm:w-20 sm:h-20 border-2 border-dashed border-[#2b384c] rounded-md flex items-center justify-center hover:border-[#4F5BDB] transition-colors"
+              >
                 <AiOutlinePlus className="text-xl sm:text-2xl text-white/40" />
               </button>
             </div>
@@ -126,13 +272,24 @@ const AdminAddProductPage = () => {
             <textarea
               rows="4"
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              name="description"
+              value={productData.description}
+              onChange={handleInputChange}
             ></textarea>
+            {errors.description && (
+              <p className="text-red-500 text-xs mt-1">{errors.description}</p>
+            )}
           </div>
-          <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
+          <div className="w-full sm:w-1/2 lg:w-1/6 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
               Brand
             </label>
-            <select className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white">
+            <select
+              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              name="brand"
+              value={productData.brand}
+              onChange={handleInputChange}
+            >
               <option value="Apple">Apple</option>
               <option value="Samsung">Samsung</option>
               <option value="Sony">Sony</option>
@@ -145,6 +302,9 @@ const AdminAddProductPage = () => {
               <option value="AMD">AMD</option>
               <option value="Others">Others</option>
             </select>
+            {errors.brand && (
+              <p className="text-red-500 text-xs mt-1">{errors.brand}</p>
+            )}
           </div>
           <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
@@ -153,7 +313,13 @@ const AdminAddProductPage = () => {
             <input
               type="text"
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              name="model"
+              value={productData.model}
+              onChange={handleInputChange}
             />
+            {errors.model && (
+              <p className="text-red-500 text-xs mt-1">{errors.model}</p>
+            )}
           </div>
           <div className="w-1/2 sm:w-1/4 lg:w-1/6 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
@@ -162,16 +328,47 @@ const AdminAddProductPage = () => {
             <input
               type="number"
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              name="stock"
+              value={productData.stock}
+              onChange={handleInputChange}
             />
+            {errors.stock && (
+              <p className="text-red-500 text-xs mt-1">{errors.stock}</p>
+            )}
           </div>
           <div className="w-1/2 sm:w-1/4 lg:w-1/6 p-2">
             <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
               Availability
             </label>
-            <select className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white">
-              <option>Available</option>
-              <option>Out of Stock</option>
+            <select
+              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              name="isAvailable"
+              value={productData.isAvailable}
+              onChange={handleInputChange}
+            >
+              <option value={true}>Available</option>
+              <option value={false}>Out of Stock</option>
             </select>
+          </div>
+          {errors.isAvailable && (
+            <p className="text-red-500 text-xs mt-1">{errors.isAvailable}</p>
+          )}
+          <div className="w-full sm:w-1/2 lg:w-1/6 p-2">
+            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
+              New Arrival
+            </label>
+            <select
+              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              name="isNewArrival"
+              value={productData.isNewArrival}
+              onChange={handleInputChange}
+            >
+              <option value={true}>Yes</option>
+              <option value={false}>No</option>
+            </select>
+            {errors.isNewArrival && (
+              <p className="text-red-500 text-xs mt-1">{errors.isNewArrival}</p>
+            )}
           </div>
         </div>
 

@@ -138,13 +138,14 @@ const PasswordChangeTab = () => {
                   )}
                 </button>
               </div>
+              <div className="min-h-[20px]">
+                {error.newPassword && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {error.newPassword}
+                  </p>
+                )}
+              </div>
             </div>
-            <div className="min-h-[20px]">
-              {error.newPassword && (
-                <p className="text-red-500 text-xs mt-1">{error.newPassword}</p>
-              )}
-            </div>
-
             <div className="space-y-2">
               <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
                 Confirm New Password <span className="text-gray-400">*</span>
@@ -173,13 +174,13 @@ const PasswordChangeTab = () => {
                   )}
                 </button>
               </div>
-            </div>
-            <div className="min-h-[20px]">
-              {error.confirmPassword && (
-                <p className="text-red-500 text-xs mt-1">
-                  {error.confirmPassword}
-                </p>
-              )}
+              <div className="min-h-[20px]">
+                {error.confirmPassword && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {error.confirmPassword}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 

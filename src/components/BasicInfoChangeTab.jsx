@@ -5,7 +5,7 @@ import { FiCamera, FiUpload, FiCheck } from "react-icons/fi";
 import { IoSaveOutline } from "react-icons/io5";
 import { ValidationUserInfo } from "../validations/authValidation";
 import { useAuthContext } from "../context/useAuthContext";
-import uploadMedia from "../utils/mediaUpload";
+import mediaUpload from "../utils/mediaUpload";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 
@@ -61,7 +61,7 @@ const BasicInfoChangeTab = () => {
 
     try {
       setUploading(true);
-      const imageUrl = await uploadMedia(file);
+      const imageUrl = await mediaUpload(file);
       setProfileImage(imageUrl);
     } catch (error) {
       console.error("Upload failed:", error);
