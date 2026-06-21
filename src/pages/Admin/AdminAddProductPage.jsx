@@ -56,7 +56,6 @@ const AdminAddProductPage = () => {
     e.preventDefault();
 
     const newErrors = productValidation(productData);
-    console.log("Validation errors:", newErrors);
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
@@ -74,6 +73,7 @@ const AdminAddProductPage = () => {
       const productDataToSubmit = {
         ...productData,
         images: uploadedImageUrls,
+        altNames: productData.altNames.split(",").map(name => name.trim()).filter(name => name),
       };
 
       const res = await api.post("/products", productDataToSubmit);
@@ -84,7 +84,7 @@ const AdminAddProductPage = () => {
     } catch (error) {
       console.error("Failed to create product:", error);
 
-      toast.error(error.response?.data?.message || "Failed to create product.");
+      toast.error("Failed to create product.");
     }
   };
 

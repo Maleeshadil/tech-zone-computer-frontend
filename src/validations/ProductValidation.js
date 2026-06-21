@@ -5,8 +5,8 @@ export const productValidation = (productData) => {
     errors.name = "Product name is required";
   }
 
-  if (productData.altNames && !Array.isArray(productData.altNames)) {
-    errors.altNames = "Alternative names must be an array of strings";
+  if (productData.altNames && !productData.altNames.includes(",")) {
+    errors.altNames = "Alternative names must be comma separated";
   }
 
   if (!productData.price) {
@@ -30,9 +30,7 @@ export const productValidation = (productData) => {
 
   if (!productData.images || productData.images.length === 0) {
     errors.images = "At least one image is required";
-  } else if (!Array.isArray(productData.images)) {
-    errors.images = "Images must be an array of strings";
-  }
+  } 
 
   if (!productData.brand.trim()) {
     errors.brand = "Brand is required";
@@ -52,11 +50,6 @@ export const productValidation = (productData) => {
     errors.category = "Category is required";
   }
 
-  if (!productData.isNewArrival) {
-    errors.isNewArrival = "New arrival status is required";
-  } else if (typeof productData.isNewArrival !== "boolean") {
-    errors.isNewArrival = "New arrival status must be a boolean";
-  }
 
   return errors;
 };

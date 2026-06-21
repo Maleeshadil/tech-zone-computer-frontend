@@ -1,0 +1,53 @@
+import { TbLayoutGrid } from "react-icons/tb";
+import { CiBoxList } from "react-icons/ci";
+import ViewToggle from "./ViewToggle";
+
+import React from "react";
+
+const ProductToolbar = ({
+  totalProducts,
+  view,
+  setView,
+  sortBy,
+  setSortBy,
+}) => {
+  return (
+    <div className="bg-[#071321] border border-slate-800 rounded-xl p-4 mb-6 mx-4 sm:mx-6">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="text-slate-300">Showing {totalProducts} products</p>
+
+        <div className="flex items-center gap-3">
+          <span className="text-[#f5f5f6] font-inter text-sm">Sort by:</span>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="
+              bg-slate-900
+              border
+              border-slate-700
+              rounded-lg
+              px-4
+              py-2
+              text-[#f5f5f6]
+               font-inter
+            "
+          >
+            <option value="newest">Newest First</option>
+
+            <option value="price-low">Price Low To High</option>
+
+            <option value="price-high">Price High To Low</option>
+
+            <option value="name">Name A-Z</option>
+          </select>
+
+          <span className="text-[#f5f5f6] font-inter text-sm ">View:</span>
+
+          <ViewToggle view={view} setView={setView} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductToolbar;

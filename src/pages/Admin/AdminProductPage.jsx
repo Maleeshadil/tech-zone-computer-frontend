@@ -12,10 +12,39 @@ import {
 } from "react-icons/ai";
 import { Link } from "react-router-dom";
 import { FaPlus } from "react-icons/fa6";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import api from "../../utils/api";
+import toast from "react-hot-toast";
+import ThreeDotsAnimation from "../../components/ThreeDotsAnimation";
 
 const AdminProductPage = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const response = await api.get("/products");
+        setProducts(response.data.data || []);
+      } catch (error) {
+        toast.error(
+          error.response?.data?.message ||
+            "Failed to fetch products. Please try again later.",
+        );
+        setProducts([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
+  if (loading) {
+    return <ThreeDotsAnimation />;
+  }
 
   return (
     <div className=" h-full flex flex-col items-center text-white border-2 border-white/10 rounded-lg bg-[#0e1423]">
@@ -178,7 +207,86 @@ const AdminProductPage = () => {
                 </tr>
               </thead>
               <tbody>
-                <tr></tr>
+                {products.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan="11"
+                      className="py-16 text-center text-gray-400"
+                    >
+                      <div className="flex flex-col items-center gap-3">
+                        <AiOutlineInfoCircle className="text-5xl text-gray-500" />
+                        <h3 className="text-lg font-semibold text-white">
+                          No Products Found
+                        </h3>
+                        <p className="text-sm text-gray-400">
+                          There are currently no products in your inventory.
+                        </p>
+
+                        <Link
+                          to="/admin/add-product"
+                          className="px-4 py-2 bg-[#4F5BDB] rounded-md text-white hover:bg-[#3f4ac0]"
+                        >
+                          Add First Product
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                ) : (
+                  products.map((product) => (
+                    <tr
+                      key={product._id}
+                      className="border-b border-[#192132] hover:bg-[#192132]/50 transition-colors"
+                    >
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <img
+                          src={product.images[0]}
+                          alt={product.name}
+                          className="w-12 h-12 object-cover rounded"
+                        />
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.productId}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.name}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        Rs. {product.price.toFixed(2)}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        Rs. {product.labelledPrice.toFixed(2)}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.brand || "-"}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.model || "-"}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.category}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.isAvailable ? "Available" : "Out of Stock"}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {product.stock}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        <div className="flex gap-2">
+                          <Link
+                            to={`/admin/edit-product/${product._id}`}
+                            className="p-2 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-300 rounded-lg transition-all duration-200"
+                          >
+                            <AiOutlineEdit className="text-lg" />
+                          </Link>
+                          <button className="p-2 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 rounded-lg transition-all duration-200">
+                            <AiOutlineDelete className="text-lg" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

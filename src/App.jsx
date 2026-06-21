@@ -25,6 +25,8 @@ import AdminRoute from "./routes/AdminRoute.jsx";
 import PublicRoute from "./routes/PublicRoute.jsx";
 import Setting from "./pages/Setting.jsx";
 import CustomerReview from "./pages/CustomerReview.jsx";
+import ProductsPage from "./pages/ProductsPage.jsx";
+import ProductOverview from "./pages/ProductOverview.jsx";
 
 function App() {
   return (
@@ -71,6 +73,8 @@ function App() {
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/settings" element={<Setting />} />
             <Route path="/reviews" element={<CustomerReview />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/overview/:id" element={<ProductOverview />} />
           </Route>
           {/* 404 Catch All */}
           <Route path="*" element={<NotFound />} />

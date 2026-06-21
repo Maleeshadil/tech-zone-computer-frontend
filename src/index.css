@@ -116,3 +116,12 @@ background-image: linear-gradient(to right, #4a26ae, #4730b4, #4339bb, #3f41c0, 
 .icon-bg{
   background-image: linear-gradient(to bottom, #0f40de, #2737da, #352bd6, #421dd1, #4c02cc);
 }
+.product-card-bg{
+  background-image: linear-gradient(to right bottom, #0a1321, #0a1422, #0b1524, #0b1525, #0b1627, #0b192e, #0a1c35, #0a1f3c, #09254b, #092a5a, #0d3069, #143578);
+}
+.view-btn{
+  background-image: linear-gradient(to right, #3a16da, #2f27dd, #2433df, #153ce1, #0045e2);
+}
+.filter-bg{
+  background-image: linear-gradient(to right, #3810d1, #2f22d6, #242fda, #1739de, #0042e2);
+}

@@ -5,8 +5,25 @@ import {
   AiOutlineClose,
   AiOutlineInfoCircle,
 } from "react-icons/ai";
+import api from "../../utils/api";
+import { useState, useEffect } from "react";
 
 const AdminEditProductPage = () => {
+  const [productData, setProductData] = useState(null);
+
+  useEffect(() => {
+    const fetchProductData = async () => {
+      try {
+        const res = await api.get("/products/:id"); // Replace :id with actual product ID
+        setProductData(res.data);
+      } catch (error) {
+        console.error("Failed to fetch product data:", error);
+      }
+    };
+
+    fetchProductData();
+  }, []);
+
   return (
     <div className=" h-full flex flex-col items-center text-white border-2 border-white/10 rounded-lg bg-[#0e1423]">
       <div className="min-h-[100px] w-full admin-page-header p-4 rounded-tl-lg rounded-tr-lg shadow-2xl">
