@@ -6,9 +6,10 @@ import {
   AiOutlineInfoCircle,
   AiOutlineCloseCircle,
 } from "react-icons/ai";
+import { CiTrash } from "react-icons/ci";
 import { Link } from "react-router-dom";
 import { productValidation } from "../../validations/ProductValidation";
-import { useState ,useRef} from "react";
+import { useState, useRef } from "react";
 import api from "../../utils/api";
 import mediaUpload from "../../utils/mediaUpload";
 import toast from "react-hot-toast";
@@ -16,7 +17,7 @@ import { useNavigate } from "react-router-dom";
 
 const AdminAddProductPage = () => {
   const navigate = useNavigate();
-   const fileInputRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   const [productData, setProductData] = useState({
     name: "",
@@ -31,9 +32,60 @@ const AdminAddProductPage = () => {
     category: "",
     isAvailable: true,
     isNewArrival: false,
+    specifications: [],
   });
 
   const [errors, setErrors] = useState({});
+
+  const specificationNames = [
+    "Processor",
+    "Memory",
+    "Display",
+    "RAM",
+    "Graphics",
+    "Storage",
+    "GPU",
+    "Screen Size",
+    "Refresh Rate",
+    "Resolution",
+    "Panel Type",
+    "Battery",
+    "Operating System",
+    "Warranty",
+    "USB Port(s)",
+    "Camera",
+    "Keyboard",
+    "WiFi",
+    "Audio",
+    "Operating system",
+    "Weight",
+    "Operating system",
+    "Weight",
+    "Touchscreen",
+    "Color",
+  ];
+
+  const addSpecification = () => {
+    setProductData((prevData) => ({
+      ...prevData,
+      specifications: [...prevData.specifications, { name: "", value: "" }],
+    }));
+  };
+
+  const removeSpecification = (index) => {
+    setProductData((prevData) => ({
+      ...prevData,
+      specifications: prevData.specifications.filter((_, i) => i !== index),
+    }));
+  };
+
+  const handleSpecificationChange = (index, field, value) => {
+    setProductData((prevData) => {
+      const updatedSpecs = [...prevData.specifications];
+      updatedSpecs[index][field] = value;
+      return { ...prevData, specifications: updatedSpecs };
+    });
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -73,10 +125,13 @@ const AdminAddProductPage = () => {
       const productDataToSubmit = {
         ...productData,
         images: uploadedImageUrls,
-        altNames: productData.altNames.split(",").map(name => name.trim()).filter(name => name),
+        altNames: productData.altNames
+          .split(",")
+          .map((name) => name.trim())
+          .filter((name) => name),
       };
 
-      const res = await api.post("/products", productDataToSubmit);
+      const res = await api.post("/admin/products", productDataToSubmit);
 
       toast.success(res.data.message || "Product created successfully!");
 
@@ -110,7 +165,7 @@ const AdminAddProductPage = () => {
 
           {/* Right Section (Buttons) */}
           <div className="flex items-center gap-2 w-full md:w-auto">
-            <button 
+            <button
               onClick={handleSubmit}
               className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-[#17b156] text-xs md:text-sm text-white rounded flex items-center justify-center gap-2 hover:bg-[#149647] transition-colors"
             >
@@ -187,7 +242,9 @@ const AdminAddProductPage = () => {
               className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
             />
             {errors.labelledPrice && (
-              <p className="text-red-500 text-xs mt-1">{errors.labelledPrice}</p>
+              <p className="text-red-500 text-xs mt-1">
+                {errors.labelledPrice}
+              </p>
             )}
           </div>
           <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
@@ -201,8 +258,11 @@ const AdminAddProductPage = () => {
               onChange={handleInputChange}
             >
               <option>Laptop</option>
-              <option>Desktop</option>
+              <option>Monitor</option>
               <option>Mobile</option>
+              <option>Graphic Card</option>
+              <option>KeyBoard</option>
+              <option>Mouse</option>
             </select>
             {errors.category && (
               <p className="text-red-500 text-xs mt-1">{errors.category}</p>
@@ -228,7 +288,8 @@ const AdminAddProductPage = () => {
                 }}
               />
               <span className="text-xs md:text-sm text-white/60">
-                {productData.images.length} {productData.images.length === 1 ? 'file' : 'files'} chosen
+                {productData.images.length}{" "}
+                {productData.images.length === 1 ? "file" : "files"} chosen
               </span>
               {errors.images && (
                 <p className="text-red-500 text-xs mt-1">{errors.images}</p>
@@ -369,6 +430,73 @@ const AdminAddProductPage = () => {
             {errors.isNewArrival && (
               <p className="text-red-500 text-xs mt-1">{errors.isNewArrival}</p>
             )}
+          </div>
+        </div>
+
+        {/* Specifications Section */}
+        <div className="border border-white/2 p-3 md:p-4 bg-[#0e1624] w-full shadow-2xl rounded-lg mt-4">
+          <div className="flex items-center justify-between mb-4">
+            <label className="text-[#7989a1] font-semibold text-sm">
+              Specifications
+            </label>
+            <button
+              type="button"
+              onClick={addSpecification}
+              className="px-3 py-1.5 bg-[#4F5BDB] text-xs text-white rounded flex items-center gap-1 hover:bg-[#3f4bc7] transition-colors"
+            >
+              <AiOutlinePlus />
+              Add Specification
+            </button>
+          </div>
+          <div className="space-y-3">
+            {productData.specifications.map((spec, index) => (
+              <div
+                key={index}
+                className="flex flex-col sm:flex-row gap-2 items-start sm:items-end"
+              >
+                <div className="w-full sm:w-1/2">
+                  <label className="text-[#7989a1] block mb-1 text-xs">
+                    Specification Name
+                  </label>
+                  <select
+                    className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+                    value={spec.name}
+                    onChange={(e) =>
+                      handleSpecificationChange(index, "name", e.target.value)
+                    }
+                  >
+                    <option value="">Select Specification</option>
+                    {specificationNames.map((name) => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="w-full sm:w-1/2">
+                  <label className="text-[#7989a1] block mb-1 text-xs">
+                    Specification Value
+                  </label>
+                  <input
+                    type="text"
+                    className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+                    value={spec.value}
+                    onChange={(e) =>
+                      handleSpecificationChange(index, "value", e.target.value)
+                    }
+                    placeholder="Enter value"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => removeSpecification(index)}
+                  className="px-3 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors w-full sm:w-auto flex items-center justify-center gap-2"
+                >
+                  <CiTrash className="text-lg" />
+                  <span className="sm:hidden">Remove</span>
+                </button>
+              </div>
+            ))}
           </div>
         </div>
 

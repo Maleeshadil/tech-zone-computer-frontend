@@ -1,34 +1,83 @@
 import { BsCart3 } from "react-icons/bs";
+import { CiHeart } from "react-icons/ci";
 import { Link } from "react-router-dom";
+import { getProductBadge } from "../utils/getProductBadge";
+import { getFormattedPrice } from "../utils/price-format";
 
 const ProductListCard = ({ product }) => {
- return (
-   <Link to={`/overview/${product._id}`} className="flex flex-col md:flex-row gap-6 bg-[#071321] border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition-colors cursor-pointer">
-     <img
-       src={product.images[0]}
-       alt={product.name}
-       className="w-full md:w-52 h-52 object-contain"
-     />
+  const badge = getProductBadge(product);
 
-     <div className="flex-1">
-       <h3 className="text-2xl font-semibold text-white">{product.name}</h3>
-       <p className="text-slate-400 mt-2">{product.description}</p>
-       <div className="mt-4">
-         <span className="text-2xl font-bold text-white">Rs. {product.price}</span>
-       </div>
-     </div>
+  const handleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    console.log("Wishlist:", product._id);
+  };
 
-     <div className="flex items-center">
-       <button 
-         onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
-         className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl flex gap-2 items-center transition-colors"
-       >
-         <BsCart3 size={18} />
-         Add To Cart
-       </button>
-     </div>
-   </Link>
- );
+  const handleAddToCart = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    console.log("Add To Cart:", product._id);
+  };
+
+  return (
+    <Link
+      to={`/overview/${product._id}`}
+      className="flex flex-col md:flex-row gap-6 bg-[#071321] border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition-colors cursor-pointer"
+    >
+      {/* Image Container with Badge and Wishlist */}
+      <div className="relative w-full md:w-52 h-52 shrink-0 bg-[#0e1726]/20 rounded-xl overflow-hidden flex items-center justify-center">
+        <img
+          src={product.images[0]}
+          alt={product.name}
+          className="w-full h-full object-contain p-2"
+        />
+        {badge && (
+          <span
+            className={`absolute top-2 left-2 px-2 py-1 text-xs font-bold rounded-lg ${badge.className}`}
+          >
+            {badge.text}
+          </span>
+        )}
+        <button
+          className="absolute right-2 top-2 bg-white rounded-full p-1 shadow-md hover:scale-110 transition-transform group/wish"
+          onClick={handleWishlist}
+        >
+          <CiHeart size={20} className="text-red-500 group-hover/wish:fill-red-500 transition-colors" />
+        </button>
+      </div>
+
+      <div className="flex-1 flex flex-col justify-between">
+        <div>
+          <h3 className="text-base font-inter font-semibold text-white tracking-wide">
+            {product.name}
+          </h3>
+          <p className="text-sm md:text-base text-slate-400 mt-2 font-inter leading-relaxed line-clamp-3">
+            {product.description}
+          </p>
+        </div>
+        <div className="flex items-center gap-3 mt-4">
+          <span className="text-base font-bold text-white">
+            {getFormattedPrice(product.price)}
+          </span>
+          {product.labelledPrice > product.price && (
+            <span className="text-slate-400 line-through text-sm md:text-base">
+              {getFormattedPrice(product.labelledPrice)}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="flex items-center">
+        <button
+          onClick={handleAddToCart}
+          className="w-full md:w-auto px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl flex gap-2 items-center justify-center transition-colors font-inter font-medium tracking-wider"
+        >
+          <BsCart3 size={18} />
+          Add To Cart
+        </button>
+      </div>
+    </Link>
+  );
 };
 
 export default ProductListCard;

@@ -54,10 +54,10 @@ const ProductCard = ({ product }) => {
           </span>
         )}
         <button
-          className="absolute right-2 top-2 hover:bg-white rounded-full p-1 bg-white/40"
+          className="absolute right-2 top-2 bg-white rounded-full p-1 shadow-md hover:scale-110 transition-transform group/wish"
           onClick={handleWishlist}
         >
-          <CiHeart size={20} />
+          <CiHeart size={20} className="text-red-500 group-hover/wish:fill-red-500 transition-colors" />
         </button>
       </div>
       <div className="p-4 flex flex-1 flex-col">
@@ -65,7 +65,7 @@ const ProductCard = ({ product }) => {
           <p className="mb-2 text-xs font-inter tracking-wider text-gray-600 uppercase">
             {product.category}
           </p>
-          <h3 className="text-base sm:text-lg font-inter font-semibold text-[#FBFBFB] line-clamp-2">
+          <h3 className="text-base font-inter font-semibold text-[#FBFBFB] line-clamp-2 tracking-wide">
             {product.name}
           </h3>
         </div>
@@ -73,9 +73,9 @@ const ProductCard = ({ product }) => {
           <p className="text-base font-bold text-[#d8d9df]">
             {getFormattedPrice(product.price)}
           </p>
-          {product.labelPrice > product.price && (
+          {product.labelledPrice > product.price && (
             <p className="text-gray-400 line-through text-sm">
-              {getFormattedPrice(product.labelPrice)}
+              {getFormattedPrice(product.labelledPrice)}
             </p>
           )}
         </div>

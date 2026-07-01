@@ -6,9 +6,9 @@ export const getProductBadge = (product) => {
     };
   }
 
-  if (product.labelPrice && product.labelPrice > product.price) {
+  if (product.labelledPrice && product.labelledPrice > product.price) {
     const discount = Math.round(
-      ((product.labelPrice - product.price) / product.labelPrice) * 100,
+      ((product.labelledPrice - product.price) / product.labelledPrice) * 100,
     );
 
     return {

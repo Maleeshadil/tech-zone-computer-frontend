@@ -55,6 +55,10 @@ function App() {
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="products" element={<AdminProductPage />} />
             <Route path="add-product" element={<AdminAddProductPage />} />
+            <Route
+              path="edit-product/:productId"
+              element={<AdminEditProductPage />}
+            />
             <Route path="orders" element={<AdminOrderPage />} />
             <Route
               path="products/edit/:id"

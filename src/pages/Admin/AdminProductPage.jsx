@@ -26,7 +26,7 @@ const AdminProductPage = () => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const response = await api.get("/products");
+        const response = await api.get("/admin/products");
         setProducts(response.data.data || []);
       } catch (error) {
         toast.error(
@@ -274,7 +274,7 @@ const AdminProductPage = () => {
                       <td className="py-3 px-4 whitespace-nowrap">
                         <div className="flex gap-2">
                           <Link
-                            to={`/admin/edit-product/${product._id}`}
+                            to={`/admin/edit-product/${product.productId}`}
                             className="p-2 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-300 rounded-lg transition-all duration-200"
                           >
                             <AiOutlineEdit className="text-lg" />
