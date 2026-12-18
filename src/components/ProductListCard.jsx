@@ -1,22 +1,28 @@
 import { BsCart3 } from "react-icons/bs";
 import { CiHeart } from "react-icons/ci";
+import { FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { getProductBadge } from "../utils/getProductBadge";
 import { getFormattedPrice } from "../utils/price-format";
+import { useCart } from "../context/useCart.js";
+import { useWishlist } from "../context/useWishlist.js";
 
 const ProductListCard = ({ product }) => {
   const badge = getProductBadge(product);
+  const { addToCart } = useCart();
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product._id);
 
   const handleWishlist = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    console.log("Wishlist:", product._id);
+    toggleWishlist(product);
   };
 
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    console.log("Add To Cart:", product._id);
+    addToCart(product, 1);
   };
 
   return (
@@ -39,10 +45,19 @@ const ProductListCard = ({ product }) => {
           </span>
         )}
         <button
-          className="absolute right-2 top-2 bg-white rounded-full p-1 shadow-md hover:scale-110 transition-transform group/wish"
+          type="button"
+          aria-label={
+            wishlisted
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          aria-pressed={wishlisted}
+          className={`absolute right-2 top-2 rounded-full p-1.5 shadow-md hover:scale-110 transition-all cursor-pointer ${
+            wishlisted ? "bg-rose-500 text-white" : "bg-white text-red-500"
+          }`}
           onClick={handleWishlist}
         >
-          <CiHeart size={20} className="text-red-500 group-hover/wish:fill-red-500 transition-colors" />
+          {wishlisted ? <FaHeart size={16} /> : <CiHeart size={20} />}
         </button>
       </div>
 

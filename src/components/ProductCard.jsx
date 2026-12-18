@@ -1,127 +1,146 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { getProductBadge } from "../utils/getProductBadge";
 import { getFormattedPrice } from "../utils/price-format";
 import { CiHeart } from "react-icons/ci";
+import { FaHeart } from "react-icons/fa";
 import { BsCart3 } from "react-icons/bs";
+import { IoIosArrowForward } from "react-icons/io";
+import { useCart } from "../context/useCart.js";
+import { useWishlist } from "../context/useWishlist.js";
 
 const ProductCard = ({ product }) => {
   const badge = getProductBadge(product);
-  const navigate = useNavigate();
-
-  const handleViewDetails = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigate(`/overview/${product._id}`);
-  };
+  const { addToCart } = useCart();
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product._id);
 
   const handleWishlist = (e) => {
     e.preventDefault();
     e.stopPropagation();
 
-    console.log("Wishlist:", product._id);
+    toggleWishlist(product);
   };
 
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
 
-    console.log("Add To Cart:", product._id);
+    addToCart(product, 1);
   };
 
   return (
-    <Link
-      to={`/overview/${product._id}`}
-      className="group w-full bg-[#051122] relative flex flex-col overflow-hidden  hover:[&_.primary-image]:opacity-0 active:[&_.primary-image]:opacity-0 border-2 border-[#0a182f] rounded-lg shadow-lg cursor-pointer transition-transform hover:scale-105"
-    >
-      <div className="relative w-full h-[220px] sm:h-[260px] lg:h-[280px]">
+    <article className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E172D] via-[#091224] to-[#060D1A] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#6c63ff]/50 hover:shadow-[0_18px_36px_-12px_rgba(67,84,226,0.35)] focus-within:ring-2 focus-within:ring-[#6c63ff]/70">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#6c63ff]/10 via-transparent to-[#205bf1]/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
+      {/* Media */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#070E1D]">
         <img
           src={product.images[0]}
           alt={product.name}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {product.images[1] && (
           <img
             src={product.images[1]}
             alt={`${product.name} alternate`}
-            className="primary-image absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
           />
         )}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#091224]/85 to-transparent"
+        />
+
         {badge && (
           <span
-            className={`absolute top-2 left-2 px-2 py-1 text-sm font-bold rounded-lg ${badge.className}`}
+            className={`pointer-events-none absolute left-3 top-3 rounded-lg px-2.5 py-1 text-xs font-bold shadow-md backdrop-blur-sm ${badge.className}`}
           >
             {badge.text}
           </span>
         )}
+
         <button
-          className="absolute right-2 top-2 bg-white rounded-full p-1 shadow-md hover:scale-110 transition-transform group/wish"
+          type="button"
+          aria-label={
+            wishlisted
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          aria-pressed={wishlisted}
           onClick={handleWishlist}
+          className={`absolute right-3 top-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 active:scale-95 ${
+            wishlisted
+              ? "border-rose-400/70 bg-rose-500/20 text-rose-400 shadow-[0_0_16px_rgba(244,63,94,0.35)]"
+              : "border-white/15 bg-[#080E1F]/75 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/20 hover:text-rose-400"
+          }`}
         >
-          <CiHeart size={20} className="text-red-500 group-hover/wish:fill-red-500 transition-colors" />
+          {wishlisted ? <FaHeart size={16} /> : <CiHeart size={19} />}
         </button>
       </div>
-      <div className="p-4 flex flex-1 flex-col">
-        <div className="space-y-1">
-          <p className="mb-2 text-xs font-inter tracking-wider text-gray-600 uppercase">
+
+      {/* Body */}
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="truncate font-inter text-[11px] font-semibold uppercase tracking-widest text-[#8b9dff]">
             {product.category}
-          </p>
-          <h3 className="text-base font-inter font-semibold text-[#FBFBFB] line-clamp-2 tracking-wide">
-            {product.name}
-          </h3>
+          </span>
+          {product.brand && (
+            <span className="shrink-0 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-inter text-[10px] font-medium text-slate-300">
+              {product.brand}
+            </span>
+          )}
         </div>
-        <div className="flex items-center gap-2 mt-2">
-          <p className="text-base font-bold text-[#d8d9df]">
+
+        <h3 className="min-h-[2.75rem] font-inter text-base font-semibold leading-snug tracking-wide text-[#f5f5f6] line-clamp-2">
+          <Link
+            to={`/overview/${product._id}`}
+            className="transition-colors group-hover:text-white focus-visible:outline-none after:absolute after:inset-0 after:z-[1] after:content-['']"
+          >
+            {product.name}
+          </Link>
+        </h3>
+
+        {/* Price */}
+        <div className="mt-3 mb-4 flex items-baseline gap-2.5">
+          <p className="numeric font-inter text-lg font-bold text-white">
             {getFormattedPrice(product.price)}
           </p>
           {product.labelledPrice > product.price && (
-            <p className="text-gray-400 line-through text-sm">
+            <p className="numeric font-inter text-xs text-slate-400 line-through">
               {getFormattedPrice(product.labelledPrice)}
             </p>
           )}
         </div>
-        <div className="mt-auto pt-4 flex gap-2">
+
+        {/* Actions */}
+        <div className="mt-auto flex items-center gap-2.5 border-t border-white/10 pt-4">
           <button
-            className="
-              flex
-              w-11
-              h-11
-              items-center
-              justify-center
-              rounded-xl
-              border
-              border-[#10213c]
-              text-white
-              transition
-              hover:border-[#3988F1]
-              hover:text-[#3988F1]
-            "
+            type="button"
+            aria-label={`Add ${product.name} to cart`}
             onClick={handleAddToCart}
+            className="relative z-10 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] text-slate-200 transition-all duration-200 hover:border-[#6c63ff]/70 hover:bg-[#6c63ff]/15 hover:text-white active:scale-95"
           >
-            <BsCart3 className="text-white " size={20} />
+            <BsCart3 size={18} />
           </button>
 
-          <button
-            onClick={handleViewDetails}
-            className="
-              flex-1
-              rounded-lg
-              view-btn
-              py-2.5
-              font-medium
-              text-white
-              tracking-wide
-              transition
-              hover:opacity-90
-            "
+          <span
+            aria-hidden="true"
+            className="view-btn flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 font-inter text-sm font-semibold tracking-wide text-white shadow-[0_6px_18px_-6px_rgba(40,60,216,0.65)] transition-all duration-300 group-hover:brightness-110"
           >
             View Details
-          </button>
+            <IoIosArrowForward
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-0.5"
+            />
+          </span>
         </div>
       </div>
-    </Link>
+    </article>
   );
 };
-
-//#0e1d33
 
 export default ProductCard;

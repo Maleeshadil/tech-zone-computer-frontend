@@ -2,6 +2,11 @@ import { IoIosArrowForward } from "react-icons/io";
 import { BiShoppingBag } from "react-icons/bi";
 import { useEffect, useState } from "react";
 import ChooseCard from "../components/ChooseCard";
+import CategorySection from "../components/CategorySection";
+import FeaturedProducts from "../components/FeaturedProducts";
+import BrandSection from "../components/BrandSection";
+import TestimonialsSection from "../components/TestimonialsSection";
+import PromoBanner from "../components/PromoBanner";
 
 const HomePage = () => {
   const [count, setCount] = useState(0);
@@ -99,9 +104,14 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-      <div className="w-full mb-10 bg-[#070f1f]">
+      <div className="w-full bg-[#070f1f]">
         <ChooseCard />
       </div>
+      <FeaturedProducts />
+      <CategorySection />
+      <PromoBanner />
+      <BrandSection />
+      <TestimonialsSection />
     </div>
   );
 };

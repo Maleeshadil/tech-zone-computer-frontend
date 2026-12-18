@@ -25,7 +25,11 @@ const ProductSidebar = ({
       shrink-0
       sticky
       top-4
-      h-fit
+      max-h-[calc(100dvh-2rem)]
+      overflow-y-auto
+      overscroll-contain
+      dark-scrollbar
+      pr-1
     "
     >
       <CategoryFilter

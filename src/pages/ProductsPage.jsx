@@ -173,7 +173,7 @@ const ProductsPage = () => {
           Filters
         </button>
 
-        <div className="flex gap-6">
+        <div className="flex items-start gap-6 pb-10">
           <ProductSidebar
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
@@ -188,7 +188,7 @@ const ProductsPage = () => {
             onClearAll={handleClearAllFilters}
           />
 
-          <div className="flex-1 flex flex-col justify-between min-h-[500px]">
+          <div className="flex-1 min-w-0 flex flex-col">
             <div>
               <ProductToolbar
                 totalProducts={totalProducts}
@@ -211,7 +211,7 @@ const ProductsPage = () => {
 
             {/* Pagination Controls */}
             {!gridLoading && !loadingCounts && totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2 mt-12 mb-8">
+              <div className="flex justify-center items-center gap-2 mt-6 mb-2">
                 <button
                   onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}

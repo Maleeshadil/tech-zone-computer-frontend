@@ -5,10 +5,12 @@ import { CiUser } from "react-icons/ci";
 import { PiShoppingBagLight } from "react-icons/pi";
 import { NavLink } from "react-router-dom";
 import { useAuthContext } from "../context/useAuthContext.js";
+import { useCart } from "../context/useCart.js";
 import UserData from "./UserData.jsx";
 
 const BottomNav = () => {
     const { user } = useAuthContext();
+    const { cartCount } = useCart();
   return (
     <div className="flex lg:hidden w-full fixed bottom-0 h-[80px] p-2  justify-evenly items-center bg-[#0E1729] z-11 rounded-tr-2xl rounded-tl-2xl shadow-2xl">
       <NavLink
@@ -68,9 +70,11 @@ const BottomNav = () => {
               <CiShoppingCart />
             </div>
             <span className="text-sm tracking-wider font-inter">Cart</span>
-            <span className="absolute top-2 right-1 bg-[#6636e5] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
-              0
-            </span>
+            {cartCount > 0 && (
+              <span className="absolute top-2 right-1 bg-[#6636e5] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
           </>
         )}
       </NavLink>

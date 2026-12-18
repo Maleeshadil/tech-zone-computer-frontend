@@ -52,7 +52,13 @@ const BrandFilter = ({ selectedBrands, setSelectedBrands, filterCounts }) => {
         Brand
       </h3>
 
-      <div className="space-y-3">
+      <div
+        className={`space-y-3 ${
+          showAll
+            ? "max-h-48 overflow-y-auto overscroll-contain dark-scrollbar pr-1"
+            : ""
+        }`}
+      >
         {visibleBrands.map((brand) => {
           const isChecked = selectedBrands.includes(brand.name);
 

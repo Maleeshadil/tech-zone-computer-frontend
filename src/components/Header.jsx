@@ -3,8 +3,10 @@ import { BiCart } from "react-icons/bi";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { LuPanelRightClose } from "react-icons/lu";
 import UserData from "./UserData";
+import { useCart } from "../context/useCart.js";
 
 const Header = () => {
+  const { cartCount } = useCart();
   return (
     <div className="w-full top-0 h-[70px] main-header-bg relative lg:flex items-center justify-center shrink-0 border-b-2 border-white/10">
       {/* Mobile Menu Icon */}
@@ -71,9 +73,11 @@ const Header = () => {
           className="relative w-[50px] h-[50px] flex justify-center items-center  bg-[#030c1a] border-2 border-white/10 rounded-l-2xl rounded-r-2xl"
         >
           <BiCart className="text-[#e6ebee] text-2xl" />
-          <p className="absolute -top-2 -right-2 bg-[#5419e8] text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-medium shadow-md">
-            1
-          </p>
+          {cartCount > 0 && (
+            <p className="absolute -top-2 -right-2 bg-[#5419e8] text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-medium shadow-md">
+              {cartCount}
+            </p>
+          )}
         </Link>
       </div>
     </div>

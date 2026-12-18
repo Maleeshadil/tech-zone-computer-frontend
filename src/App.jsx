@@ -27,6 +27,9 @@ import Setting from "./pages/Setting.jsx";
 import CustomerReview from "./pages/CustomerReview.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import ProductOverview from "./pages/ProductOverview.jsx";
+import CartPage from "./pages/CartPage.jsx";
+import CheckoutPage from "./pages/CheckoutPage.jsx";
+import MyOrdersPage from "./pages/MyOrdersPage.jsx";
 
 function App() {
   return (
@@ -79,6 +82,9 @@ function App() {
             <Route path="/reviews" element={<CustomerReview />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/overview/:id" element={<ProductOverview />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/my-orders" element={<MyOrdersPage />} />
           </Route>
           {/* 404 Catch All */}
           <Route path="*" element={<NotFound />} />

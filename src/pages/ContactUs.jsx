@@ -14,23 +14,27 @@ import { IoHeadsetOutline } from "react-icons/io5";
 import { FaWhatsapp } from "react-icons/fa";
 const contactInfo = [
   {
-    icon: <IoLocationOutline size={20} />,
+    icon: <IoLocationOutline size={20} aria-hidden="true" />,
     title: "Address",
+    type: "text",
     details: ["123 Tech Street,", "Digital City, Sri Lanka"],
   },
   {
-    icon: <LuPhone size={20} />,
+    icon: <LuPhone size={20} aria-hidden="true" />,
     title: "Phone",
+    type: "tel",
     details: ["+94 11 234 5678", "+94 77 123 4567"],
   },
   {
-    icon: <MdOutlineMailOutline size={20} />,
+    icon: <MdOutlineMailOutline size={20} aria-hidden="true" />,
     title: "Email",
+    type: "mailto",
     details: ["info@techzone.lk", "support@techzone.lk"],
   },
   {
-    icon: <TbClockHour3 size={20} />,
+    icon: <TbClockHour3 size={20} aria-hidden="true" />,
     title: "Working Hours",
+    type: "text",
     details: ["Mon - Sat: 9AM - 6PM", "Sunday: Closed"],
   },
 ];
@@ -76,61 +80,58 @@ const ContactUs = () => {
               support.
             </p>
 
-            {/* contact card mobile view - single card */}
-            <div className="lg:hidden mt-10 bg-gradient-to-b from-[#0A1120] to-[#091020] border border-white/10 p-6 rounded-lg">
-              {contactInfo.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex items-start gap-4 py-4 border-b border-white/10 last:border-b-0"
+            {/* contact info cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+              {contactInfo.map((item) => (
+                <article
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F172E]/95 via-[#0B1224] to-[#080E1F] p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#6c63ff]/50 hover:shadow-[0_12px_28px_-10px_rgba(92,78,223,0.3)]"
                 >
-                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#3a2386] text-[#c3bedd] flex-shrink-0">
-                    {item.icon}
-                  </div>
-                  <div className="text-left">
-                    <h3 className="text-white font-semibold text-base font-inter tracking-[2px] mb-1">
-                      {item.title}
-                    </h3>
-                    {item.details.map((detail, idx) => (
-                      <p
-                        key={idx}
-                        className="text-gray-400 text-sm font-inter leading-relaxed"
-                      >
-                        {detail}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#6c63ff]/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
 
-            {/* contact card desktop view */}
-            <div className="hidden lg:grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
-              {contactInfo.map((item, index) => (
-                <div
-                  key={index}
-                  className="bg-gradient-to-b from-[#0A1120] to-[#091020] border border-white/10 p-6 rounded-lg
-                    flex flex-col items-center justify-center text-center hover:scale-105 hover:border-[#6c63ff]/40 transition duration-300"
-                >
-                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#3a2386] mb-4 text-[#c3bedd]">
-                    {item.icon}
-                  </div>
+                  <div className="relative flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#6c63ff]/30 bg-gradient-to-br from-[#7047db]/25 to-[#4354e2]/15 text-[#b8b0ff] transition-all duration-300 group-hover:border-[#6c63ff]/60 group-hover:from-[#7047db]/40 group-hover:to-[#4354e2]/30 group-hover:text-white">
+                      {item.icon}
+                    </div>
 
-                  <div>
-                    <h3 className="text-white font-semibold lg:text-base text-lg font-inter tracking-[2px] md:text-lg mb-2">
-                      {item.title}
-                    </h3>
-                    <div>
-                      {item.details.map((detail, idx) => (
-                        <p
-                          key={idx}
-                          className="text-gray-400 md:text-base text-sm font-inter leading-relaxed"
-                        >
-                          {detail}
-                        </p>
-                      ))}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="mb-1.5 font-inter text-base font-semibold tracking-wide text-white">
+                        {item.title}
+                      </h3>
+                      <div className="space-y-0.5">
+                        {item.details.map((detail) =>
+                          item.type === "tel" ? (
+                            <a
+                              key={detail}
+                              href={`tel:${detail.replace(/\s+/g, "")}`}
+                              className="block font-inter text-sm leading-relaxed text-gray-300 transition-colors hover:text-[#a79eff]"
+                            >
+                              {detail}
+                            </a>
+                          ) : item.type === "mailto" ? (
+                            <a
+                              key={detail}
+                              href={`mailto:${detail}`}
+                              className="block truncate font-inter text-sm leading-relaxed text-gray-300 transition-colors hover:text-[#a79eff]"
+                            >
+                              {detail}
+                            </a>
+                          ) : (
+                            <p
+                              key={detail}
+                              className="font-inter text-sm leading-relaxed text-gray-300"
+                            >
+                              {detail}
+                            </p>
+                          )
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>

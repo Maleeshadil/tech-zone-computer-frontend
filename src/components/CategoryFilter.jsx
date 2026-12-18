@@ -45,7 +45,13 @@ const CategoryFilter = ({ selectedCategory, setSelectedCategory, filterCounts })
         Categories
       </h3>
 
-      <div className="space-y-2">
+      <div
+        className={`space-y-2 ${
+          showAll
+            ? "max-h-60 overflow-y-auto overscroll-contain dark-scrollbar pr-1"
+            : ""
+        }`}
+      >
         {visibleCategories.map((category) => {
           const isActive = selectedCategory === category.name;
           const Icon = category.icon;
