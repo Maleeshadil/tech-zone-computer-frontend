@@ -62,21 +62,20 @@ const Header = () => {
           }
         >
           Contact Us
-        </NavLink>
+        </NavLink> 
       </div>
-      <div className="absolute right-30 lg:flex hidden text-sm font-inter tracking-[3px] font-semibold text-[#cbcac8]">
+      <div className="hidden lg:flex items-center gap-3.5 absolute right-10">
         <UserData />
-      </div>
-      <div className="absolute right-10 lg:flex hidden">
         <Link
           to="/cart"
-          className="relative w-[50px] h-[50px] flex justify-center items-center  bg-[#030c1a] border-2 border-white/10 rounded-l-2xl rounded-r-2xl"
+          aria-label="Shopping cart"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-[#0F172E] to-[#080E1F] text-[#e6ebee] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6c63ff]/60 hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(92,78,223,0.45)]"
         >
-          <BiCart className="text-[#e6ebee] text-2xl" />
+          <BiCart className="text-xl transition-transform duration-300 group-hover:scale-105" />
           {cartCount > 0 && (
-            <p className="absolute -top-2 -right-2 bg-[#5419e8] text-white text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-medium shadow-md">
-              {cartCount}
-            </p>
+            <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full home-shop-now-btn-bg px-1 text-[11px] font-semibold text-white ring-2 ring-[#060d1c] shadow-md">
+              {cartCount > 99 ? "99+" : cartCount}
+            </span>
           )}
         </Link>
       </div>

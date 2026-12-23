@@ -7,7 +7,7 @@ import ScrollManager from "../components/ScrollManager";
 
 const RootLayout = () => {
     return (
-      <div>
+      <div className="pb-[68px] lg:pb-0">
         <ScrollManager />
         <WhatsAppButton />
         <Header />

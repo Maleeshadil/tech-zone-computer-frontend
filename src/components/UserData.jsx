@@ -138,16 +138,19 @@ const UserData = () => {
           </div>
         </div>
       ) : (
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5">
           <Link
             to="/login"
-            className="w-[45px] h-[45px] flex justify-center items-center bg-[#030c1a] border-2 border-white/10 rounded-full text-[#cbcac8] text-xl hover:border-[#5419e8]/50 hover:text-[#6636e5] transition-all duration-300"
+            className="group flex items-center gap-2 rounded-xl border border-white/15 bg-gradient-to-br from-[#0F172E] to-[#080E1F] px-3.5 py-2 font-inter text-sm font-medium tracking-wide text-[#e6ebee] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6c63ff]/60 hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(92,78,223,0.35)]"
           >
-            <CiUser />
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#3a2386]/60 text-[#c0b9f6] transition-colors duration-300 group-hover:bg-[#5b47fb]/40 group-hover:text-white">
+              <CiUser size={15} />
+            </span>
+            <span>Login</span>
           </Link>
           <Link
             to="/register"
-            className="hidden lg:block text-[#cbcac8] font-inter text-sm font-medium tracking-[1px] hover:text-[#6636e5] transition-colors duration-300"
+            className="hidden lg:inline-flex items-center justify-center rounded-xl home-shop-now-btn-bg px-4 py-2.5 font-inter text-sm font-medium tracking-wide text-white shadow-[0_6px_18px_-6px_rgba(74,38,174,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95"
           >
             Register
           </Link>

@@ -104,10 +104,10 @@ const HomeProductCard = ({ product }) => {
             <BsCart3 size={17} />
           </button>
 
-          <button className="flex-1 flex items-center justify-center gap-1 view-btn rounded-xl py-2 text-sm font-inter font-medium text-white tracking-wide hover:opacity-90 transition-opacity">
+          <span className="flex-1 flex items-center justify-center gap-1 home-shop-now-btn-bg rounded-xl py-2 text-sm font-inter font-medium text-white tracking-wide hover:opacity-90 transition-opacity">
             View Details
             <IoIosArrowForward size={15} />
-          </button>
+          </span>
         </div>
       </div>
     </Link>

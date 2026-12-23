@@ -22,7 +22,7 @@ const Footer = () => {
               <h3 className="text-[#eaebee] font-semibold tracking-wider flex">
                 THCH ZO<span className="text-[#c0b9f6]">NE</span>
               </h3>
-              <span className="text-[#6a6c7a] tracking-wider text-[8px]">
+              <span className="text-[#B1B6C5] tracking-wider text-[8px]">
                 COMPUTER SOLUTIONS
               </span>
             </div>
@@ -68,39 +68,75 @@ const Footer = () => {
             Quick Links
           </h3>
           <ul className="space-y-3 text-[#cbd5db] text-sm">
-            <li className="hover:text-[#6636e5] active:text-[#6636e5] uppercase font-inter tracking-[2px] text-[12px]  transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5] font-inter tracking-[0.8px] text-[14px]  transition-colors duration-300 py-1">
               <Link to="/">Home</Link>
             </li>
-            <li className="hover:text-[#6636e5] active:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5] font-inter tracking-[0.8px] text-[14px] transition-colors duration-300 py-1">
               <Link to="/about">About Us</Link>
             </li>
-            <li className="hover:text-[#6636e5] active:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5] font-inter tracking-[0.8px] text-[14px] transition-colors duration-300 py-1">
               <Link to="/products">Products</Link>
             </li>
-            <li className="hover:text-[#6636e5] active:text-[#6636e5]  uppercase font-inter tracking-[2px] text-[12px] transition-colors duration-300 py-1">
+            <li className="hover:text-[#6636e5] active:text-[#6636e5] font-inter tracking-[0.8px] text-[14px] transition-colors duration-300 py-1">
               <Link to="/contact-us">Contact</Link>
             </li>
           </ul>
         </div>
 
         {/* Contact Info */}
-        <div className="z-10 ">
-          <h3 className="font-semibold mb-4 text-[#ffffff] font-inter">
+        <div className="z-10">
+          <h3 className="font-semibold mb-4 text-base text-[#ffffff] font-inter tracking-wide">
             Contact Info
           </h3>
-          <ul className="space-y-3 text-[#e6ebee] text-sm font-inter">
-            <li className="flex items-center gap-2 py-1">
-              <GrLocationPin className="text-[#a395cd]" /> 123 Tech Street,
-              Digital City
+          <ul className="space-y-3 text-[#cbd5db] text-sm font-inter">
+            <li className="flex items-start gap-3 py-1">
+              <GrLocationPin
+                size={18}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-[#a395cd]"
+              />
+              <span className="leading-relaxed">
+                123 Tech Street, Digital City
+              </span>
             </li>
-            <li className="flex items-center gap-2 py-1">
-              <FiPhone className="text-[#a395cd]" /> +1 (555) 123-4567
+
+            <li className="flex items-center gap-3 py-1">
+              <FiPhone
+                size={17}
+                aria-hidden="true"
+                className="shrink-0 text-[#a395cd]"
+              />
+              <a
+                href="tel:+15551234567"
+                className="hover:text-[#a79eff] transition-colors duration-200"
+              >
+                +1 (555) 123-4567
+              </a>
             </li>
-            <li className="flex items-center gap-2 py-1">
-              <FiMail className="text-[#a395cd]" /> info@techzone.com
+
+            <li className="flex items-center gap-3 py-1">
+              <FiMail
+                size={17}
+                aria-hidden="true"
+                className="shrink-0 text-[#a395cd]"
+              />
+              <a
+                href="mailto:info@techzone.com"
+                className="break-all hover:text-[#a79eff] transition-colors duration-200"
+              >
+                info@techzone.com
+              </a>
             </li>
-            <li className="flex items-center gap-2 text-white/50 py-1">
-              <FiClock className="text-[#a395cd]" /> Mon-Sat : 9:00 AM - 6:00 PM
+
+            <li className="flex items-start gap-3 py-1">
+              <FiClock
+                size={17}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-[#a395cd]"
+              />
+              <span className="text-[#9ca7b8] leading-relaxed">
+                Mon-Sat : 9:00 AM - 6:00 PM
+              </span>
             </li>
           </ul>
         </div>

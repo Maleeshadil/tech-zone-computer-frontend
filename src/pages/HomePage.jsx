@@ -1,6 +1,7 @@
 import { IoIosArrowForward } from "react-icons/io";
 import { BiShoppingBag } from "react-icons/bi";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import ChooseCard from "../components/ChooseCard";
 import CategorySection from "../components/CategorySection";
 import FeaturedProducts from "../components/FeaturedProducts";
@@ -51,15 +52,21 @@ const HomePage = () => {
             </p>
 
             <div className="mt-4 flex gap-2 md:gap-4">
-              <button className="flex items-center gap-1 md:gap-2 whitespace-nowrap home-shop-now-btn-bg text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-inter font-medium tracking-[1px] hover:opacity-90 transition-opacity">
+              <Link
+                to="/products"
+                className="flex items-center gap-1 md:gap-2 whitespace-nowrap home-shop-now-btn-bg text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-inter font-medium tracking-[1px] hover:opacity-90 transition-opacity"
+              >
                 <BiShoppingBag size={16} className="md:w-5 md:h-5" />
                 Shop Now
-              </button>
+              </Link>
 
-              <button className="flex items-center gap-1 md:gap-2 whitespace-nowrap border border-white/20 text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-inter font-medium tracking-[1px] hover:bg-white/5 transition-colors">
+              <Link
+                to="/products"
+                className="flex items-center gap-1 md:gap-2 whitespace-nowrap border border-white/20 text-white px-3 md:px-6 py-2 md:py-3 rounded-lg text-[10px] md:text-base font-inter font-medium tracking-[1px] hover:bg-white/5 transition-colors"
+              >
                 Explore Products
                 <IoIosArrowForward size={16} className="md:w-5 md:h-5" />
-              </button>
+              </Link>
             </div>
 
             {/* STATS */}
