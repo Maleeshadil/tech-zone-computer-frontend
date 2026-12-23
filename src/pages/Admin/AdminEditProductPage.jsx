@@ -7,6 +7,7 @@ import {
   AiOutlineCloseCircle,
 } from "react-icons/ai";
 import { CiTrash } from "react-icons/ci";
+import { FiImage, FiSliders, FiTag, FiArrowLeft } from "react-icons/fi";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { productValidation } from "../../validations/ProductValidation";
 import { useState, useEffect, useRef } from "react";
@@ -15,12 +16,17 @@ import mediaUpload from "../../utils/mediaUpload";
 import toast from "react-hot-toast";
 import ThreeDotsAnimation from "../../components/ThreeDotsAnimation";
 
+const inputClass =
+  "w-full rounded-xl border border-white/10 bg-[#080f20] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#5b47fb] focus:outline-none transition-colors";
+const labelClass = "block text-xs font-semibold tracking-wide text-slate-300 mb-2";
+
 const AdminEditProductPage = () => {
   const navigate = useNavigate();
   const { productId } = useParams();
   const fileInputRef = useRef(null);
 
   const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
 
   // Existing image URLs from the database
@@ -45,31 +51,31 @@ const AdminEditProductPage = () => {
     specifications: [],
   });
 
-const specificationNames = [
-  "Processor",
-  "Memory",
-  "Display",
-  "RAM",
-  "Graphics",
-  "Storage",
-  "GPU",
-  "Screen Size",
-  "Refresh Rate",
-  "Resolution",
-  "Panel Type",
-  "Battery",
-  "Operating System",
-  "Warranty",
-  "USB Port(s)",
-  "Camera",
-  "Keyboard",
-  "WiFi",
-  "Audio",
-  "Operating system",
-  "Weight",
-  "Touchscreen",
-  "Color"
-];
+  const specificationNames = [
+    "Processor",
+    "Memory",
+    "Display",
+    "RAM",
+    "Graphics",
+    "Storage",
+    "GPU",
+    "Screen Size",
+    "Refresh Rate",
+    "Resolution",
+    "Panel Type",
+    "Battery",
+    "Operating System",
+    "Warranty",
+    "USB Port(s)",
+    "Camera",
+    "Keyboard",
+    "WiFi",
+    "Audio",
+    "Operating system",
+    "Weight",
+    "Touchscreen",
+    "Color",
+  ];
 
   useEffect(() => {
     const fetchProductData = async () => {
@@ -158,6 +164,7 @@ const specificationNames = [
 
   const handleUpdate = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
     // For validation, combine existing images count + new files count
     const totalImages = existingImages.length + newImageFiles.length;
@@ -173,11 +180,12 @@ const specificationNames = [
     }
 
     try {
-      // Upload new image files 
+      setSubmitting(true);
+      // Upload new image files
       let newUploadedUrls = [];
       if (newImageFiles.length > 0) {
         newUploadedUrls = await Promise.all(
-          newImageFiles.map((file) => mediaUpload(file))
+          newImageFiles.map((file) => mediaUpload(file)),
         );
       }
 
@@ -198,7 +206,7 @@ const specificationNames = [
 
       const res = await api.put(
         `/admin/products/${productId}`,
-        productDataToSubmit
+        productDataToSubmit,
       );
 
       toast.success(res.data.message || "Product updated successfully!");
@@ -207,84 +215,118 @@ const specificationNames = [
     } catch (error) {
       console.error("Failed to update product:", error);
       toast.error("Failed to update product.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   if (loading) {
-    return <ThreeDotsAnimation />;
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <ThreeDotsAnimation />
+      </div>
+    );
   }
 
   return (
-    <div className=" h-full flex flex-col items-center text-white border-2 border-white/10 rounded-lg bg-[#0e1423]">
-      <div className="min-h-[100px] w-full admin-page-header p-4 rounded-tl-lg rounded-tr-lg shadow-2xl">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between w-full h-full gap-4">
-          {/* Left Section (Icon + Text) */}
-          <div className="flex items-center gap-3">
-            <div className="bg-[#4F5BDB] p-2 rounded">
-              <AiOutlineProduct className="text-xl md:text-2xl text-white" />
+    <div className="w-full text-white space-y-5 pb-8">
+      {/* Header Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-r from-[#0c1328] via-[#13173a] to-[#0c1328] px-6 py-5 shadow-lg">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-20 h-64 w-96 rounded-full bg-[#5b47fb]/20 blur-3xl"
+        />
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6d28d9] to-[#4f46e5] shadow-[0_0_20px_rgba(109,40,217,0.45)]">
+              <AiOutlineProduct className="text-2xl text-white" />
             </div>
-
             <div>
-              <h2 className="text-lg md:text-xl font-semibold leading-tight">
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/admin/products"
+                  className="text-xs text-slate-400 hover:text-white transition inline-flex items-center gap-1"
+                >
+                  <FiArrowLeft size={12} />
+                  Products
+                </Link>
+                <span className="text-xs text-slate-600">/</span>
+                <span className="text-xs text-purple-300 font-medium">
+                  {productData.productId || "Edit Product"}
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-0.5">
                 Edit Product
-              </h2>
-              <p className="text-white/60 text-xs md:text-sm mt-0.5">
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-300/80 mt-0.5">
                 Edit the product details and update your store
               </p>
             </div>
           </div>
 
-          {/* Right Section (Buttons) */}
-          <div className="flex items-center gap-2 w-full md:w-auto">
-            <button
-              onClick={handleUpdate}
-              className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-[#17b156] text-xs md:text-sm text-white rounded flex items-center justify-center gap-2 hover:bg-[#149647] transition-colors"
-            >
-              <AiOutlineCheck />
-              <span className="hidden sm:inline">Update product</span>
-              <span className="sm:hidden">Update</span>
-            </button>
+          <div className="flex items-center gap-3 w-full md:w-auto">
             <Link
               to="/admin/products"
-              className="flex-1 md:flex-none px-3 md:px-4 py-2 bg-transparent border-2 border-white/10 rounded text-xs md:text-sm text-white flex items-center justify-center gap-2 hover:bg-white/5 transition-colors"
+              className="flex-1 md:flex-none px-4 py-2.5 rounded-xl border border-white/10 bg-[#080f20] text-xs sm:text-sm font-medium text-slate-200 flex items-center justify-center gap-2 hover:border-white/25 hover:text-white transition"
             >
               <AiOutlineClose />
               Cancel
             </Link>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleUpdate}
+              className="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#10b981] to-[#059669] hover:brightness-110 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 shadow-[0_6px_18px_-4px_rgba(16,185,129,0.55)] transition cursor-pointer disabled:opacity-60"
+            >
+              <AiOutlineCheck />
+              <span className="hidden sm:inline">
+                {submitting ? "Updating..." : "Update product"}
+              </span>
+              <span className="sm:hidden">
+                {submitting ? "Updating..." : "Update"}
+              </span>
+            </button>
           </div>
         </div>
       </div>
-      <div className="w-full p-2 md:p-4">
-        <div className="border border-white/2 p-3 md:p-4 bg-[#0e1624] w-full flex flex-wrap shadow-2xl rounded-lg">
-          <div className="w-full md:w-1/4 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Product ID
-            </label>
+
+      {/* Main Form Card */}
+      <div className="rounded-2xl border border-white/10 bg-[#0b1224] p-5 md:p-6 shadow-xl">
+        <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-white/10">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5b47fb]/20 text-purple-300">
+            <FiTag size={15} />
+          </div>
+          <h2 className="text-base font-bold text-white">Product Details</h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div className="lg:col-span-2">
+            <label className={labelClass}>Product ID</label>
             <input
               type="text"
               name="productId"
               value={productData.productId}
               disabled
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white/50 cursor-not-allowed"
+              className={`${inputClass} text-slate-400 opacity-70 cursor-not-allowed`}
             />
           </div>
-          <div className="w-full md:w-3/4 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Name
-            </label>
+
+          <div className="lg:col-span-4">
+            <label className={labelClass}>Name</label>
             <input
               type="text"
               name="name"
               value={productData.name}
               onChange={handleInputChange}
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={inputClass}
             />
             {errors.name && (
-              <p className="text-red-500 text-xs mt-1">{errors.name}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.name}</p>
             )}
           </div>
-          <div className="w-full p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
+
+          <div className="sm:col-span-2 lg:col-span-6">
+            <label className={labelClass}>
               Alternative Names (comma separated)
             </label>
             <input
@@ -292,70 +334,79 @@ const specificationNames = [
               name="altNames"
               value={productData.altNames}
               onChange={handleInputChange}
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={inputClass}
             />
             {errors.altNames && (
-              <p className="text-red-500 text-xs mt-1">{errors.altNames}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.altNames}</p>
             )}
           </div>
-          <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Price (Rs.)
-            </label>
+
+          <div className="lg:col-span-2">
+            <label className={labelClass}>Price (Rs.)</label>
             <input
               type="number"
               name="price"
               value={productData.price}
               onChange={handleInputChange}
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={inputClass}
             />
             {errors.price && (
-              <p className="text-red-500 text-xs mt-1">{errors.price}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.price}</p>
             )}
           </div>
-          <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Labelled Price (Rs.)
-            </label>
+
+          <div className="lg:col-span-2">
+            <label className={labelClass}>Labelled Price (Rs.)</label>
             <input
               type="number"
               name="labelledPrice"
               value={productData.labelledPrice}
               onChange={handleInputChange}
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={inputClass}
             />
             {errors.labelledPrice && (
-              <p className="text-red-500 text-xs mt-1">
+              <p className="text-rose-400 text-xs mt-1.5">
                 {errors.labelledPrice}
               </p>
             )}
           </div>
-          <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Category
-            </label>
+
+          <div className="sm:col-span-2 lg:col-span-2">
+            <label className={labelClass}>Category</label>
             <select
-              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              className={inputClass}
               name="category"
               value={productData.category}
               onChange={handleInputChange}
             >
-              <option>Laptop</option>
-              <option>Monitor</option>
-              <option>Mobile</option>
-              <option>Graphic Card</option>
-              <option>KeyBoard</option>
-              <option>Mouse</option>
+              <option className="bg-[#080f20]">Laptop</option>
+              <option className="bg-[#080f20]">Monitor</option>
+              <option className="bg-[#080f20]">Mobile</option>
+              <option className="bg-[#080f20]">Graphic Card</option>
+              <option className="bg-[#080f20]">KeyBoard</option>
+              <option className="bg-[#080f20]">Mouse</option>
             </select>
             {errors.category && (
-              <p className="text-red-500 text-xs mt-1">{errors.category}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.category}</p>
             )}
           </div>
-          <div className="w-full p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Images
-            </label>
-            <div className="flex flex-col sm:flex-row gap-2 items-start sm:items-center">
+
+          {/* Images */}
+          <div className="sm:col-span-2 lg:col-span-6">
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-xs font-semibold tracking-wide text-slate-300 flex items-center gap-1.5">
+                <FiImage size={14} className="text-purple-400" />
+                Images
+              </label>
+              <span className="text-xs text-slate-400">
+                {existingImages.length} existing + {newImageFiles.length} new{" "}
+                {existingImages.length + newImageFiles.length === 1
+                  ? "image"
+                  : "images"}
+              </span>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-[#080f20] p-4">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -367,221 +418,235 @@ const specificationNames = [
                   setNewImageFiles((prev) => [...prev, ...files]);
                 }}
               />
-              <span className="text-xs md:text-sm text-white/60">
-                {existingImages.length} existing + {newImageFiles.length} new{" "}
-                {existingImages.length + newImageFiles.length === 1
-                  ? "image"
-                  : "images"}
-              </span>
+
+              <div className="flex gap-3 flex-wrap items-center">
+                {existingImages.map((url, index) => (
+                  <div key={`existing-${index}`} className="relative w-20 h-20">
+                    <img
+                      src={url}
+                      alt={`existing-${index}`}
+                      className="w-full h-full object-cover rounded-xl border border-white/15 bg-[#0b1224]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removeExistingImage(index)}
+                      className="absolute -top-2 -right-2 bg-rose-500 rounded-full p-0.5 hover:bg-rose-600 transition-colors shadow-md cursor-pointer"
+                    >
+                      <AiOutlineCloseCircle className="text-white text-lg" />
+                    </button>
+                  </div>
+                ))}
+
+                {newImageFiles.map((file, index) => (
+                  <div key={`new-${index}`} className="relative w-20 h-20">
+                    <img
+                      src={URL.createObjectURL(file)}
+                      alt={`new-${index}`}
+                      className="w-full h-full object-cover rounded-xl border-2 border-[#5b47fb] bg-[#0b1224]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removeNewImage(index)}
+                      className="absolute -top-2 -right-2 bg-rose-500 rounded-full p-0.5 hover:bg-rose-600 transition-colors shadow-md cursor-pointer"
+                    >
+                      <AiOutlineCloseCircle className="text-white text-lg" />
+                    </button>
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-20 h-20 border-2 border-dashed border-white/15 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-[#5b47fb] hover:bg-[#5b47fb]/10 transition-all cursor-pointer"
+                >
+                  <AiOutlinePlus className="text-xl text-purple-400" />
+                  <span className="text-[10px] text-slate-400">Upload</span>
+                </button>
+              </div>
               {errors.images && (
-                <p className="text-red-500 text-xs mt-1">{errors.images}</p>
+                <p className="text-rose-400 text-xs mt-2">{errors.images}</p>
               )}
             </div>
-            <div className="flex gap-2 mt-2 flex-wrap">
-              {/* Existing images (from database) */}
-              {existingImages.map((url, index) => (
-                <div
-                  key={`existing-${index}`}
-                  className="relative w-16 h-16 sm:w-20 sm:h-20"
-                >
-                  <img
-                    src={url}
-                    alt={`existing-${index}`}
-                    className="w-full h-full object-cover rounded-md border-2 border-[#2b384c]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeExistingImage(index)}
-                    className="absolute -top-2 -right-2 bg-red-500 rounded-full p-0.5 hover:bg-red-600 transition-colors"
-                  >
-                    <AiOutlineCloseCircle className="text-white text-lg" />
-                  </button>
-                </div>
-              ))}
-              {/* New files (to be uploaded) */}
-              {newImageFiles.map((file, index) => (
-                <div
-                  key={`new-${index}`}
-                  className="relative w-16 h-16 sm:w-20 sm:h-20"
-                >
-                  <img
-                    src={URL.createObjectURL(file)}
-                    alt={`new-${index}`}
-                    className="w-full h-full object-cover rounded-md border-2 border-[#4F5BDB]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeNewImage(index)}
-                    className="absolute -top-2 -right-2 bg-red-500 rounded-full p-0.5 hover:bg-red-600 transition-colors"
-                  >
-                    <AiOutlineCloseCircle className="text-white text-lg" />
-                  </button>
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-16 h-16 sm:w-20 sm:h-20 border-2 border-dashed border-[#2b384c] rounded-md flex items-center justify-center hover:border-[#4F5BDB] transition-colors"
-              >
-                <AiOutlinePlus className="text-xl sm:text-2xl text-white/40" />
-              </button>
-            </div>
           </div>
-          <div className="w-full p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Description
-            </label>
+
+          <div className="sm:col-span-2 lg:col-span-6">
+            <label className={labelClass}>Description</label>
             <textarea
               rows="4"
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={`${inputClass} resize-y`}
               name="description"
               value={productData.description}
               onChange={handleInputChange}
             ></textarea>
             {errors.description && (
-              <p className="text-red-500 text-xs mt-1">{errors.description}</p>
+              <p className="text-rose-400 text-xs mt-1.5">
+                {errors.description}
+              </p>
             )}
           </div>
-          <div className="w-full sm:w-1/2 lg:w-1/6 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Brand
-            </label>
+
+          <div className="lg:col-span-1">
+            <label className={labelClass}>Brand</label>
             <select
-              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              className={inputClass}
               name="brand"
               value={productData.brand}
               onChange={handleInputChange}
             >
-              <option value="Apple">Apple</option>
-              <option value="Samsung">Samsung</option>
-              <option value="Sony">Sony</option>
-              <option value="Dell">Dell</option>
-              <option value="HP">HP</option>
-              <option value="Lenovo">Lenovo</option>
-              <option value="Asus">Asus</option>
-              <option value="Acer">Acer</option>
-              <option value="Nvidia">Nvidia</option>
-              <option value="AMD">AMD</option>
-              <option value="MSI">MSI</option>
-              <option value="Others">Others</option>
+              <option value="Apple" className="bg-[#080f20]">Apple</option>
+              <option value="Samsung" className="bg-[#080f20]">Samsung</option>
+              <option value="Sony" className="bg-[#080f20]">Sony</option>
+              <option value="Dell" className="bg-[#080f20]">Dell</option>
+              <option value="HP" className="bg-[#080f20]">HP</option>
+              <option value="Lenovo" className="bg-[#080f20]">Lenovo</option>
+              <option value="Asus" className="bg-[#080f20]">Asus</option>
+              <option value="Acer" className="bg-[#080f20]">Acer</option>
+              <option value="Nvidia" className="bg-[#080f20]">Nvidia</option>
+              <option value="AMD" className="bg-[#080f20]">AMD</option>
+              <option value="MSI" className="bg-[#080f20]">MSI</option>
+              <option value="Others" className="bg-[#080f20]">Others</option>
             </select>
             {errors.brand && (
-              <p className="text-red-500 text-xs mt-1">{errors.brand}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.brand}</p>
             )}
           </div>
-          <div className="w-full sm:w-1/2 lg:w-1/3 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Model
-            </label>
+
+          <div className="lg:col-span-2">
+            <label className={labelClass}>Model</label>
             <input
               type="text"
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={inputClass}
               name="model"
               value={productData.model}
               onChange={handleInputChange}
             />
             {errors.model && (
-              <p className="text-red-500 text-xs mt-1">{errors.model}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.model}</p>
             )}
           </div>
-          <div className="w-1/2 sm:w-1/4 lg:w-1/6 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Stock
-            </label>
+
+          <div className="lg:col-span-1">
+            <label className={labelClass}>Stock</label>
             <input
               type="number"
-              className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+              className={inputClass}
               name="stock"
               value={productData.stock}
               onChange={handleInputChange}
             />
             {errors.stock && (
-              <p className="text-red-500 text-xs mt-1">{errors.stock}</p>
+              <p className="text-rose-400 text-xs mt-1.5">{errors.stock}</p>
             )}
           </div>
-          <div className="w-1/2 sm:w-1/4 lg:w-1/6 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              Availability
-            </label>
+
+          <div className="lg:col-span-1">
+            <label className={labelClass}>Availability</label>
             <select
-              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              className={inputClass}
               name="isAvailable"
               value={productData.isAvailable}
               onChange={handleInputChange}
             >
-              <option value={true}>Available</option>
-              <option value={false}>Out of Stock</option>
+              <option value={true} className="bg-[#080f20]">
+                Available
+              </option>
+              <option value={false} className="bg-[#080f20]">
+                Out of Stock
+              </option>
             </select>
+            {errors.isAvailable && (
+              <p className="text-rose-400 text-xs mt-1.5">
+                {errors.isAvailable}
+              </p>
+            )}
           </div>
-          {errors.isAvailable && (
-            <p className="text-red-500 text-xs mt-1">{errors.isAvailable}</p>
-          )}
-          <div className="w-full sm:w-1/2 lg:w-1/6 p-2">
-            <label className="text-[#7989a1] block mb-2 font-semibold text-sm">
-              New Arrival
-            </label>
+
+          <div className="lg:col-span-1">
+            <label className={labelClass}>New Arrival</label>
             <select
-              className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+              className={inputClass}
               name="isNewArrival"
               value={productData.isNewArrival}
               onChange={handleInputChange}
             >
-              <option value={true}>Yes</option>
-              <option value={false}>No</option>
+              <option value={true} className="bg-[#080f20]">
+                Yes
+              </option>
+              <option value={false} className="bg-[#080f20]">
+                No
+              </option>
             </select>
             {errors.isNewArrival && (
-              <p className="text-red-500 text-xs mt-1">{errors.isNewArrival}</p>
+              <p className="text-rose-400 text-xs mt-1.5">
+                {errors.isNewArrival}
+              </p>
             )}
           </div>
         </div>
+      </div>
 
-        {/* Specifications Section */}
-        <div className="border border-white/2 p-3 md:p-4 bg-[#0e1624] w-full shadow-2xl rounded-lg mt-4">
-          <div className="flex items-center justify-between mb-4">
-            <label className="text-[#7989a1] font-semibold text-sm">
-              Specifications
-            </label>
-            <button
-              type="button"
-              onClick={addSpecification}
-              className="px-3 py-1.5 bg-[#4F5BDB] text-xs text-white rounded flex items-center gap-1 hover:bg-[#3f4bc7] transition-colors"
-            >
-              <AiOutlinePlus />
-              Add Specification
-            </button>
+      {/* Specifications Section */}
+      <div className="rounded-2xl border border-white/10 bg-[#0b1224] p-5 md:p-6 shadow-xl">
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5b47fb]/20 text-purple-300">
+              <FiSliders size={15} />
+            </div>
+            <h2 className="text-base font-bold text-white">Specifications</h2>
           </div>
+          <button
+            type="button"
+            onClick={addSpecification}
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#5b47fb] to-[#6d28d9] hover:brightness-110 text-xs font-semibold text-white flex items-center gap-1.5 shadow-[0_6px_18px_-4px_rgba(91,71,251,0.55)] transition cursor-pointer"
+          >
+            <AiOutlinePlus />
+            Add Specification
+          </button>
+        </div>
+
+        {productData.specifications.length === 0 ? (
+          <p className="text-xs text-slate-400 py-3">
+            No specifications added yet. Click &quot;Add Specification&quot; to include hardware details.
+          </p>
+        ) : (
           <div className="space-y-3">
             {productData.specifications.map((spec, index) => (
               <div
                 key={index}
-                className="flex flex-col sm:flex-row gap-2 items-start sm:items-end"
+                className="flex flex-col sm:flex-row gap-3 items-start sm:items-end rounded-xl border border-white/5 bg-[#0f172e]/70 p-3"
               >
                 <div className="w-full sm:w-1/2">
-                  <label className="text-[#7989a1] block mb-1 text-xs">
+                  <label className="text-slate-400 block mb-1.5 text-xs font-medium">
                     Specification Name
                   </label>
                   <select
-                    className="border border-[#2b384c] rounded-md p-2 w-full bg-transparent text-sm text-white"
+                    className={inputClass}
                     value={spec.name}
                     onChange={(e) =>
                       handleSpecificationChange(index, "name", e.target.value)
                     }
                   >
-                    <option value="">Select Specification</option>
-                    {specificationNames.map((name) => (
-                      <option key={name} value={name}>
+                    <option value="" className="bg-[#080f20]">
+                      Select Specification
+                    </option>
+                    {specificationNames.map((name, idx) => (
+                      <option
+                        key={`${name}-${idx}`}
+                        value={name}
+                        className="bg-[#080f20]"
+                      >
                         {name}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="w-full sm:w-1/2">
-                  <label className="text-[#7989a1] block mb-1 text-xs">
+                  <label className="text-slate-400 block mb-1.5 text-xs font-medium">
                     Specification Value
                   </label>
                   <input
                     type="text"
-                    className="border border-[#2b384c] rounded-md p-2 w-full text-sm bg-transparent text-white"
+                    className={inputClass}
                     value={spec.value}
                     onChange={(e) =>
                       handleSpecificationChange(index, "value", e.target.value)
@@ -592,32 +657,27 @@ const specificationNames = [
                 <button
                   type="button"
                   onClick={() => removeSpecification(index)}
-                  className="px-3 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors w-full sm:w-auto flex items-center justify-center gap-2"
+                  className="px-3.5 py-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <CiTrash className="text-lg" />
-                  <span className="sm:hidden">Remove</span>
+                  <span className="sm:hidden text-xs font-medium">Remove</span>
                 </button>
               </div>
             ))}
           </div>
-        </div>
+        )}
+      </div>
 
-        {/* Bottom Section */}
-        <div className="flex gap-4 mt-4">
-          {/* Note */}
-          <div className="w-full bg-[#0e1624] border border-white/5 rounded-lg p-3 md:p-4">
-            <h3 className="text-base md:text-lg text-[#4b58e9] font-medium mb-2 flex items-center gap-2">
-              <AiOutlineInfoCircle />
-              Note
-            </h3>
-            <p className="text-xs md:text-sm text-white/60 leading-relaxed">
-              Make sure all information is correct before updating.
-            </p>
-            <p className="text-xs md:text-sm text-white/60 leading-relaxed mt-1">
-              If no new images are selected, the current images will be kept.
-            </p>
-          </div>
-        </div>
+      {/* Note Section */}
+      <div className="rounded-2xl border border-white/10 bg-[#0b1224] p-5 shadow-lg">
+        <h3 className="text-sm font-semibold text-purple-300 mb-2 flex items-center gap-2">
+          <AiOutlineInfoCircle className="text-base" />
+          Note
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Make sure all information is correct before updating. If no new images
+          are selected, the current images will be kept.
+        </p>
       </div>
     </div>
   );

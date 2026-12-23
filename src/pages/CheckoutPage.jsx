@@ -151,6 +151,7 @@ const CheckoutPage = () => {
       if (!buyNowItem) {
         clearCart({ silent: true });
       }
+      window.dispatchEvent(new Event("admin-orders-updated"));
       setStep(4);
       window.scrollTo({ top: 0, behavior: "smooth" });
       toast.success(

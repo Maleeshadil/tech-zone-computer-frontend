@@ -12,6 +12,7 @@ import AdminAddProductPage from "./pages/Admin/AdminAddProductPage.jsx";
 import AdminOrderPage from "./pages/Admin/AdminOrderPage.jsx";
 import AdminEditProductPage from "./pages/Admin/AdminEditProductPage.jsx";
 import AdminProductPage from "./pages/Admin/AdminProductPage.jsx";
+import AdminCustomersPage from "./pages/Admin/AdminCustomersPage.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsAndCondition from "./pages/TermsAndCondition.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
@@ -55,7 +56,10 @@ function App() {
           </Route>
           {/* Admin Layout */} {/* ADMIN ONLY */}
           <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
             <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="users" element={<AdminCustomersPage />} />
+            <Route path="customers" element={<AdminCustomersPage />} />
             <Route path="products" element={<AdminProductPage />} />
             <Route path="add-product" element={<AdminAddProductPage />} />
             <Route

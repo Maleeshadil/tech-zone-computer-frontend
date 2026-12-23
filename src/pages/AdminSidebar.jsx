@@ -1,6 +1,16 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { RxDashboard } from "react-icons/rx";
-import { FiShoppingCart, FiUsers, FiSettings, FiMenu, FiX } from "react-icons/fi";
+import {
+  FiShoppingCart,
+  FiUsers,
+  FiSettings,
+  FiMenu,
+  FiX,
+  FiTag,
+  FiLogOut,
+  FiExternalLink,
+} from "react-icons/fi";
 import { MdOutlineRateReview } from "react-icons/md";
 import { HiOutlineDocumentReport } from "react-icons/hi";
 import { AiOutlineProduct } from "react-icons/ai";
@@ -9,8 +19,21 @@ import { useAuthContext } from "../context/useAuthContext.js";
 import { useState } from "react";
 
 const AdminSidebar = () => {
-  const { user } = useAuthContext();
+  const { user, logout } = useAuthContext();
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    setIsOpen(false);
+    try {
+      await logout();
+      navigate("/login");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Logout failed. Please try again.",
+      );
+    }
+  };
 
   return (
     <>
@@ -38,7 +61,7 @@ const AdminSidebar = () => {
       <div
         className={`fixed z-40 transition-transform duration-300 lg:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className="w-[250px] h-screen bg-[#080e1d] shadow-2xl flex flex-col">
+        <div className="w-[250px] h-screen bg-[#040F22] shadow-2xl flex flex-col">
           <div className="flex flex-col items-center px-4 py-4 gap-2">
             <div className="flex items-center gap-3">
               <img
@@ -46,33 +69,33 @@ const AdminSidebar = () => {
                 alt="logo"
                 className="w-[42px] h-[42px] rounded-full"
               />
-              <h3 className="text-lg font-semibold flex gap-2">
-                <span className="text-[#f7f6f8]">TECH</span>
-                <span className="text-[#3f3ed5]">ZONE</span>
-              </h3>
-            </div>
-            <div className="flex items-center gap-2 w-full justify-center">
-              <span className="w-8 sm:w-12 h-[1px] bg-[#8b8d98]"></span>
-              <span className="text-[#8b8d98] text-[9px] sm:text-[10px] tracking-wider whitespace-nowrap">
-                ADMIN PANEL
-              </span>
-              <span className="w-8 sm:w-12 h-[1px] bg-[#8b8d98]"></span>
+              <div className="flex flex-col leading-tight">
+                <h3 className="text-lg font-semibold flex gap-1.5">
+                  <span className="text-[#f7f6f8]">TECH</span>
+                  <span className="text-[#3f3ed5]">ZONE</span>
+                </h3>
+                <span className="text-[#8b8d98] text-[9px] tracking-widest uppercase">
+                  COMPUTER SOLUTION
+                </span>
+              </div>
             </div>
           </div>
           <div className="border-t  border-white/10 my-2"></div>
-          <div className="flex-1 px-4 py-4 flex flex-col">
-            <nav className="space-y-2">
+          <div className="flex-1 px-4 py-4 flex flex-col overflow-y-auto dark-scrollbar">
+            <nav className="space-y-1.5">
               <NavLink
                 to="/admin"
                 end
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <RxDashboard className="text-xl" />
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <RxDashboard className="text-xl text-[#9CA2E9]" />
+                </div>
                 <span>Dashboard</span>
               </NavLink>
 
@@ -81,12 +104,14 @@ const AdminSidebar = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <FiUsers className="text-xl" />
-                <span>Users</span>
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <FiUsers className="text-xl text-[#9CA2E9]" />
+                </div>
+                <span>Customers</span>
               </NavLink>
 
               <NavLink
@@ -94,11 +119,13 @@ const AdminSidebar = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <AiOutlineProduct className="text-xl" />
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <AiOutlineProduct className="text-xl text-[#9CA2E9]" />
+                </div>
                 <span>Products</span>
               </NavLink>
 
@@ -107,11 +134,13 @@ const AdminSidebar = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <FiShoppingCart className="text-xl" />
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <FiShoppingCart className="text-xl text-[#9CA2E9]" />
+                </div>
                 <span>Orders</span>
               </NavLink>
 
@@ -120,12 +149,29 @@ const AdminSidebar = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <MdOutlineRateReview className="text-xl" />
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <MdOutlineRateReview className="text-xl text-[#9CA2E9]" />
+                </div>
                 <span>Reviews</span>
+              </NavLink>
+
+              <NavLink
+                to="/admin/promotions"
+                onClick={() => setIsOpen(false)}
+                className={({ isActive }) =>
+                  isActive
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
+                }
+              >
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <FiTag className="text-xl text-[#9CA2E9]" />
+                </div>
+                <span>Promotions</span>
               </NavLink>
 
               <NavLink
@@ -133,11 +179,13 @@ const AdminSidebar = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <HiOutlineDocumentReport className="text-xl" />
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <HiOutlineDocumentReport className="text-xl text-[#9CA2E9]" />
+                </div>
                 <span>Reports</span>
               </NavLink>
 
@@ -146,13 +194,39 @@ const AdminSidebar = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   isActive
-                    ? "flex gap-3 items-center text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#fcfcfd] hover:text-[#3f3ed5] p-3"
+                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
+                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
                 }
               >
-                <FiSettings className="text-xl" />
+                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                  <FiSettings className="text-xl text-[#9CA2E9]" />
+                </div>
                 <span>Settings</span>
               </NavLink>
+
+              <div className="border-t border-white/10 my-2 pt-2 space-y-1">
+                <Link
+                  to="/"
+                  onClick={() => setIsOpen(false)}
+                  className="flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3 rounded-lg transition-colors"
+                >
+                  <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                    <FiExternalLink className="text-xl text-[#9CA2E9]" />
+                  </div>
+                  <span>Go to Site</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full flex gap-3 items-center text-[#737D96] hover:text-rose-400 hover:bg-rose-500/10 p-3 rounded-lg transition-colors cursor-pointer"
+                >
+                  <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                    <FiLogOut className="text-xl text-[#9CA2E9]" />
+                  </div>
+                  <span>Logout</span>
+                </button>
+              </div>
             </nav>
             {/* Bottom Section */}
 
