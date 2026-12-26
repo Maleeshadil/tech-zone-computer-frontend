@@ -45,27 +45,7 @@ const CartSummary = () => {
         </div>
       </div>
 
-      {/* Coupon */}
-      <div className="px-6 py-5 border-b border-[#1a1a2e]">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <FiTag className="text-gray-400" size={16} />
-            <span className="text-sm text-gray-300">Have a coupon code?</span>
-          </div>
-          <FiChevronUp className="text-gray-400" size={16} />
-        </div>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            placeholder="Enter coupon code"
-            className="flex-1 rounded-xl border border-[#2a2a3e] bg-[#13132a] px-4 py-2.5 text-sm text-white outline-none placeholder:text-gray-600 focus:border-purple-500"
-          />
-          <button className="rounded-xl bg-purple-600 hover:bg-purple-700 transition px-5 py-2.5 text-sm font-semibold text-white">
-            Apply
-          </button>
-        </div>
-      </div>
-
+      
       {/* Checkout Button */}
       <div className="px-6 py-5 border-b border-[#1a1a2e]">
         <button

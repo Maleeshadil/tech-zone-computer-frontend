@@ -1,12 +1,45 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import toast from "react-hot-toast";
+import { FaFacebookF, FaInstagram, FaWhatsapp, FaCheck } from "react-icons/fa";
 import { FiPhone, FiMail } from "react-icons/fi";
 import { FaLocationArrow } from "react-icons/fa6";
 import { GrLocationPin } from "react-icons/gr";
 import { FiClock } from "react-icons/fi";
 import { FaArrowUp } from "react-icons/fa";
+import api from "../utils/api.js";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribedMessage, setSubscribedMessage] = useState("");
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+
+    const trimmed = email.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
+
+    try {
+      setSubmitting(true);
+      const res = await api.post("/newsletter/subscribe", { email: trimmed });
+      const msg =
+        res.data?.message || "Successfully subscribed to our newsletter!";
+      toast.success(msg);
+      setSubscribedMessage(msg);
+      setEmail("");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Failed to subscribe. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return (
     <div className="w-full bg-[#080e1f] relative px-10 py-14 border-t border-[#343a4b]">
       <div className="grid md:grid-cols-4 gap-10">
@@ -142,23 +175,48 @@ const Footer = () => {
         </div>
 
         {/* Newsletter & Social Media */}
-        <div className="z-10 ">
+        <div className="z-10">
           <h3 className="font-semibold mb-4 text-[#ffffff] font-inter">
             Stay Connected
           </h3>
-          <p className="text-[#e6ebee] text-sm mb-4 font-inter">
+          <p className="text-[#e6ebee]/80 text-sm mb-4 font-inter leading-relaxed">
             Subscribe to our newsletter for the latest updates and offers.
           </p>
-          <div className="flex item-center bg-white/10 rounded-full overflow-hidden">
+          <form
+            onSubmit={handleSubscribe}
+            className="flex items-center rounded-full border border-white/15 bg-white/10 overflow-hidden focus-within:border-[#6c63ff] transition-colors"
+          >
             <input
               type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (subscribedMessage) setSubscribedMessage("");
+              }}
               placeholder="Enter your email"
-              className="bg-transparent px-4 py-2 outline-none text-sm w-full"
+              aria-label="Email address for newsletter"
+              disabled={submitting}
+              className="bg-transparent px-4 py-2.5 outline-none text-sm text-white placeholder:text-slate-400 w-full"
             />
-            <button className="main-footer-bt-sub-bg px-4 py-2">
-              <FaLocationArrow className="text-[#dadbf7]" />
+            <button
+              type="submit"
+              disabled={submitting}
+              aria-label="Subscribe to newsletter"
+              className="main-footer-bt-sub-bg px-4 py-3 flex items-center justify-center cursor-pointer disabled:opacity-60 hover:brightness-110 transition"
+            >
+              {submitting ? (
+                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              ) : (
+                <FaLocationArrow className="text-[#dadbf7]" />
+              )}
             </button>
-          </div>
+          </form>
+          {subscribedMessage && (
+            <p className="mt-2.5 flex items-center gap-1.5 text-xs text-emerald-400 font-inter">
+              <FaCheck size={11} />
+              <span>{subscribedMessage}</span>
+            </p>
+          )}
         </div>
       </div>
 

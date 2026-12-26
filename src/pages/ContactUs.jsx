@@ -126,7 +126,7 @@ const ContactUs = () => {
                             >
                               {detail}
                             </p>
-                          )
+                          ),
                         )}
                       </div>
                     </div>
@@ -170,7 +170,7 @@ const ContactUs = () => {
             <div className="space-y-4">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="relative">
-                  <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-white" />
+                  <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96]" />
                   <input
                     type="text"
                     name="name"
@@ -179,7 +179,7 @@ const ContactUs = () => {
                   />
                 </div>
                 <div className="relative">
-                  <MdOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-white" />
+                  <MdOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96]" />
                   <input
                     type="email"
                     name="email"
@@ -189,7 +189,7 @@ const ContactUs = () => {
                 </div>
               </div>
               <div className="relative">
-                <GoTag className="absolute left-3 top-1/2 -translate-y-1/2 text-white" />
+                <GoTag className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96]" />
                 <input
                   type="text"
                   name="subject"
@@ -198,7 +198,7 @@ const ContactUs = () => {
                 />
               </div>
               <div className="relative">
-                <MdOutlineEdit className="absolute left-3 top-4 text-white" />
+                <MdOutlineEdit className="absolute left-3 top-4 text-[#737D96]" />
                 <textarea
                   name="message"
                   placeholder="Your Message"
@@ -284,7 +284,7 @@ const ContactUs = () => {
                 />
                 <a
                   className="font-inter font-medium"
-                  href="https://wa.me/1234567890"
+                  href="https://wa.me/94742133196"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

@@ -20,10 +20,10 @@ const LogoutTab = () => {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-xl bg-[#3a2386] flex items-center justify-center">
-          <IoIosLogOut size={24} />
+        <div className="w-10 h-10 rounded-xl bg-[#5b47fb]/50 flex items-center justify-center">
+          <IoIosLogOut size={22} />
         </div>
-        <h2 className="text-2xl font-semibold">Logout</h2>
+        <h2 className="text-base md:text-xl font-semibold">Logout</h2>
       </div>
 
       {/* Content */}

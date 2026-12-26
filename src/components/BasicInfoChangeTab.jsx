@@ -118,8 +118,8 @@ const BasicInfoChangeTab = () => {
     <div className="space-y-8 backdrop-blur-lg border border-white/10 rounded-lg px-4 py-4 ">
       {/* Header */}
       <div className="flex items-center gap-4 border-b border-white/10 pb-5 ">
-        <div className="w-12 h-12 rounded-2xl bg-[#3a2386] flex items-center justify-center">
-          <CgProfile size={24} />
+        <div className="w-10 h-10 rounded-2xl bg-[#5b47fb]/50 flex items-center justify-center">
+          <CgProfile size={22} />
         </div>
         <div>
           <h2 className="text-lg font-semibold text-[#f5f5f6] font-inter">
@@ -188,7 +188,7 @@ const BasicInfoChangeTab = () => {
           {/* First Name and Last Name */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[1px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 ">
                 First Name <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -214,7 +214,7 @@ const BasicInfoChangeTab = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[1px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 ">
                 Last Name <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -241,7 +241,7 @@ const BasicInfoChangeTab = () => {
 
           {/* Email Address */}
           <div className="space-y-2">
-            <p className="text-sm text-white font-inter font-medium mb-2 tracking-[1px]">
+            <p className="text-sm text-white font-inter font-medium mb-2 ">
               Email Address
             </p>
             <div className="relative">
@@ -264,7 +264,7 @@ const BasicInfoChangeTab = () => {
             <button
               onClick={handleSave}
               type="button"
-              className="px-8 py-3 reset-link-btn rounded-lg font-semibold font-inter transition-all flex items-center gap-2 "
+              className="px-6 py-2 bg-gradient-to-r from-[#5b47fb] via-[#4346e8] to-[#2563eb] rounded-lg font-semibold font-inter transition-all flex items-center gap-2 "
             >
               <IoSaveOutline size={20} />
               Save Changes

@@ -56,11 +56,11 @@ const PasswordChangeTab = () => {
     <div className="space-y-8 backdrop-blur-lg border border-white/10 rounded-lg px-4 py-4">
       {/* Header */}
       <div className="flex items-center gap-4 border-b border-white/10 pb-5 ">
-        <div className="w-12 h-12 rounded-2xl bg-[#3a2386] flex items-center justify-center">
-          <CiLock size={24} />
+        <div className="w-10 h-10 rounded-2xl bg-[#5b47fb]/50 flex items-center justify-center">
+          <CiLock size={22} />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-[#f5f5f6] font-inter">
+          <h2 className=" font-semibold text-[#f5f5f6] font-inter">
             Change Password
           </h2>
           <span className="text-sm text-gray-400 font-inter">
@@ -75,7 +75,7 @@ const PasswordChangeTab = () => {
           {/* First Name and Last Name */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 ">
                 Current Password <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -111,7 +111,7 @@ const PasswordChangeTab = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 ">
                 New Password <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -147,7 +147,7 @@ const PasswordChangeTab = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 ">
                 Confirm New Password <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -227,7 +227,7 @@ const PasswordChangeTab = () => {
           {/* Save Button */}
           <div className="flex lg:justify-end justify-center  pt-4">
             <button
-              className="px-8 py-3 reset-link-btn rounded-lg font-medium font-inter transition-all flex items-center gap-2"
+              className="px-6 py-2 reset-link-btn rounded-lg font-medium font-inter transition-all flex items-center gap-2"
               onClick={handleUpdate}
             >
               <CiLock size={20} />
