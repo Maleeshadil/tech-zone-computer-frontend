@@ -9,6 +9,7 @@ import {
   FiSearch,
   FiShoppingBag,
   FiArrowRight,
+  FiEdit3,
 } from "react-icons/fi";
 import api from "../utils/api.js";
 import { useAuthContext } from "../context/useAuthContext.js";
@@ -44,6 +45,15 @@ const getLocalOrders = () => {
   } catch {
     return [];
   }
+};
+
+const isWithinReviewWindow = (order) => {
+  if (order?.status !== "Delivered") return false;
+  const refDate = order.deliveredAt || order.updatedAt || order.orderDate;
+  if (!refDate) return false;
+  const diffDays =
+    (Date.now() - new Date(refDate).getTime()) / (1000 * 60 * 60 * 24);
+  return diffDays >= 3 && diffDays <= 7;
 };
 
 const MyOrdersPage = () => {
@@ -262,34 +272,51 @@ const MyOrdersPage = () => {
                   {/* Items + Meta */}
                   <div className="grid grid-cols-1 gap-6 p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                     {/* Items List */}
-                    <div className="max-h-[210px] space-y-3 overflow-y-auto overscroll-contain cart-scrollbar pr-1">
-                      {(order.items || []).map((item, idx) => (
-                        <div
-                          key={`${order.orderNumber}-${item.productId || idx}`}
-                          className="flex items-center justify-between gap-4 rounded-xl border border-[#1a1a2e] bg-[#13132a] p-3"
-                        >
-                          <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#0d0d1a] p-1">
-                              <img
-                                src={item.image}
-                                alt={item.name}
-                                className="max-h-full object-contain"
-                              />
+                    <div className="max-h-[240px] space-y-3 overflow-y-auto overscroll-contain cart-scrollbar pr-1">
+                      {(order.items || []).map((item, idx) => {
+                        const showWriteReview = isWithinReviewWindow(order);
+                        return (
+                          <div
+                            key={`${order.orderNumber}-${item.productId || idx}`}
+                            className="rounded-xl border border-[#1a1a2e] bg-[#13132a] p-3"
+                          >
+                            <div className="flex items-center justify-between gap-4">
+                              <div className="flex min-w-0 items-center gap-3">
+                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#0d0d1a] p-1">
+                                  <img
+                                    src={item.image}
+                                    alt={item.name}
+                                    className="max-h-full object-contain"
+                                  />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="truncate text-sm font-semibold text-white">
+                                    {item.name}
+                                  </p>
+                                  <p className="text-xs text-gray-400">
+                                    {fmt(item.price)} × {item.qty}
+                                  </p>
+                                </div>
+                              </div>
+                              <span className="shrink-0 text-sm font-semibold text-white">
+                                {fmt(item.price * item.qty)}
+                              </span>
                             </div>
-                            <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-white">
-                                {item.name}
-                              </p>
-                              <p className="text-xs text-gray-400">
-                                {fmt(item.price)} × {item.qty}
-                              </p>
-                            </div>
+
+                            {showWriteReview && item.productId && (
+                              <div className="mt-2.5 flex justify-end border-t border-[#232342] pt-2.5">
+                                <Link
+                                  to={`/reviews?type=product&orderId=${encodeURIComponent(order._id)}&productId=${encodeURIComponent(item.productId)}`}
+                                  className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600/20 border border-purple-500/40 px-3 py-1.5 text-xs font-semibold text-purple-300 hover:bg-purple-600 hover:text-white transition"
+                                >
+                                  <FiEdit3 size={12} />
+                                  Write Review
+                                </Link>
+                              </div>
+                            )}
                           </div>
-                          <span className="shrink-0 text-sm font-semibold text-white">
-                            {fmt(item.price * item.qty)}
-                          </span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
 
                     {/* Shipping & Payment Summary */}

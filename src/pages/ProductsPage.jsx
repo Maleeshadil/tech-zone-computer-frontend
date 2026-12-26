@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { IoSearchOutline } from "react-icons/io5";
+import { FiSliders } from "react-icons/fi";
 import ProductCard from "../components/ProductCard";
 import ProductBanner from "../components/ProductBanner";
 import ProductGrid from "../components/ProductGrid";
@@ -150,7 +151,7 @@ const ProductsPage = () => {
         <ProductFeatures />
 
         {/* Search Bar */}
-        <div className="mx-4 sm:mx-6 mb-6">
+        <div className="mx-4 sm:mx-6 mb-4 sm:mb-6">
           <div className="relative">
             <IoSearchOutline
               className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
@@ -161,19 +162,23 @@ const ProductsPage = () => {
               placeholder="Search products..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#071321] border border-slate-800 rounded-xl pl-12 pr-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-600 transition-colors"
+              className="w-full bg-[#0b1224] border border-white/10 rounded-xl pl-12 pr-4 py-3 text-sm sm:text-base text-white placeholder:text-slate-500 focus:outline-none focus:border-[#6c63ff] transition-colors"
             />
           </div>
         </div>
 
-        <button
-          onClick={() => setOpenFilter(true)}
-          className="lg:hidden w-full mb-4 py-3 rounded-xl bg-blue-600 text-white font-semibold mx-4 sm:mx-6"
-        >
-          Filters
-        </button>
+        <div className="lg:hidden px-4 sm:px-6 mb-4">
+          <button
+            type="button"
+            onClick={() => setOpenFilter(true)}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#5b47fb] to-[#2563eb] text-white text-sm font-semibold shadow-[0_6px_18px_-6px_rgba(91,71,251,0.65)] cursor-pointer"
+          >
+            <FiSliders size={16} />
+            Filters
+          </button>
+        </div>
 
-        <div className="flex items-start gap-6 pb-10">
+        <div className="flex items-start gap-6 pb-10 lg:px-6">
           <ProductSidebar
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
@@ -211,14 +216,15 @@ const ProductsPage = () => {
 
             {/* Pagination Controls */}
             {!gridLoading && !loadingCounts && totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2 mt-6 mb-2">
+              <div className="flex flex-wrap justify-center items-center gap-2 mt-6 mb-2 px-4">
                 <button
+                  type="button"
                   onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                     currentPage === 1
-                      ? "border-slate-800 text-slate-600 cursor-not-allowed"
-                      : "border-slate-800 text-slate-300 hover:bg-blue-600 hover:border-blue-600 hover:text-white"
+                      ? "border-white/10 text-slate-600 cursor-not-allowed"
+                      : "border-white/10 bg-[#0b1224] text-slate-300 hover:bg-[#5b47fb] hover:border-[#5b47fb] hover:text-white"
                   }`}
                 >
                   Previous
@@ -226,12 +232,13 @@ const ProductsPage = () => {
 
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
                   <button
+                    type="button"
                     key={pageNum}
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`w-10 h-10 rounded-xl text-sm font-semibold border transition-all ${
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                       currentPage === pageNum
-                        ? "bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-600/30"
-                        : "border-slate-800 text-slate-300 hover:bg-slate-800"
+                        ? "bg-gradient-to-r from-[#5b47fb] to-[#2563eb] border-[#6c63ff] text-white shadow-lg shadow-[#5b47fb]/30"
+                        : "border-white/10 bg-[#0b1224] text-slate-300 hover:bg-white/[0.06]"
                     }`}
                   >
                     {pageNum}
@@ -239,12 +246,13 @@ const ProductsPage = () => {
                 ))}
 
                 <button
+                  type="button"
                   onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                     currentPage === totalPages
-                      ? "border-slate-800 text-slate-600 cursor-not-allowed"
-                      : "border-slate-800 text-slate-300 hover:bg-blue-600 hover:border-blue-600 hover:text-white"
+                      ? "border-white/10 text-slate-600 cursor-not-allowed"
+                      : "border-white/10 bg-[#0b1224] text-slate-300 hover:bg-[#5b47fb] hover:border-[#5b47fb] hover:text-white"
                   }`}
                 >
                   Next

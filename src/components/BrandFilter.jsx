@@ -27,11 +27,9 @@ const BrandFilter = ({ selectedBrands, setSelectedBrands, filterCounts }) => {
     }
   };
 
-  // Get brands with actual counts from database, fallback to 0
   const brandsWithCounts = brandList.map((brandName) => {
-    // Match case-insensitively just in case
     const matchKey = Object.keys(filterCounts?.brands || {}).find(
-      (key) => key.toLowerCase() === brandName.toLowerCase()
+      (key) => key.toLowerCase() === brandName.toLowerCase(),
     );
     const count = matchKey ? filterCounts.brands[matchKey] : 0;
 
@@ -41,14 +39,13 @@ const BrandFilter = ({ selectedBrands, setSelectedBrands, filterCounts }) => {
     };
   });
 
-  // Always show first 5 brands by default
   const visibleBrands = showAll
     ? brandsWithCounts
     : brandsWithCounts.slice(0, 5);
 
   return (
-    <div className="bg-[#071321] border border-slate-800 rounded-2xl p-5 mb-5">
-      <h3 className="font-semibold mb-4 text-[#f5f5f6] font-inter tracking-wider">
+    <div className="rounded-2xl border border-white/10 bg-[#0b1224] p-5 mb-5 shadow-lg">
+      <h3 className="text-base font-semibold mb-4 text-white font-inter tracking-wide">
         Brand
       </h3>
 
@@ -72,10 +69,16 @@ const BrandFilter = ({ selectedBrands, setSelectedBrands, filterCounts }) => {
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => handleBrandChange(brand.name)}
-                  className="w-4 h-4 accent-blue-600 cursor-pointer rounded border-slate-700 bg-slate-800"
+                  className="w-4 h-4 accent-[#6c63ff] cursor-pointer rounded border-white/20 bg-[#080f20]"
                 />
 
-                <span className="text-[#f5f5f6] group-hover:text-white font-inter text-sm transition-colors">
+                <span
+                  className={`font-inter text-sm transition-colors ${
+                    isChecked
+                      ? "text-white font-semibold"
+                      : "text-slate-300 group-hover:text-white"
+                  }`}
+                >
                   {brand.name}
                 </span>
               </div>
@@ -88,8 +91,9 @@ const BrandFilter = ({ selectedBrands, setSelectedBrands, filterCounts }) => {
 
       {brandsWithCounts.length > 5 && (
         <button
+          type="button"
           onClick={() => setShowAll(!showAll)}
-          className="mt-4 text-blue-500 hover:text-blue-400 text-sm font-medium flex items-center gap-2 transition-colors w-full justify-center py-2 border border-slate-800 rounded-lg hover:bg-slate-800"
+          className="mt-4 w-full flex items-center justify-center gap-2 py-2 rounded-xl border border-white/10 bg-[#080f20] text-indigo-400 hover:text-indigo-300 hover:border-[#6c63ff]/40 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
         >
           {showAll ? (
             <>
@@ -97,7 +101,8 @@ const BrandFilter = ({ selectedBrands, setSelectedBrands, filterCounts }) => {
             </>
           ) : (
             <>
-              View More ({brandsWithCounts.length - 5}) <AiOutlineDown size={12} />
+              View More ({brandsWithCounts.length - 5}){" "}
+              <AiOutlineDown size={12} />
             </>
           )}
         </button>

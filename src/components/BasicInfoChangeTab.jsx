@@ -134,7 +134,7 @@ const BasicInfoChangeTab = () => {
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Profile Picture Section */}
         <div className="flex flex-col items-center space-y-4 pr-5 border-r border-white/10">
-          <h3 className="text-sm font-medium self-start font-inter tracking-[3px]">
+          <h3 className="text-sm font-medium self-start font-inter tracking-[1px]">
             Profile Picture
           </h3>
           <div className="relative">
@@ -188,7 +188,7 @@ const BasicInfoChangeTab = () => {
           {/* First Name and Last Name */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[1px]">
                 First Name <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -214,7 +214,7 @@ const BasicInfoChangeTab = () => {
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
+              <p className="text-sm text-white font-inter font-medium mb-2 tracking-[1px]">
                 Last Name <span className="text-gray-400">*</span>
               </p>
               <div className="relative">
@@ -241,7 +241,7 @@ const BasicInfoChangeTab = () => {
 
           {/* Email Address */}
           <div className="space-y-2">
-            <p className="text-sm text-white font-inter font-medium mb-2 tracking-[3px]">
+            <p className="text-sm text-white font-inter font-medium mb-2 tracking-[1px]">
               Email Address
             </p>
             <div className="relative">
@@ -264,7 +264,7 @@ const BasicInfoChangeTab = () => {
             <button
               onClick={handleSave}
               type="button"
-              className="px-8 py-3 reset-link-btn rounded-lg font-medium font-inter transition-all flex items-center gap-2 "
+              className="px-8 py-3 reset-link-btn rounded-lg font-semibold font-inter transition-all flex items-center gap-2 "
             >
               <IoSaveOutline size={20} />
               Save Changes

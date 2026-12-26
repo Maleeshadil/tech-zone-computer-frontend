@@ -17,6 +17,7 @@ import AdminCouponsPage from "./pages/Admin/AdminCouponsPage.jsx";
 import AdminCreateCouponPage from "./pages/Admin/AdminCreateCouponPage.jsx";
 import AdminDiscountsPage from "./pages/Admin/AdminDiscountsPage.jsx";
 import AdminCreateDiscountPage from "./pages/Admin/AdminCreateDiscountPage.jsx";
+import AdminReportsPage from "./pages/Admin/AdminReportsPage.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsAndCondition from "./pages/TermsAndCondition.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
@@ -92,6 +93,7 @@ function App() {
               path="promotions/discounts/edit/:id"
               element={<AdminCreateDiscountPage />}
             />
+            <Route path="reports" element={<AdminReportsPage />} />
             <Route
               path="products/edit/:id"
               element={<AdminEditProductPage />}

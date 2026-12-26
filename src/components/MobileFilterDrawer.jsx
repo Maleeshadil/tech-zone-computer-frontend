@@ -37,10 +37,12 @@ const MobileFilterDrawer = ({
         z-10
         h-full
         w-[300px]
-        bg-[#071321]
+        max-w-[85vw]
+        bg-[#080f20]
         p-5
         overflow-y-auto
-        border-l border-slate-850
+        dark-scrollbar
+        border-l border-white/10
         flex flex-col gap-4
       "
       >

@@ -12,44 +12,48 @@ const AvailabilityFilter = ({ availability, setAvailability, filterCounts }) => 
   const outOfStockCount = filterCounts?.outOfStock || 0;
 
   return (
-    <div className="bg-[#071321] border border-slate-800 rounded-2xl p-5 mb-6">
-      <h3 className="font-semibold mb-4 text-[#f5f5f6] font-inter tracking-wider">
+    <div className="rounded-2xl border border-white/10 bg-[#0b1224] p-5 mb-6 shadow-lg">
+      <h3 className="text-base font-semibold mb-4 text-white font-inter tracking-wide">
         Availability
       </h3>
 
-      <div className="space-y-4">
-        <label className="flex justify-between cursor-pointer group">
+      <div className="space-y-3.5">
+        <label className="flex justify-between items-center cursor-pointer group">
           <div className="flex items-center gap-3">
             <input
               type="checkbox"
               checked={availability.inStock}
               onChange={() => handleToggle("inStock")}
-              className="accent-blue-600 w-4 h-4 cursor-pointer"
+              className="accent-[#6c63ff] w-4 h-4 cursor-pointer"
             />
 
-            <span className="text-sm text-[#f5f5f6] group-hover:text-white font-inter transition-colors">
+            <span className="text-sm text-slate-300 group-hover:text-white font-inter transition-colors">
               In Stock
             </span>
           </div>
 
-          <span className="text-green-500 text-xs">({inStockCount})</span>
+          <span className="text-emerald-400 text-xs font-medium">
+            ({inStockCount})
+          </span>
         </label>
 
-        <label className="flex justify-between cursor-pointer group">
+        <label className="flex justify-between items-center cursor-pointer group">
           <div className="flex items-center gap-3">
             <input
               type="checkbox"
               checked={availability.outOfStock}
               onChange={() => handleToggle("outOfStock")}
-              className="accent-blue-600 w-4 h-4 cursor-pointer"
+              className="accent-[#6c63ff] w-4 h-4 cursor-pointer"
             />
 
-            <span className="text-sm text-[#f5f5f6] group-hover:text-white font-inter transition-colors">
+            <span className="text-sm text-slate-300 group-hover:text-white font-inter transition-colors">
               Out Of Stock
             </span>
           </div>
 
-          <span className="text-red-500 text-xs">({outOfStockCount})</span>
+          <span className="text-rose-400 text-xs font-medium">
+            ({outOfStockCount})
+          </span>
         </label>
       </div>
     </div>

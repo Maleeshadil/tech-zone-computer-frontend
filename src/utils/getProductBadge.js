@@ -2,7 +2,8 @@ export const getProductBadge = (product) => {
   if (!product.isAvailable) {
     return {
       text: "Out of Stock",
-      className: "bg-red-500 text-white font-cormorant",
+      className:
+        "bg-rose-500/90 border border-rose-400/50 text-white font-inter tracking-wide",
     };
   }
 
@@ -13,14 +14,16 @@ export const getProductBadge = (product) => {
 
     return {
       text: `${discount}% OFF`,
-      className: "bg-[#170970] text-white font-cormorant ",
+      className:
+        "bg-gradient-to-r from-[#5b47fb] to-[#2563eb] border border-indigo-400/40 text-white font-inter tracking-wide",
     };
   }
 
   if (product.isNewArrival) {
     return {
       text: "NEW",
-      className: "bg-[#13964e] text-white font-cormorant",
+      className:
+        "bg-emerald-500/90 border border-emerald-400/40 text-white font-inter tracking-wide",
     };
   }
 

@@ -20,33 +20,29 @@ const categoryMeta = [
 const CategoryFilter = ({ selectedCategory, setSelectedCategory, filterCounts }) => {
   const [showAll, setShowAll] = useState(false);
 
-  // Calculate actual counts from filterCounts
   const categoriesWithCounts = categoryMeta.map((cat) => {
-    let count = 0;
-    if (cat.name === "All") {
-      count = filterCounts?.total || 0;
-    } else {
-      count = filterCounts?.categories?.[cat.name] || 0;
-    }
+    const count =
+      cat.name === "All"
+        ? filterCounts?.total || 0
+        : filterCounts?.categories?.[cat.name] || 0;
     return {
       ...cat,
       count,
     };
   });
 
-  // Always show All + Laptop + Monitor + Mobile (first 4) by default
   const visibleCategories = showAll
     ? categoriesWithCounts
     : categoriesWithCounts.slice(0, 4);
 
   return (
-    <div className="bg-[#071321] border border-slate-800 rounded-2xl p-5 mb-5">
-      <h3 className="text-lg font-semibold mb-5 text-[#f5f5f6] font-inter tracking-wider ">
+    <div className="rounded-2xl border border-white/10 bg-[#0b1224] p-5 mb-5 shadow-lg">
+      <h3 className="text-base font-semibold mb-4 text-white font-inter tracking-wide">
         Categories
       </h3>
 
       <div
-        className={`space-y-2 ${
+        className={`space-y-1.5 ${
           showAll
             ? "max-h-60 overflow-y-auto overscroll-contain dark-scrollbar pr-1"
             : ""
@@ -58,29 +54,34 @@ const CategoryFilter = ({ selectedCategory, setSelectedCategory, filterCounts })
 
           return (
             <button
+              type="button"
               key={category.name}
               onClick={() => setSelectedCategory(category.name)}
-              className={`
-                w-full
-                flex
-                items-center
-                justify-between
-                px-4
-                py-3
-                rounded-lg
-                transition
-                text-[#f5f5f6]
-                font-inter
-                tracking-wider
-                ${isActive ? "filter-bg bg-blue-600/20 border border-blue-600/50" : "hover:bg-slate-800 border border-transparent"}
-              `}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all font-inter text-sm cursor-pointer ${
+                isActive
+                  ? "bg-gradient-to-r from-[#5b47fb]/25 via-[#4346e8]/20 to-[#2563eb]/20 border border-[#6c63ff]/60 text-white shadow-[0_0_16px_-4px_rgba(91,71,251,0.45)]"
+                  : "border border-transparent text-slate-300 hover:bg-white/[0.04] hover:text-white"
+              }`}
             >
-              <div className="flex items-center gap-3 text-sm">
-                {Icon && <Icon size={18} className={isActive ? "text-blue-500" : ""} />}
-                <span>{category.displayName}</span>
+              <div className="flex items-center gap-3">
+                {Icon && (
+                  <Icon
+                    size={17}
+                    className={isActive ? "text-[#8b9dff]" : "text-slate-400"}
+                  />
+                )}
+                <span className={isActive ? "font-semibold" : "font-medium"}>
+                  {category.displayName}
+                </span>
               </div>
 
-              <span className={`text-xs ${isActive ? "text-blue-400 font-bold" : "text-slate-400"}`}>
+              <span
+                className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                  isActive
+                    ? "bg-[#5b47fb]/30 text-indigo-200"
+                    : "text-slate-400"
+                }`}
+              >
                 {category.count}
               </span>
             </button>
@@ -90,8 +91,9 @@ const CategoryFilter = ({ selectedCategory, setSelectedCategory, filterCounts })
 
       {categoriesWithCounts.length > 4 && (
         <button
+          type="button"
           onClick={() => setShowAll(!showAll)}
-          className="mt-4 text-blue-500 hover:text-blue-400 text-sm font-medium flex items-center gap-2 transition-colors w-full justify-center py-2 border border-slate-800 rounded-lg hover:bg-slate-800"
+          className="mt-4 w-full flex items-center justify-center gap-2 py-2 rounded-xl border border-white/10 bg-[#080f20] text-indigo-400 hover:text-indigo-300 hover:border-[#6c63ff]/40 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
         >
           {showAll ? (
             <>
@@ -99,7 +101,8 @@ const CategoryFilter = ({ selectedCategory, setSelectedCategory, filterCounts })
             </>
           ) : (
             <>
-              View More ({categoriesWithCounts.length - 4}) <AiOutlineDown size={12} />
+              View More ({categoriesWithCounts.length - 4}){" "}
+              <AiOutlineDown size={12} />
             </>
           )}
         </button>

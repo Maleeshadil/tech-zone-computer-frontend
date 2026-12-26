@@ -18,6 +18,11 @@ const ProductOverview = () => {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const [product, setProduct] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
+  const [productReviews, setProductReviews] = useState({
+    reviews: [],
+    totalReviews: 0,
+    averageRating: 0,
+  });
   const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -44,6 +49,15 @@ const ProductOverview = () => {
           (p) => p.category === productData.category && p._id !== productData._id
         );
         setRelatedProducts(filtered.slice(0, 4));
+
+        try {
+          const revRes = await api.get(`/reviews/product/${id}`);
+          if (revRes.data?.data) {
+            setProductReviews(revRes.data.data);
+          }
+        } catch {
+          setProductReviews({ reviews: [], totalReviews: 0, averageRating: 0 });
+        }
       } catch (error) {
         console.error("Failed to fetch product details:", error);
         toast.error("Failed to load product details.");
@@ -197,12 +211,22 @@ const ProductOverview = () => {
               {product.name}
             </h1>
 
-            {/* Rating (Static design matching placeholder) */}
+            {/* Rating */}
             <div className="flex items-center gap-2 mt-4">
               {[1, 2, 3, 4, 5].map((star) => (
-                <AiFillStar key={star} className="text-yellow-400" />
+                <AiFillStar
+                  key={star}
+                  className={
+                    star <= Math.round(productReviews.averageRating || 0)
+                      ? "text-yellow-400"
+                      : "text-gray-600"
+                  }
+                />
               ))}
-              <span className="text-gray-400">(24 Reviews)</span>
+              <span className="text-gray-400">
+                ({productReviews.totalReviews}{" "}
+                {productReviews.totalReviews === 1 ? "Review" : "Reviews"})
+              </span>
             </div>
 
             {/* Price */}
@@ -364,10 +388,52 @@ const ProductOverview = () => {
           )}
 
           {activeTab === "reviews" && (
-            <div className="max-w-2xl">
-              <p className="text-gray-450 leading-8">
-                There are no reviews for this product yet. Be the first to write a review!
-              </p>
+            <div className="max-w-3xl space-y-4">
+              {productReviews.reviews.length === 0 ? (
+                <p className="text-gray-400 leading-8">
+                  There are no approved reviews for this product yet.
+                </p>
+              ) : (
+                productReviews.reviews.map((rev) => {
+                  const reviewerName =
+                    `${rev.userId?.firstName || ""} ${rev.userId?.lastName || ""}`.trim() ||
+                    "Verified Buyer";
+                  return (
+                    <div
+                      key={rev._id}
+                      className="rounded-2xl border border-purple-500/20 bg-[#0A1029]/60 p-5 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-semibold text-white text-sm">
+                          {reviewerName}
+                        </span>
+                        <span className="text-xs text-gray-400">
+                          {new Date(rev.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <AiFillStar
+                            key={star}
+                            className={
+                              star <= rev.rating
+                                ? "text-yellow-400"
+                                : "text-gray-600"
+                            }
+                          />
+                        ))}
+                      </div>
+                      <p className="text-gray-300 text-sm leading-relaxed">
+                        {rev.comment}
+                      </p>
+                    </div>
+                  );
+                })
+              )}
             </div>
           )}
 
