@@ -34,8 +34,8 @@ const ChooseCard = () => {
     <section className="bg-[#080E1F] py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-6 text-center">
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-white font-cormorant">
-          Why Choose <span className="home-header-section-h1">Tech Zone?</span>
+        <h2 className="text-lg md:text-2xl font-bold text-white font-inter">
+          Why Choose <span className="home-header-section-h1 font-cormorant">Tech Zone?</span>
         </h2>
         <p className="text-gray-400 mt-2 mb-10 text-base font-inter leading-relaxed">
           We provide the best experience for gamers & professionals

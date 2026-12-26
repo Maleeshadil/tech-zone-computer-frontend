@@ -24,9 +24,10 @@ const REQUIRED_SHIPPING_FIELDS = [
   ["email", "Email Address"],
   ["phone", "Phone Number"],
   ["streetAddress", "Street Address"],
+  ["province", "Province"],
+  ["district", "District"],
   ["city", "City"],
   ["postalCode", "Postal Code"],
-  ["district", "District"],
 ];
 
 const CheckoutPage = () => {
@@ -62,9 +63,13 @@ const CheckoutPage = () => {
     phone: "",
     streetAddress: "",
     apartment: "",
+    provinceId: "",
+    province: "",
+    districtId: "",
+    district: "",
+    cityId: "",
     city: "",
     postalCode: "",
-    district: "",
     notes: "",
   });
   const [placingOrder, setPlacingOrder] = useState(false);
