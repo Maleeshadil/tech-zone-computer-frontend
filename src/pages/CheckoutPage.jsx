@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import CheckoutStepper from "../components/checkout/CheckoutStepper";
@@ -35,7 +35,10 @@ const CheckoutPage = () => {
   const { selectedItems, subtotal: cartSubtotal, clearCart } = useCart();
   const { user } = useAuthContext();
 
-  const checkoutItems = buyNowItem ? [buyNowItem] : selectedItems;
+  const checkoutItems = useMemo(
+    () => (buyNowItem ? [buyNowItem] : selectedItems),
+    [buyNowItem, selectedItems],
+  );
   const checkoutSubtotal = buyNowItem
     ? Number(buyNowItem.price || 0) * Number(buyNowItem.qty || 1)
     : cartSubtotal;
@@ -66,6 +69,47 @@ const CheckoutPage = () => {
   });
   const [placingOrder, setPlacingOrder] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [validatingCoupon, setValidatingCoupon] = useState(false);
+  const [automaticDiscountInfo, setAutomaticDiscountInfo] = useState({
+    totalAutomaticDiscount: 0,
+    appliedDiscounts: [],
+  });
+
+  useEffect(() => {
+    if (!checkoutItems || checkoutItems.length === 0) {
+      setAutomaticDiscountInfo({
+        totalAutomaticDiscount: 0,
+        appliedDiscounts: [],
+      });
+      return;
+    }
+
+    let cancelled = false;
+    const evaluateAuto = async () => {
+      try {
+        const res = await api.post("/automatic-discounts/evaluate", {
+          subtotal: checkoutSubtotal,
+          items: checkoutItems.map((item) => ({
+            productId: item.id,
+            name: item.name,
+            price: item.price,
+            qty: item.qty,
+          })),
+        });
+        if (!cancelled && res.data?.data) {
+          setAutomaticDiscountInfo(res.data.data);
+        }
+      } catch {
+        // Ignore evaluation error
+      }
+    };
+
+    evaluateAuto();
+    return () => {
+      cancelled = true;
+    };
+  }, [checkoutItems, checkoutSubtotal]);
 
   useEffect(() => {
     if (!user) return;
@@ -94,6 +138,49 @@ const CheckoutPage = () => {
     return true;
   };
 
+  const handleApplyCoupon = async (code) => {
+    const trimmed = String(code || "").trim().toUpperCase();
+    if (!trimmed) {
+      toast.error("Please enter a coupon code");
+      return;
+    }
+    if (checkoutItems.length === 0) {
+      toast.error("Your cart is empty");
+      return;
+    }
+
+    try {
+      setValidatingCoupon(true);
+      const res = await api.post("/coupons/validate", {
+        code: trimmed,
+        email: shippingInfo.email,
+        items: checkoutItems.map((item) => ({
+          productId: item.id,
+          name: item.name,
+          price: item.price,
+          qty: item.qty,
+        })),
+      });
+      const couponData = res.data?.data;
+      setAppliedCoupon(couponData);
+      toast.success(
+        `Coupon ${couponData.code} applied! Saved Rs. ${Number(couponData.discountAmount || 0).toLocaleString()}`,
+      );
+    } catch (error) {
+      setAppliedCoupon(null);
+      toast.error(
+        error.response?.data?.message || "Invalid or expired coupon code.",
+      );
+    } finally {
+      setValidatingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    toast.success("Coupon removed");
+  };
+
   const handleContinueToPayment = () => {
     if (!validateShipping()) return;
     setStep(2);
@@ -116,6 +203,7 @@ const CheckoutPage = () => {
         shippingInfo,
         deliveryMethodId,
         paymentMethod,
+        couponCode: appliedCoupon?.code || "",
         paymentSummary:
           paymentMethod === "card"
             ? {
@@ -265,6 +353,12 @@ const CheckoutPage = () => {
               deliveryMethod={selectedDeliveryMethod}
               paymentMethod={paymentMethod}
               cardDetails={cardDetails}
+              appliedCoupon={appliedCoupon}
+              validatingCoupon={validatingCoupon}
+              automaticDiscount={automaticDiscountInfo.totalAutomaticDiscount}
+              appliedAutomaticDiscounts={automaticDiscountInfo.appliedDiscounts}
+              onApplyCoupon={handleApplyCoupon}
+              onRemoveCoupon={handleRemoveCoupon}
               completedOrder={completedOrder}
               placingOrder={placingOrder}
               onBack={handleSummaryBack}

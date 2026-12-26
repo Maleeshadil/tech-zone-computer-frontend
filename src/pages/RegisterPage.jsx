@@ -158,7 +158,7 @@ const RegisterPage = () => {
               </div>
             </div>
             <div className="mt-16 w-3/4 ">
-              <div className="flex gap-3 items-center bg-[#0b0e28] px-4 py-4 border-2 border-[#191244] rounded-lg">
+              <div className="flex gap-3 items-center bg-[#030E20] px-4 py-4 border-2 border-[#040F21] rounded-lg">
                 <div className="w-10 h-10 flex items-center justify-center bg-[#2d1873] rounded-full ">
                   <HiOutlineUsers className="text-white text-2xl" />
                 </div>
@@ -176,7 +176,7 @@ const RegisterPage = () => {
         </div>
       </div>
       <div className="w-[90%] lg:w-1/2 flex justify-center items-center ">
-        <div className="w-full max-w-[400px] lg:max-w-[700px] py-8 backdrop-blur-lg rounded-xl shadow-2xl flex flex-col justify-center items-center border border-[#086f8c] ">
+        <div className="w-full max-w-[400px] lg:max-w-[700px] py-8 backdrop-blur-lg rounded-xl shadow-2xl flex flex-col justify-center items-center border border-[#040F21] ">
           <h1 className="lg:text-4xl text-2xl font-bold text-[#eeeded] mb-1 font-inter">
             Create Your Account
           </h1>
@@ -184,7 +184,7 @@ const RegisterPage = () => {
             Join <span className="home-header-section-h1">Tech Zone</span> and
             Explore the World of Technology.
           </span>
-          <h1 className="lg:text-4xl text-5xl font-bold text-[#0b83a1] mb-4 font-cormorant">
+          <h1 className="lg:text-4xl text-5xl font-bold text-[#737D96] mb-4 font-cormorant">
             Sign up
           </h1>
           {/* Desktop view form */}
@@ -193,12 +193,12 @@ const RegisterPage = () => {
             <div className="w-[85%] flex gap-4 mb-6">
               {/* First Name */}
               <div className="w-1/2">
-                <p className="block text-white text-xs font-medium mb-2 tracking-[3px]">
+                <p className="block text-white text-xs font-medium mb-2 tracking-[1px]">
                   FIRST NAME
                 </p>
 
                 <div className="relative">
-                  <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+                  <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
 
                   <input
                     type="text"
@@ -213,12 +213,12 @@ const RegisterPage = () => {
 
               {/* Last Name */}
               <div className="w-1/2">
-                <p className="block text-white text-xs font-medium mb-2 tracking-[3px]">
+                <p className="block text-white text-xs font-medium mb-2 tracking-[1px]">
                   LAST NAME
                 </p>
 
                 <div className="relative">
-                  <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+                  <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
 
                   <input
                     type="text"
@@ -236,12 +236,12 @@ const RegisterPage = () => {
             <div className="w-[85%] flex gap-4 mb-6">
               {/* Email */}
               <div className="w-1/2">
-                <p className="block text-white text-xs font-medium mb-2 tracking-[3px]">
+                <p className="block text-white text-xs font-medium mb-2 tracking-[1px]">
                   EMAIL ADDRESS
                 </p>
 
                 <div className="relative">
-                  <MdOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+                  <MdOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
 
                   <input
                     type="email"
@@ -256,12 +256,12 @@ const RegisterPage = () => {
 
               {/* Password */}
               <div className="w-1/2">
-                <p className="block text-white text-xs font-medium mb-2 tracking-[3px]">
+                <p className="block text-white text-xs font-medium mb-2 tracking-[1px]">
                   PASSWORD
                 </p>
 
                 <div className="relative">
-                  <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+                  <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
 
                   <input
                     type="password"
@@ -277,12 +277,12 @@ const RegisterPage = () => {
 
             {/* Row 3 */}
             <div className="w-[85%] mb-6">
-              <p className="block text-white text-xs font-medium mb-2 tracking-[3px]">
+              <p className="block text-white text-xs font-medium mb-2 tracking-[1px]">
                 CONFIRM PASSWORD
               </p>
 
               <div className="relative">
-                <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-white text-lg" />
+                <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] text-lg" />
 
                 <input
                   type="password"
@@ -298,11 +298,11 @@ const RegisterPage = () => {
 
           {/* Mobile view form */}
           <div className="w-full lg:hidden flex flex-col items-center">
-            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[3px]">
+            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[1px]">
               FIRST NAME
             </p>
             <div className="w-[85%] relative mb-6">
-              <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+              <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
               <input
                 type="text"
                 name="firstName"
@@ -312,11 +312,11 @@ const RegisterPage = () => {
                 className="w-full p-3 pl-12 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
               />
             </div>
-            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[3px]">
+            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[1px]">
               LAST NAME
             </p>
             <div className="w-[85%] relative mb-6">
-              <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+              <FaRegUser className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
               <input
                 type="text"
                 name="lastName"
@@ -326,11 +326,11 @@ const RegisterPage = () => {
                 className="w-full p-3 pl-12 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
               />
             </div>
-            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[3px]">
+            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[1px]">
               EMAIL ADDRESS
             </p>
             <div className="w-[85%] relative mb-6">
-              <MdOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-white" />
+              <MdOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96]" />
               <input
                 type="text"
                 name="email"
@@ -340,11 +340,11 @@ const RegisterPage = () => {
                 className="w-full p-3 pl-10  bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
               />
             </div>
-            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[3px]">
+            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[1px]">
               PASSWORD
             </p>
             <div className="w-[85%] relative mb-6">
-              <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+              <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
               <input
                 type="password"
                 name="password"
@@ -354,11 +354,11 @@ const RegisterPage = () => {
                 className="w-full p-3 pl-10  bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
               />
             </div>
-            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[3px]">
+            <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[1px]">
               CONFIRM PASSWORD
             </p>
             <div className="w-[85%] relative mb-6">
-              <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-white size={20}" />
+              <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
               <input
                 type="password"
                 name="confirmPassword"

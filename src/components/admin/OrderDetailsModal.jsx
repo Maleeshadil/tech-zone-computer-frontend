@@ -254,6 +254,14 @@ const OrderDetailsModal = ({ order, onClose, onUpdateStatus, updatingStatus }) =
               <span>Subtotal</span>
               <span className="text-white">{fmt(order.subtotal)}</span>
             </div>
+            {Number(order.discount || 0) > 0 && (
+              <div className="flex justify-between text-emerald-400">
+                <span>
+                  Discount {order.couponCode ? `(${order.couponCode})` : ""}
+                </span>
+                <span>- {fmt(order.discount)}</span>
+              </div>
+            )}
             <div className="flex justify-between text-slate-400">
               <span>Delivery Fee</span>
               <span className="text-white">{fmt(order.deliveryFee)}</span>

@@ -125,22 +125,22 @@ const LoginPage = () => {
         </div>
       </div>
       <div className="w-[90%] lg:w-1/2 flex justify-center items-center ">
-        <div className="w-full max-w-[400px] min-h-[600px] backdrop-blur-lg rounded-xl shadow-2xl flex flex-col justify-center items-center border border-[#086f8c] py-8">
+        <div className="w-full max-w-[400px] min-h-[600px] backdrop-blur-lg rounded-xl shadow-2xl flex flex-col justify-center items-center border border-[#040F21] py-8">
           <h1 className="lg:text-3xl text-2xl font-bold text-[#eeeded] mb-3 font-inter">
             Login to Your account
           </h1>
           <span className="text-white/70 lg:text-[10px] text-[8px] font-inter tracking-wider">
             Enter your credentials to access your account
           </span>
-          <h1 className="lg:text-4xl text-5xl font-bold text-[#0b83a1] mb-4 font-cormorant">
+          <h1 className="lg:text-4xl text-5xl font-bold text-[#737D96] mb-4 font-cormorant">
             Sign in
           </h1>
-          <p className="block w-[85%] lg:w-3/4 text-white text-xs font-medium font-inter mb-2 justify-start tracking-[3px]">
+          <p className="block w-[85%] lg:w-3/4 text-white text-xs font-medium font-inter mb-2 justify-start tracking-[1px]">
             EMAIL ADDRESS
           </p>
           <div className="w-[85%] lg:w-3/4 relative mb-6">
             <MdOutlineMail
-              className="absolute left-3 top-1/2 -translate-y-1/2  text-white"
+              className="absolute left-3 top-1/2 -translate-y-1/2  text-[#737D96]"
               size={20}
             />
             <input
@@ -151,12 +151,12 @@ const LoginPage = () => {
               className="w-full p-3 pl-12 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
             />
           </div>
-          <p className="block w-[85%] lg:w-3/4  text-white text-xs font-medium font-inter mb-2 justify-start tracking-[3px]">
+          <p className="block w-[85%] lg:w-3/4  text-white text-xs font-medium font-inter mb-2 justify-start tracking-[1px]">
             PASSWORD
           </p>
           <div className="w-[85%] lg:w-3/4 relative">
             <TbLockPassword
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-white "
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] "
               size={20}
             />
             <input
@@ -177,7 +177,7 @@ const LoginPage = () => {
             </Link>
           </p>
           <button
-            className="w-[85%] lg:w-3/4 bg-[#12223f] text-white p-3 rounded-lg hover:bg-accent-500 transition duration-300 cursor-pointer tracking-[3px]"
+            className="w-[85%] lg:w-3/4 bg-[#12223f] text-white p-3 rounded-lg hover:bg-accent-500 transition duration-300 cursor-pointer tracking-[1px]"
             onClick={handleLogin}
           >
             Sign in

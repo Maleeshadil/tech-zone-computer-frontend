@@ -1,4 +1,4 @@
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { RxDashboard } from "react-icons/rx";
 import {
@@ -10,6 +10,7 @@ import {
   FiTag,
   FiLogOut,
   FiExternalLink,
+  FiChevronDown,
 } from "react-icons/fi";
 import { MdOutlineRateReview } from "react-icons/md";
 import { HiOutlineDocumentReport } from "react-icons/hi";
@@ -18,9 +19,21 @@ import { CgProfile } from "react-icons/cg";
 import { useAuthContext } from "../context/useAuthContext.js";
 import { useState } from "react";
 
+const PROMOTION_SUBMENUS = [
+  { label: "Coupon Codes", to: "/admin/promotions/coupons" },
+  { label: "Automatic Discounts", to: "/admin/promotions/discounts" },
+  { label: "Promotional Offers", to: "/admin/promotions/offers" },
+  { label: "Campaign Management", to: "/admin/promotions/campaigns" },
+  { label: "Promotion Analytics", to: "/admin/promotions/analytics" },
+];
+
 const AdminSidebar = () => {
   const { user, logout } = useAuthContext();
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [promotionsOpen, setPromotionsOpen] = useState(() =>
+    location.pathname.startsWith("/admin/promotions"),
+  );
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -159,20 +172,51 @@ const AdminSidebar = () => {
                 <span>Reviews</span>
               </NavLink>
 
-              <NavLink
-                to="/admin/promotions"
-                onClick={() => setIsOpen(false)}
-                className={({ isActive }) =>
-                  isActive
-                    ? "flex gap-3 items-center text-[#737D96] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e] p-3 rounded-lg"
-                    : "flex gap-3 items-center text-[#737D96] hover:text-[#3f3ed5] p-3"
-                }
-              >
-                <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
-                  <FiTag className="text-xl text-[#9CA2E9]" />
-                </div>
-                <span>Promotions</span>
-              </NavLink>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setPromotionsOpen((prev) => !prev)}
+                  aria-expanded={promotionsOpen}
+                  className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors cursor-pointer ${
+                    location.pathname.startsWith("/admin/promotions")
+                      ? "text-[#c2c4d2] border-r-2 border-[#5c34cc] bg-gradient-to-r from-[#111e47] to-[#19163e]"
+                      : "text-[#737D96] hover:text-[#3f3ed5]"
+                  }`}
+                >
+                  <div className="flex gap-3 items-center">
+                    <div className="bg-[#0F133E] w-8 h-8 rounded-full flex items-center justify-center">
+                      <FiTag className="text-xl text-[#9CA2E9]" />
+                    </div>
+                    <span>Promotions</span>
+                  </div>
+                  <FiChevronDown
+                    className={`text-sm transition-transform duration-200 ${
+                      promotionsOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {promotionsOpen && (
+                  <div className="mt-1 ml-5 pl-3 border-l border-white/10 space-y-1">
+                    {PROMOTION_SUBMENUS.map((sub) => (
+                      <NavLink
+                        key={sub.to}
+                        to={sub.to}
+                        onClick={() => setIsOpen(false)}
+                        className={({ isActive }) =>
+                          `block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                            isActive
+                              ? "bg-[#19163e] text-white border-r-2 border-[#5c34cc]"
+                              : "text-[#737D96] hover:text-[#9CA2E9] hover:bg-white/[0.03]"
+                          }`
+                        }
+                      >
+                        {sub.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <NavLink
                 to="/admin/reports"

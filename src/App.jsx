@@ -13,6 +13,10 @@ import AdminOrderPage from "./pages/Admin/AdminOrderPage.jsx";
 import AdminEditProductPage from "./pages/Admin/AdminEditProductPage.jsx";
 import AdminProductPage from "./pages/Admin/AdminProductPage.jsx";
 import AdminCustomersPage from "./pages/Admin/AdminCustomersPage.jsx";
+import AdminCouponsPage from "./pages/Admin/AdminCouponsPage.jsx";
+import AdminCreateCouponPage from "./pages/Admin/AdminCreateCouponPage.jsx";
+import AdminDiscountsPage from "./pages/Admin/AdminDiscountsPage.jsx";
+import AdminCreateDiscountPage from "./pages/Admin/AdminCreateDiscountPage.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsAndCondition from "./pages/TermsAndCondition.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
@@ -67,6 +71,27 @@ function App() {
               element={<AdminEditProductPage />}
             />
             <Route path="orders" element={<AdminOrderPage />} />
+            <Route path="promotions/coupons" element={<AdminCouponsPage />} />
+            <Route
+              path="promotions/coupons/create"
+              element={<AdminCreateCouponPage />}
+            />
+            <Route
+              path="promotions/coupons/edit/:id"
+              element={<AdminCreateCouponPage />}
+            />
+            <Route
+              path="promotions/discounts"
+              element={<AdminDiscountsPage />}
+            />
+            <Route
+              path="promotions/discounts/create"
+              element={<AdminCreateDiscountPage />}
+            />
+            <Route
+              path="promotions/discounts/edit/:id"
+              element={<AdminCreateDiscountPage />}
+            />
             <Route
               path="products/edit/:id"
               element={<AdminEditProductPage />}

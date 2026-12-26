@@ -1,4 +1,5 @@
-import { FiShoppingBag, FiTag, FiHeadphones, FiCheck, FiShield, FiRefreshCcw, FiLock, FiTruck, FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { useState } from "react";
+import { FiShoppingBag, FiTag, FiHeadphones, FiCheck, FiShield, FiRefreshCcw, FiLock, FiTruck, FiArrowLeft, FiArrowRight, FiX } from "react-icons/fi";
 import { BsShieldCheck, BsBank2, BsCashCoin } from "react-icons/bs";
 import { MdOutlineVerified } from "react-icons/md";
 import { useCart } from "../../context/useCart.js";
@@ -14,12 +15,20 @@ const OrderSummary = ({
   deliveryMethod = DEFAULT_DELIVERY_METHOD,
   paymentMethod = "card",
   cardDetails = {},
+  appliedCoupon = null,
+  validatingCoupon = false,
+  automaticDiscount = 0,
+  appliedAutomaticDiscounts = [],
+  onApplyCoupon,
+  onRemoveCoupon,
   completedOrder = null,
   placingOrder = false,
   onBack,
   onNext,
 }) => {
   const { selectedItems, subtotal: cartSubtotal } = useCart();
+  const [couponOpen, setCouponOpen] = useState(false);
+  const [couponInput, setCouponInput] = useState("");
 
   const isCompletedStep = step === 4 && completedOrder;
   const summaryItems = isCompletedStep
@@ -31,6 +40,18 @@ const OrderSummary = ({
   const activeDeliveryMethod = isCompletedStep
     ? completedOrder.deliveryMethod || deliveryMethod
     : deliveryMethod;
+  const activeDiscount = isCompletedStep
+    ? Number(completedOrder.discount || 0)
+    : Number(appliedCoupon?.discountAmount || 0);
+  const activeAutoDiscount = isCompletedStep
+    ? Number(completedOrder.automaticDiscount || 0)
+    : Number(automaticDiscount || 0);
+  const activeAutoList = isCompletedStep
+    ? completedOrder.appliedAutomaticDiscounts || []
+    : appliedAutomaticDiscounts || [];
+  const activeCouponCode = isCompletedStep
+    ? completedOrder.couponCode || ""
+    : appliedCoupon?.code || "";
   const activeDeliveryFee = isCompletedStep
     ? completedOrder.deliveryFee
     : activeSubtotal > 0
@@ -38,7 +59,10 @@ const OrderSummary = ({
     : 0;
   const activeTotal = isCompletedStep
     ? completedOrder.total
-    : activeSubtotal + activeDeliveryFee;
+    : Math.max(
+        0,
+        activeSubtotal - activeAutoDiscount - activeDiscount + activeDeliveryFee,
+      );
   const activePaymentMethod = isCompletedStep
     ? completedOrder.paymentMethod
     : paymentMethod;
@@ -87,17 +111,89 @@ const OrderSummary = ({
           <span className="text-gray-400">Subtotal</span>
           <span className="text-white">{fmt(activeSubtotal)}</span>
         </div>
+
+        {activeAutoDiscount > 0 && (
+          <div className="flex justify-between text-sm">
+            <span className="text-purple-400">
+              Auto Discount{" "}
+              {activeAutoList.length === 1
+                ? `(${activeAutoList[0].name})`
+                : activeAutoList.length > 1
+                ? `(${activeAutoList.length} applied)`
+                : ""}
+            </span>
+            <span className="font-medium text-purple-400">
+              - {fmt(activeAutoDiscount)}
+            </span>
+          </div>
+        )}
+
+        {activeDiscount > 0 && (
+          <div className="flex justify-between text-sm">
+            <span className="text-emerald-400">
+              Discount {activeCouponCode ? `(${activeCouponCode})` : ""}
+            </span>
+            <span className="font-medium text-emerald-400">
+              - {fmt(activeDiscount)}
+            </span>
+          </div>
+        )}
+
         <div className="flex justify-between text-sm">
           <span className="text-gray-400">Delivery Fee</span>
           <span className="text-white">{fmt(activeDeliveryFee)}</span>
         </div>
 
-        {/* Coupon link — hidden on review step */}
+        {/* Coupon input / applied pill — hidden on review & complete steps */}
         {step < 3 && (
-          <button className="flex items-center gap-1.5 text-sm text-purple-400 hover:text-purple-300 transition">
-            <FiTag size={14} />
-            Have a coupon?
-          </button>
+          <div className="pt-1">
+            {appliedCoupon ? (
+              <div className="flex items-center justify-between rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs">
+                <div className="flex items-center gap-2 text-emerald-300 font-semibold">
+                  <FiTag size={13} />
+                  <span>{appliedCoupon.code} applied</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onRemoveCoupon?.();
+                    setCouponInput("");
+                  }}
+                  aria-label="Remove coupon"
+                  className="text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <FiX size={15} />
+                </button>
+              </div>
+            ) : !couponOpen ? (
+              <button
+                type="button"
+                onClick={() => setCouponOpen(true)}
+                className="flex items-center gap-1.5 text-sm text-purple-400 hover:text-purple-300 transition cursor-pointer"
+              >
+                <FiTag size={14} />
+                Have a coupon?
+              </button>
+            ) : (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={couponInput}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  placeholder="Enter coupon code"
+                  className="flex-1 min-w-0 rounded-xl border border-[#2a2a3e] bg-[#13132a] px-3 py-2 text-xs text-white uppercase placeholder:normal-case placeholder:text-gray-500 focus:border-purple-500 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  disabled={validatingCoupon}
+                  onClick={() => onApplyCoupon?.(couponInput)}
+                  className="rounded-xl bg-purple-600 hover:bg-purple-700 px-3.5 py-2 text-xs font-semibold text-white transition cursor-pointer disabled:opacity-60"
+                >
+                  {validatingCoupon ? "..." : "Apply"}
+                </button>
+              </div>
+            )}
+          </div>
         )}
 
         <div className="border-t border-[#1a1a2e] pt-3 flex justify-between items-center">
