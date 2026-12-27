@@ -11,7 +11,12 @@ const PublicRoute = () => {
     return <LoadingAnimation info="Loading..." />;
   }
 
-  return user ? <Navigate to="/" replace /> : <Outlet />;
+  if (user) {
+    const isAdminUser = Boolean(user.isAdmin || user.role === "admin");
+    return <Navigate to={isAdminUser ? "/admin/dashboard" : "/"} replace />;
+  }
+
+  return <Outlet />;
 };
 
 export default PublicRoute;

@@ -20,8 +20,9 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       clearAccessToken();
       setUser(null);
-      setLoading(false);
       throw error;
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -38,8 +39,9 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       clearAccessToken();
       setUser(null);
-      setLoading(false);
       throw error;
+    } finally {
+      setLoading(false);
     }
   };
 

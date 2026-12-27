@@ -12,7 +12,8 @@ const AdminRoute = () => {
     return <Navigate to="/login" replace />;
   }
 
-  return user.role === "admin" ? <Outlet /> : <Navigate to="/" replace />;
+  const isAdminUser = Boolean(user.isAdmin || user.role === "admin");
+  return isAdminUser ? <Outlet /> : <Navigate to="/" replace />;
 };
 
 export default AdminRoute;
