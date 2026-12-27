@@ -8,8 +8,18 @@ import { GrLocationPin } from "react-icons/gr";
 import { FiClock } from "react-icons/fi";
 import { FaArrowUp } from "react-icons/fa";
 import api from "../utils/api.js";
+import { useStoreSettings } from "../context/useStoreSettings.js";
 
 const Footer = () => {
+  const { settings } = useStoreSettings();
+  const contact = settings?.contact || {};
+  const addressText = [contact.streetAddress, contact.city, contact.district]
+    .filter(Boolean)
+    .join(", ");
+  const phoneText = contact.hotline || "+94 11 2550037/8";
+  const emailText = contact.supportEmail || "supporttechzonesolution@gmail.com";
+  const hoursText = contact.workingHours || "Mon-Sat : 9:00 AM - 6:00 PM";
+
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [subscribedMessage, setSubscribedMessage] = useState("");
@@ -129,7 +139,7 @@ const Footer = () => {
                 className="mt-0.5 shrink-0 text-[#a395cd]"
               />
               <span className="leading-relaxed">
-                123 Tech Street, Digital City
+                {addressText || "#324, 1st Floor, Unity Plaza. Colombo 04, Sri Lanka"}
               </span>
             </li>
 
@@ -140,10 +150,10 @@ const Footer = () => {
                 className="shrink-0 text-[#a395cd]"
               />
               <a
-                href="tel:+15551234567"
+                href={`tel:${phoneText.replace(/\s+/g, "")}`}
                 className="hover:text-[#a79eff] transition-colors duration-200"
               >
-                +1 (555) 123-4567
+                {phoneText}
               </a>
             </li>
 
@@ -154,10 +164,10 @@ const Footer = () => {
                 className="shrink-0 text-[#a395cd]"
               />
               <a
-                href="mailto:info@techzone.com"
+                href={`mailto:${emailText}`}
                 className="break-all hover:text-[#a79eff] transition-colors duration-200"
               >
-                info@techzone.com
+                {emailText}
               </a>
             </li>
 
@@ -168,7 +178,7 @@ const Footer = () => {
                 className="mt-0.5 shrink-0 text-[#a395cd]"
               />
               <span className="text-[#9ca7b8] leading-relaxed">
-                Mon-Sat : 9:00 AM - 6:00 PM
+                {hoursText}
               </span>
             </li>
           </ul>

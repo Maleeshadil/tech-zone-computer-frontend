@@ -5,34 +5,64 @@ import { FiCamera, FiUpload, FiCheck } from "react-icons/fi";
 import { IoSaveOutline } from "react-icons/io5";
 import { ValidationUserInfo } from "../validations/authValidation";
 import { useAuthContext } from "../context/useAuthContext";
+import { setAccessToken } from "../utils/tokenStore.js";
 import mediaUpload from "../utils/mediaUpload";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 
 const BasicInfoChangeTab = () => {
-  const { user } = useAuthContext();
+  const { user, setUser } = useAuthContext();
   const fileInputRef = useRef(null);
 
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
-    imageFile: null,
   });
   const [profileImage, setProfileImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
+    let cancelled = false;
     if (user) {
+      const hasCustom =
+        user.image && !String(user.image).includes("default-profile");
       setFormData({
-        firstName: user.firstName || "",
+        firstName: user.firstName || user.name || "",
         lastName: user.lastName || "",
-        imageFile: null,
       });
-      setProfileImage(user.profileImage || null);
-      setImagePreview(user.profileImage || null);
+      if (hasCustom) {
+        setProfileImage(user.image);
+        setImagePreview(user.image);
+      }
     }
+
+    const fetchMe = async () => {
+      if (!user) return;
+      try {
+        const res = await api.get("/auth/me");
+        const me = res.data?.data;
+        if (!cancelled && me) {
+          setFormData({
+            firstName: me.firstName || "",
+            lastName: me.lastName || "",
+          });
+          const hasCustom =
+            me.image && !String(me.image).includes("default-profile");
+          setProfileImage(hasCustom ? me.image : null);
+          setImagePreview(hasCustom ? me.image : null);
+        }
+      } catch {
+        // Fallback to context user
+      }
+    };
+
+    fetchMe();
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
   const handleImageClick = () => {
@@ -74,6 +104,7 @@ const BasicInfoChangeTab = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    if (saving || uploading) return;
 
     const validationErrors = ValidationUserInfo(formData);
 
@@ -83,19 +114,32 @@ const BasicInfoChangeTab = () => {
     }
 
     try {
-      const res = await api.put("/auth/me",formData);
-      setFormData({
-        firstName: "",
-        lastName: "",
-        imageFile: null,
-      });
+      setSaving(true);
+      const payload = {
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+      };
+      if (profileImage) {
+        payload.image = profileImage;
+      }
 
-      toast.success(res.data.message || "Profile updated successfully");
+      const res = await api.put("/auth/me", payload);
+      const data = res.data?.data;
+      if (data?.accessToken) {
+        setAccessToken(data.accessToken);
+      }
+      if (data?.user && setUser) {
+        setUser(data.user);
+      }
+
+      toast.success(data?.message || "Profile updated successfully");
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
           "Failed to update profile. Please try again.",
       );
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -260,14 +304,15 @@ const BasicInfoChangeTab = () => {
           </div>
 
           {/* Save Button */}
-          <div className="flex lg:justify-end justify-center  pt-4">
+          <div className="flex lg:justify-end justify-center pt-4">
             <button
               onClick={handleSave}
+              disabled={saving || uploading}
               type="button"
-              className="px-6 py-2 bg-gradient-to-r from-[#5b47fb] via-[#4346e8] to-[#2563eb] rounded-lg font-semibold font-inter transition-all flex items-center gap-2 "
+              className="px-6 py-2 bg-gradient-to-r from-[#5b47fb] via-[#4346e8] to-[#2563eb] rounded-lg font-semibold font-inter transition-all flex items-center gap-2 cursor-pointer disabled:opacity-60"
             >
               <IoSaveOutline size={20} />
-              Save Changes
+              {uploading ? "Uploading..." : saving ? "Saving..." : "Save Changes"}
             </button>
           </div>
         </div>

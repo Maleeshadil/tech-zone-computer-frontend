@@ -60,9 +60,9 @@ const TestimonialsSection = () => {
     <section className="bg-[#060c1a] py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-white font-cormorant">
+          <h2 className="text-lg md:text-2xl font-bold text-white font-inter">
             What Our{" "}
-            <span className="home-header-section-h1">Customers Say</span>
+            <span className="home-header-section-h1 font-cormorant">Customers Say</span>
           </h2>
           <p className="text-gray-400 mt-2 text-base font-inter">
             Hear from our satisfied customers who have experienced the Tech Zone

@@ -7,9 +7,10 @@ import api from "../utils/api";
 import toast from "react-hot-toast";
 
 const PasswordChangeTab = () => {
-  const [showCurrentPassword, setShowCurrentPassword] = useState(true);
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState({});
   const [formData, setFormData] = useState({
     currentPassword: "",
@@ -33,6 +34,7 @@ const PasswordChangeTab = () => {
 
   const handleUpdate = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
     const validationError = validatePasswordChange(formData);
 
@@ -42,13 +44,21 @@ const PasswordChangeTab = () => {
     }
 
     try {
+      setSubmitting(true);
       const res = await api.put("/auth/change-password", formData);
       toast.success(res.data.message || "Password updated successfully");
+      setFormData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
           "Failed to update password. Please try again.",
       );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -86,6 +96,7 @@ const PasswordChangeTab = () => {
                 <input
                   type={showCurrentPassword ? "text" : "password"}
                   name="currentPassword"
+                  value={formData.currentPassword}
                   placeholder="Current password"
                   onChange={handleInputChange}
                   className="w-full bg-transparent border border-white/10 rounded-lg px-12 py-3 text-white font-inter placeholder:text-white/10 placeholder:font-inter text-sm focus:outline-none focus:border-blue-500 transition-colors"
@@ -122,6 +133,7 @@ const PasswordChangeTab = () => {
                 <input
                   type={showNewPassword ? "text" : "password"}
                   name="newPassword"
+                  value={formData.newPassword}
                   placeholder="New password"
                   onChange={handleInputChange}
                   className="w-full bg-transparent border border-white/10 rounded-lg px-12 py-3 text-white font-inter placeholder:text-white/10 placeholder:font-inter text-sm focus:outline-none focus:border-blue-500 transition-colors"
@@ -158,6 +170,7 @@ const PasswordChangeTab = () => {
                 <input
                   type={showConfirmPassword ? "text" : "password"}
                   name="confirmPassword"
+                  value={formData.confirmPassword}
                   placeholder="Confirm new password"
                   onChange={handleInputChange}
                   className="w-full bg-transparent border border-white/10 rounded-lg px-12 py-3 text-white font-inter placeholder:text-white/10 placeholder:font-inter text-sm focus:outline-none focus:border-blue-500 transition-colors"

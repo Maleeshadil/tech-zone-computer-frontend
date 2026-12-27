@@ -16,6 +16,7 @@ import {
 import { getMaskedCard, getCardBrand } from "../data/paymentMethods.js";
 import { useCart } from "../context/useCart.js";
 import { useAuthContext } from "../context/useAuthContext.js";
+import { useStoreSettings } from "../context/useStoreSettings.js";
 import api from "../utils/api.js";
 
 const REQUIRED_SHIPPING_FIELDS = [
@@ -35,6 +36,7 @@ const CheckoutPage = () => {
   const buyNowItem = location.state?.buyNowItem || null;
   const { selectedItems, subtotal: cartSubtotal, clearCart } = useCart();
   const { user } = useAuthContext();
+  const { settings } = useStoreSettings();
 
   const checkoutItems = useMemo(
     () => (buyNowItem ? [buyNowItem] : selectedItems),
@@ -125,9 +127,70 @@ const CheckoutPage = () => {
     }));
   }, [user]);
 
-  const selectedDeliveryMethod =
+  const shippingCfg = settings?.shipping || {};
+  const paymentCfg = settings?.payment || {};
+
+  // Auto-select enabled delivery method if current is disabled
+  useEffect(() => {
+    const stdEnabled = shippingCfg.standardEnabled !== false;
+    const expEnabled = shippingCfg.expressEnabled !== false;
+    if (deliveryMethodId === "standard" && !stdEnabled && expEnabled) {
+      setDeliveryMethodId("express");
+    } else if (deliveryMethodId === "express" && !expEnabled && stdEnabled) {
+      setDeliveryMethodId("standard");
+    }
+  }, [
+    deliveryMethodId,
+    shippingCfg.standardEnabled,
+    shippingCfg.expressEnabled,
+  ]);
+
+  // Auto-select enabled payment method if current is disabled
+  useEffect(() => {
+    const enabledMap = {
+      card: paymentCfg.cardEnabled !== false,
+      ezcash: paymentCfg.ezcashEnabled !== false,
+      bank: paymentCfg.bankTransferEnabled !== false,
+      cod: paymentCfg.codEnabled !== false,
+    };
+    if (!enabledMap[paymentMethod]) {
+      const firstEnabled = Object.keys(enabledMap).find((k) => enabledMap[k]);
+      if (firstEnabled) setPaymentMethod(firstEnabled);
+    }
+  }, [
+    paymentMethod,
+    paymentCfg.cardEnabled,
+    paymentCfg.ezcashEnabled,
+    paymentCfg.bankTransferEnabled,
+    paymentCfg.codEnabled,
+  ]);
+
+  const baseDeliveryMethod =
     DELIVERY_METHODS.find((m) => m.id === deliveryMethodId) ||
     DEFAULT_DELIVERY_METHOD;
+
+  const isFreeStandard =
+    baseDeliveryMethod.id === "standard" &&
+    Boolean(shippingCfg.freeShippingEnabled) &&
+    checkoutSubtotal >= Number(shippingCfg.freeShippingThreshold || 0);
+
+  const selectedDeliveryMethod = {
+    ...baseDeliveryMethod,
+    label:
+      baseDeliveryMethod.id === "express"
+        ? shippingCfg.expressLabel || baseDeliveryMethod.label
+        : shippingCfg.standardLabel || baseDeliveryMethod.label,
+    sub:
+      baseDeliveryMethod.id === "express"
+        ? shippingCfg.expressEta || baseDeliveryMethod.sub
+        : shippingCfg.standardEta || baseDeliveryMethod.sub,
+    price:
+      baseDeliveryMethod.id === "express"
+        ? Number(shippingCfg.expressFee ?? baseDeliveryMethod.price)
+        : isFreeStandard
+        ? 0
+        : Number(shippingCfg.standardFee ?? baseDeliveryMethod.price),
+  };
 
   const validateShipping = () => {
     for (const [key, label] of REQUIRED_SHIPPING_FIELDS) {
@@ -309,6 +372,7 @@ const CheckoutPage = () => {
                   selected={deliveryMethodId}
                   onSelect={setDeliveryMethodId}
                   onContinue={handleContinueToPayment}
+                  subtotal={checkoutSubtotal}
                 />
               </>
             )}

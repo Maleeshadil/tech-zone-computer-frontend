@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FiArrowLeft, FiArrowRight, FiShield, FiHelpCircle, FiCreditCard } from "react-icons/fi";
 import { BsBank2, BsCashCoin } from "react-icons/bs";
 import { getCardBrand } from "../../data/paymentMethods.js";
+import { useStoreSettings } from "../../context/useStoreSettings.js";
 
 const inputClass =
   "w-full rounded-xl border border-[#2a2a3e] bg-[#13132a] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-purple-500 transition";
@@ -77,6 +78,16 @@ const PaymentMethod = ({
   onBack,
   onContinue,
 }) => {
+  const { settings } = useStoreSettings();
+  const paymentCfg = settings?.payment || {};
+
+  const enabledMap = {
+    card: paymentCfg.cardEnabled !== false,
+    ezcash: paymentCfg.ezcashEnabled !== false,
+    bank: paymentCfg.bankTransferEnabled !== false,
+    cod: paymentCfg.codEnabled !== false,
+  };
+
   const [internalSelected, setInternalSelected] = useState("card");
   const [internalCardDetails, setInternalCardDetails] = useState(defaultCardDetails);
 
@@ -107,25 +118,39 @@ const PaymentMethod = ({
         {/* Left — payment options */}
         <div className="space-y-3">
           {paymentOptions.map((opt) => {
-            const isSelected = selected === opt.id;
+            const isEnabled = enabledMap[opt.id];
+            const isSelected = selected === opt.id && isEnabled;
             return (
               <button
                 type="button"
                 key={opt.id}
-                onClick={() => handleSelect(opt.id)}
-                className={`w-full flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition cursor-pointer
-                  ${isSelected ? "border-purple-500 bg-[#1a0a3e]" : "border-[#2a2a3e] bg-[#13132a] hover:border-purple-500/40"}`}
+                disabled={!isEnabled}
+                onClick={() => isEnabled && handleSelect(opt.id)}
+                className={`w-full flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition ${
+                  !isEnabled
+                    ? "border-[#2a2a3e]/60 bg-[#13132a]/50 opacity-45 cursor-not-allowed"
+                    : isSelected
+                    ? "border-purple-500 bg-[#1a0a3e] cursor-pointer"
+                    : "border-[#2a2a3e] bg-[#13132a] hover:border-purple-500/40 cursor-pointer"
+                }`}
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2
-                      ${isSelected ? "border-purple-500" : "border-[#3a3a5e]"}`}
+                    className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${
+                      isSelected ? "border-purple-500" : "border-[#3a3a5e]"
+                    }`}
                   >
-                    {isSelected && <div className="h-2.5 w-2.5 rounded-full bg-purple-500" />}
+                    {isSelected && (
+                      <div className="h-2.5 w-2.5 rounded-full bg-purple-500" />
+                    )}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-white">{opt.label}</p>
-                    <p className="text-xs text-gray-500 mt-0.5">{opt.sub}</p>
+                    <p className="text-sm font-semibold text-white">
+                      {opt.label}
+                    </p>
+                    <p className="text-xs text-gray-500 mt-0.5">
+                      {isEnabled ? opt.sub : "Currently Unavailable"}
+                    </p>
                   </div>
                 </div>
                 <div className="flex-shrink-0 ml-3">{opt.icon}</div>
@@ -225,10 +250,29 @@ const PaymentMethod = ({
         {selected === "bank" && (
           <div className="rounded-xl border border-[#2a2a3e] bg-[#13132a] p-5 space-y-2">
             <p className="text-sm font-semibold text-white">Bank Transfer Details</p>
-            <p className="text-xs text-gray-400">Bank: <span className="text-white">Commercial Bank of Ceylon</span></p>
-            <p className="text-xs text-gray-400">Account Name: <span className="text-white">Tech Zone Pvt Ltd</span></p>
-            <p className="text-xs text-gray-400">Account No: <span className="text-white">1234567890</span></p>
-            <p className="text-xs text-gray-400">Branch: <span className="text-white">Colombo 03</span></p>
+            <p className="text-xs text-gray-400">
+              Bank:{" "}
+              <span className="text-white">
+                {paymentCfg.bankName || "Commercial Bank of Ceylon"}
+              </span>
+            </p>
+            <p className="text-xs text-gray-400">
+              Account Name:{" "}
+              <span className="text-white">
+                {paymentCfg.accountName || "Tech Zone Computer Solutions"}
+              </span>
+            </p>
+            <p className="text-xs text-gray-400">
+              Account No:{" "}
+              <span className="text-white">
+                {paymentCfg.accountNumber || "100023456789"}
+              </span>
+            </p>
+            {paymentCfg.bankBranch && (
+              <p className="text-xs text-gray-400">
+                Branch: <span className="text-white">{paymentCfg.bankBranch}</span>
+              </p>
+            )}
           </div>
         )}
 

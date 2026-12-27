@@ -6,7 +6,7 @@ const categories = [
   { label: "Graphics Cards", image: "/categories/gpu.jpg",         query: "GPU" },
   { label: "Headphones",     image: "/categories/headphones.jpg",  query: "Headphone" },
   { label: "Keyboards",      image: "/categories/keyboard.jpg",    query: "Keyboard" },
-  { label: "Mice",           image: "/categories/mouse.jpg",       query: "Mouse" },
+  { label: "Mouse",           image: "/categories/mouse.jpg",       query: "Mouse" },
   { label: "Storage",        image: "/categories/storage.jpg",     query: "Storage" },
   { label: "Accessories",    image: "/categories/accessories.jpg", query: "Accessory" },
 ];
@@ -16,8 +16,8 @@ const CategorySection = () => {
     <section className="bg-[#060c1a] py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-white font-cormorant">
-            Shop by <span className="home-header-section-h1">Category</span>
+          <h2 className="text-lg md:text-2xl font-bold text-white font-inter">
+            Shop by <span className="home-header-section-h1 font-cormorant">Category</span>
           </h2>
           <p className="text-gray-400 mt-2 text-base font-inter">
             Find exactly what you need from our wide range of categories

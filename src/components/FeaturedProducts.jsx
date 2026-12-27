@@ -22,8 +22,8 @@ const FeaturedProducts = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex items-end justify-between mb-10">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white font-cormorant">
-              Featured <span className="home-header-section-h1">Products</span>
+            <h2 className="text-lg md:text-2xl font-bold text-white font-inter">
+              Featured <span className="home-header-section-h1 font-cormorant">Products</span>
             </h2>
             <p className="text-gray-400 mt-2 text-base font-inter">
               Handpicked top-performing gear for every setup

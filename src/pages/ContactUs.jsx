@@ -12,32 +12,7 @@ import { IoHelpCircleOutline } from "react-icons/io5";
 import { IoChevronDown } from "react-icons/io5";
 import { IoHeadsetOutline } from "react-icons/io5";
 import { FaWhatsapp } from "react-icons/fa";
-const contactInfo = [
-  {
-    icon: <IoLocationOutline size={20} aria-hidden="true" />,
-    title: "Address",
-    type: "text",
-    details: ["123 Tech Street,", "Digital City, Sri Lanka"],
-  },
-  {
-    icon: <LuPhone size={20} aria-hidden="true" />,
-    title: "Phone",
-    type: "tel",
-    details: ["+94 11 234 5678", "+94 77 123 4567"],
-  },
-  {
-    icon: <MdOutlineMailOutline size={20} aria-hidden="true" />,
-    title: "Email",
-    type: "mailto",
-    details: ["info@techzone.lk", "support@techzone.lk"],
-  },
-  {
-    icon: <TbClockHour3 size={20} aria-hidden="true" />,
-    title: "Working Hours",
-    type: "text",
-    details: ["Mon - Sat: 9AM - 6PM", "Sunday: Closed"],
-  },
-];
+import { useStoreSettings } from "../context/useStoreSettings.js";
 
 const faqData = [
   {
@@ -59,7 +34,41 @@ const faqData = [
 ];
 
 const ContactUs = () => {
+  const { settings } = useStoreSettings();
   const [openFaq, setOpenFaq] = useState(null);
+
+  const contact = settings?.contact || {};
+  const contactInfo = [
+    {
+      icon: <IoLocationOutline size={20} aria-hidden="true" />,
+      title: "Address",
+      type: "text",
+      details: [
+        contact.streetAddress || "123 Tech Street, Digital City",
+        [contact.city, contact.district, contact.postalCode]
+          .filter(Boolean)
+          .join(", ") || "Colombo, Sri Lanka",
+      ],
+    },
+    {
+      icon: <LuPhone size={20} aria-hidden="true" />,
+      title: "Phone",
+      type: "tel",
+      details: [contact.hotline, contact.whatsapp].filter(Boolean),
+    },
+    {
+      icon: <MdOutlineMailOutline size={20} aria-hidden="true" />,
+      title: "Email",
+      type: "mailto",
+      details: [contact.supportEmail, contact.salesEmail].filter(Boolean),
+    },
+    {
+      icon: <TbClockHour3 size={20} aria-hidden="true" />,
+      title: "Working Hours",
+      type: "text",
+      details: [contact.workingHours || "Mon-Sat : 9:00 AM - 6:00 PM"],
+    },
+  ];
 
   const toggleFaq = (index) => {
     setOpenFaq(openFaq === index ? null : index);
