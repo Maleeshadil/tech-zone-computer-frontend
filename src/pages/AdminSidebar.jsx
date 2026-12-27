@@ -275,7 +275,7 @@ const AdminSidebar = () => {
             {/* Bottom Section */}
 
             <div className=" mt-auto pt-4 border-t border-white/10 ">
-              <div className="flex items-center gap-3 bg-[#0e1624] p-3 rounded-xl">
+              <div className="flex items-center gap-3 bg-[#051332] p-3 rounded-xl">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-purple-400 flex items-center justify-center text-white font-semibold">
                   <CgProfile className="w-full h-full" />
                 </div>

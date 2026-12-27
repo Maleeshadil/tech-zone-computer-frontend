@@ -11,10 +11,12 @@ import { CiLock } from "react-icons/ci";
 import { BiSupport } from "react-icons/bi";
 import { MdOutlineMail } from "react-icons/md";
 import { BiShoppingBag } from "react-icons/bi";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
   const { login, googleLog } = useAuthContext();
@@ -160,12 +162,24 @@ const LoginPage = () => {
               size={20}
             />
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full p-3 pl-12 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
+              className="w-full p-3 pl-12 pr-11 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
             />
+            <button
+              type="button"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737D96] hover:text-white transition-colors cursor-pointer"
+            >
+              {showPassword ? (
+                <AiOutlineEye size={20} />
+              ) : (
+                <AiOutlineEyeInvisible size={20} />
+              )}
+            </button>
           </div>
           <p className=" w-[85%] lg:w-3/4 mb-6 text-sm font-cormorant font-semibold text-right text-white ">
             Forget password?{" "}

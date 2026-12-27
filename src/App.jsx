@@ -62,46 +62,48 @@ function App() {
             </Route>
           </Route>
           {/* Admin Layout */} {/* ADMIN ONLY */}
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="users" element={<AdminCustomersPage />} />
-            <Route path="customers" element={<AdminCustomersPage />} />
-            <Route path="products" element={<AdminProductPage />} />
-            <Route path="add-product" element={<AdminAddProductPage />} />
-            <Route
-              path="edit-product/:productId"
-              element={<AdminEditProductPage />}
-            />
-            <Route path="orders" element={<AdminOrderPage />} />
-            <Route path="promotions/coupons" element={<AdminCouponsPage />} />
-            <Route
-              path="promotions/coupons/create"
-              element={<AdminCreateCouponPage />}
-            />
-            <Route
-              path="promotions/coupons/edit/:id"
-              element={<AdminCreateCouponPage />}
-            />
-            <Route
-              path="promotions/discounts"
-              element={<AdminDiscountsPage />}
-            />
-            <Route
-              path="promotions/discounts/create"
-              element={<AdminCreateDiscountPage />}
-            />
-            <Route
-              path="promotions/discounts/edit/:id"
-              element={<AdminCreateDiscountPage />}
-            />
-            <Route path="reports" element={<AdminReportsPage />} />
-            <Route path="reviews" element={<AdminReviewsPage />} />
-            <Route path="settings" element={<AdminSettingsPage />} />
-            <Route
-              path="products/edit/:id"
-              element={<AdminEditProductPage />}
-            />
+          <Route element={<AdminRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="users" element={<AdminCustomersPage />} />
+              <Route path="customers" element={<AdminCustomersPage />} />
+              <Route path="products" element={<AdminProductPage />} />
+              <Route path="add-product" element={<AdminAddProductPage />} />
+              <Route
+                path="edit-product/:productId"
+                element={<AdminEditProductPage />}
+              />
+              <Route path="orders" element={<AdminOrderPage />} />
+              <Route path="promotions/coupons" element={<AdminCouponsPage />} />
+              <Route
+                path="promotions/coupons/create"
+                element={<AdminCreateCouponPage />}
+              />
+              <Route
+                path="promotions/coupons/edit/:id"
+                element={<AdminCreateCouponPage />}
+              />
+              <Route
+                path="promotions/discounts"
+                element={<AdminDiscountsPage />}
+              />
+              <Route
+                path="promotions/discounts/create"
+                element={<AdminCreateDiscountPage />}
+              />
+              <Route
+                path="promotions/discounts/edit/:id"
+                element={<AdminCreateDiscountPage />}
+              />
+              <Route path="reports" element={<AdminReportsPage />} />
+              <Route path="reviews" element={<AdminReviewsPage />} />
+              <Route path="settings" element={<AdminSettingsPage />} />
+              <Route
+                path="products/edit/:id"
+                element={<AdminEditProductPage />}
+              />
+            </Route>
           </Route>
           {/* Main Layout */}
           {/* PUBLIC MAIN SITE */}

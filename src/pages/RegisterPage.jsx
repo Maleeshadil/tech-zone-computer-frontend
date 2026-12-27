@@ -14,10 +14,13 @@ import { AiOutlineSafety } from "react-icons/ai";
 import { LiaShippingFastSolid } from "react-icons/lia";
 import { BiSupport } from "react-icons/bi";
 import { HiOutlineUsers } from "react-icons/hi";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import api from "../utils/api.js";
 
 
 const RegisterPage = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -264,13 +267,25 @@ const RegisterPage = () => {
                   <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
 
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     name="password"
                     placeholder="Enter password"
                     value={formData.password}
                     onChange={handleChange}
-                    className="w-full h-12 p-3 pl-12 bg-transparent text-sm border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    className="w-full h-12 p-3 pl-12 pr-11 bg-transparent text-sm border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
                   />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737D96] hover:text-white transition-colors cursor-pointer"
+                  >
+                    {showPassword ? (
+                      <AiOutlineEye size={20} />
+                    ) : (
+                      <AiOutlineEyeInvisible size={20} />
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
@@ -285,13 +300,29 @@ const RegisterPage = () => {
                 <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] text-lg" />
 
                 <input
-                  type="password"
+                  type={showConfirmPassword ? "text" : "password"}
                   name="confirmPassword"
                   placeholder="Confirm password"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  className="w-full h-12 p-3 pl-12 bg-transparent text-sm border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  className="w-full h-12 p-3 pl-12 pr-11 bg-transparent text-sm border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
                 />
+                <button
+                  type="button"
+                  aria-label={
+                    showConfirmPassword
+                      ? "Hide confirm password"
+                      : "Show confirm password"
+                  }
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737D96] hover:text-white transition-colors cursor-pointer"
+                >
+                  {showConfirmPassword ? (
+                    <AiOutlineEye size={20} />
+                  ) : (
+                    <AiOutlineEyeInvisible size={20} />
+                  )}
+                </button>
               </div>
             </div>
           </div>
@@ -346,13 +377,25 @@ const RegisterPage = () => {
             <div className="w-[85%] relative mb-6">
               <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 name="password"
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full p-3 pl-10  bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
+                className="w-full p-3 pl-10 pr-11 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
               />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737D96] hover:text-white transition-colors cursor-pointer"
+              >
+                {showPassword ? (
+                  <AiOutlineEye size={20} />
+                ) : (
+                  <AiOutlineEyeInvisible size={20} />
+                )}
+              </button>
             </div>
             <p className="block text-white text-xs font-medium font-inter mb-2 justify-start w-[85%] tracking-[1px]">
               CONFIRM PASSWORD
@@ -360,13 +403,29 @@ const RegisterPage = () => {
             <div className="w-[85%] relative mb-6">
               <TbLockPassword className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737D96] size={20}" />
               <input
-                type="password"
+                type={showConfirmPassword ? "text" : "password"}
                 name="confirmPassword"
                 placeholder="Enter again your password"
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                className="w-full p-3 pl-10  bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
+                className="w-full p-3 pl-10 pr-11 bg-transparent font-inter placeholder:font-inter text-sm  border border-white/30 rounded-lg text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-transparent transition-all duration-300 shadow-lg"
               />
+              <button
+                type="button"
+                aria-label={
+                  showConfirmPassword
+                    ? "Hide confirm password"
+                    : "Show confirm password"
+                }
+                onClick={() => setShowConfirmPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737D96] hover:text-white transition-colors cursor-pointer"
+              >
+                {showConfirmPassword ? (
+                  <AiOutlineEye size={20} />
+                ) : (
+                  <AiOutlineEyeInvisible size={20} />
+                )}
+              </button>
             </div>
           </div>
           <button
