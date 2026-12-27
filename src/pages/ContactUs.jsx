@@ -44,10 +44,10 @@ const ContactUs = () => {
       title: "Address",
       type: "text",
       details: [
-        contact.streetAddress || "123 Tech Street, Digital City",
+        contact.streetAddress || "324, 1st Floor, Unity Plaza. Colombo 04, Sri Lanka",
         [contact.city, contact.district, contact.postalCode]
           .filter(Boolean)
-          .join(", ") || "Colombo, Sri Lanka",
+          .join(", ") ,
       ],
     },
     {

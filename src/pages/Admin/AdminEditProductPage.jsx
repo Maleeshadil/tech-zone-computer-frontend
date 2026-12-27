@@ -185,7 +185,7 @@ const AdminEditProductPage = () => {
       let newUploadedUrls = [];
       if (newImageFiles.length > 0) {
         newUploadedUrls = await Promise.all(
-          newImageFiles.map((file) => mediaUpload(file)),
+          newImageFiles.map((file) => mediaUpload(file, { standardize: true })),
         );
       }
 
@@ -397,6 +397,9 @@ const AdminEditProductPage = () => {
               <label className="text-xs font-semibold tracking-wide text-slate-300 flex items-center gap-1.5">
                 <FiImage size={14} className="text-purple-400" />
                 Images
+                <span className="ml-2 rounded-md border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-300">
+                  800×600 (4:3) • WebP Optimized
+                </span>
               </label>
               <span className="text-xs text-slate-400">
                 {existingImages.length} existing + {newImageFiles.length} new{" "}

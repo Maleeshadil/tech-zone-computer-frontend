@@ -32,17 +32,21 @@ const HomeProductCard = ({ product }) => {
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#0f2040] bg-gradient-to-b from-[#0b1627] to-[#060e1c] shadow-lg hover:border-blue-500/40 hover:shadow-blue-900/20 hover:shadow-xl transition-all duration-300"
     >
       {/* Image */}
-      <div className="relative w-full h-[200px] sm:h-[220px] overflow-hidden bg-[#080f1e]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#070E1D] p-2">
         <img
           src={product.images[0]}
           alt={product.name}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
         />
         {product.images[1] && (
           <img
             src={product.images[1]}
             alt={product.name}
-            className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-contain p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           />
         )}
 
@@ -63,11 +67,10 @@ const HomeProductCard = ({ product }) => {
           }
           aria-pressed={wishlisted}
           onClick={handleWishlist}
-          className={`absolute top-3 right-3 backdrop-blur-sm border rounded-full p-1.5 transition-all cursor-pointer ${
-            wishlisted
-              ? "bg-rose-500/20 border-rose-400/70 text-rose-400"
-              : "bg-[#0b1627]/80 border-white/10 text-gray-300 hover:border-red-400/50 hover:text-red-400"
-          }`}
+          className={`absolute top-3 right-3 backdrop-blur-sm border rounded-full p-1.5 transition-all cursor-pointer ${wishlisted
+            ? "bg-rose-500/20 border-rose-400/70 text-rose-400"
+            : "bg-[#0b1627]/80 border-white/10 text-gray-300 hover:border-red-400/50 hover:text-red-400"
+            }`}
         >
           {wishlisted ? <FaHeart size={16} /> : <CiHeart size={18} />}
         </button>

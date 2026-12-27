@@ -29,11 +29,13 @@ const ProductListCard = ({ product }) => {
   return (
     <article className="group relative flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0E172D] via-[#091224] to-[#060D1A] p-4 sm:p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-300 hover:border-[#6c63ff]/55 hover:shadow-[0_14px_30px_-12px_rgba(91,71,251,0.3)]">
       {/* Image Container with Badge and Wishlist */}
-      <div className="relative w-full sm:w-44 md:w-52 h-48 sm:h-44 shrink-0 rounded-xl overflow-hidden bg-[#070E1D] flex items-center justify-center">
+      <div className="relative w-full sm:w-52 aspect-[4/3] shrink-0 rounded-xl overflow-hidden bg-[#070E1D] flex items-center justify-center p-2">
         <img
           src={product.images[0]}
           alt={product.name}
-          className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
         />
         {badge && (
           <span
@@ -51,11 +53,10 @@ const ProductListCard = ({ product }) => {
           }
           aria-pressed={wishlisted}
           onClick={handleWishlist}
-          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 active:scale-95 ${
-            wishlisted
-              ? "border-rose-400/70 bg-rose-500/20 text-rose-400 shadow-[0_0_14px_rgba(244,63,94,0.35)]"
-              : "border-white/15 bg-[#080E1F]/80 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/20 hover:text-rose-400"
-          }`}
+          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 active:scale-95 ${wishlisted
+            ? "border-rose-400/70 bg-rose-500/20 text-rose-400 shadow-[0_0_14px_rgba(244,63,94,0.35)]"
+            : "border-white/15 bg-[#080E1F]/80 text-slate-300 hover:border-rose-400/60 hover:bg-rose-500/20 hover:text-rose-400"
+            }`}
         >
           {wishlisted ? <FaHeart size={14} /> : <CiHeart size={18} />}
         </button>
