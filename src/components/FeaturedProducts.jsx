@@ -1,21 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { IoIosArrowForward } from "react-icons/io";
 import HomeProductCard from "./HomeProductCard";
 import api from "../utils/api";
 import ThreeDotsAnimation from "./ThreeDotsAnimation";
+import { useRealtimeEvent } from "../utils/useRealtimeEvent.js";
 
 const FeaturedProducts = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const fetchFeatured = useCallback(() => {
     api
       .get("/products", { params: { limit: 8, sortBy: "newest" } })
       .then((res) => setProducts(res.data.data || []))
       .catch(() => setProducts([]))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    fetchFeatured();
+  }, [fetchFeatured]);
+
+  useRealtimeEvent("products:updated", fetchFeatured);
 
   return (
     <section className="bg-[#080E1F] py-16 px-4">

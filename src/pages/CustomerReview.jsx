@@ -17,6 +17,7 @@ import { FiSend, FiEdit2, FiTrash2, FiPackage, FiShoppingBag } from "react-icons
 import api from "../utils/api.js";
 import { useAuthContext } from "../context/useAuthContext.js";
 import ThreeDotsAnimation from "../components/ThreeDotsAnimation.jsx";
+import { useRealtimeEvent } from "../utils/useRealtimeEvent.js";
 
 const formatReviewDate = (dateValue) => {
   if (!dateValue) return "";
@@ -167,6 +168,12 @@ const CustomerReview = () => {
   useEffect(() => {
     fetchCustomerReviewData();
   }, [fetchCustomerReviewData]);
+
+  useRealtimeEvent("reviews:updated", () => {
+    fetchStats();
+    fetchReviews();
+    fetchCustomerReviewData();
+  });
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();

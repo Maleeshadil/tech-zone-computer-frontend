@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import { useRealtimeEvent } from "../utils/useRealtimeEvent.js";
 import { FiHeart, FiShare2, FiShoppingCart } from "react-icons/fi";
 import { FaHeart } from "react-icons/fa";
 import { AiFillStar } from "react-icons/ai";
@@ -28,46 +29,61 @@ const ProductOverview = () => {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("overview");
 
-  useEffect(() => {
-    const fetchProductAndRelated = async () => {
-      try {
-        setLoading(true);
-        // Fetch current product
-        const productRes = await api.get(`/products/id/${id}`);
-        const productData = productRes.data.data;
-        setProduct(productData);
-        if (productData.images && productData.images.length > 0) {
-          setActiveImage(productData.images[0]);
-        }
-
-        // Fetch all products to find related ones
-        const allProductsRes = await api.get("/products");
-        const allProducts = allProductsRes.data.data || [];
-
-        // Filter related products (same category, excluding current product)
-        const filtered = allProducts.filter(
-          (p) => p.category === productData.category && p._id !== productData._id
+  const fetchProductAndRelated = useCallback(async () => {
+    try {
+      // Fetch current product
+      const productRes = await api.get(`/products/id/${id}`);
+      const productData = productRes.data.data;
+      setProduct(productData);
+      if (productData.images && productData.images.length > 0) {
+        setActiveImage((prev) =>
+          prev && productData.images.includes(prev)
+            ? prev
+            : productData.images[0],
         );
-        setRelatedProducts(filtered.slice(0, 4));
-
-        try {
-          const revRes = await api.get(`/reviews/product/${id}`);
-          if (revRes.data?.data) {
-            setProductReviews(revRes.data.data);
-          }
-        } catch {
-          setProductReviews({ reviews: [], totalReviews: 0, averageRating: 0 });
-        }
-      } catch (error) {
-        console.error("Failed to fetch product details:", error);
-        toast.error("Failed to load product details.");
-      } finally {
-        setLoading(false);
       }
-    };
 
-    fetchProductAndRelated();
+      // Fetch all products to find related ones
+      const allProductsRes = await api.get("/products");
+      const allProducts = allProductsRes.data.data || [];
+
+      const filtered = allProducts.filter(
+        (p) => p.category === productData.category && p._id !== productData._id,
+      );
+      setRelatedProducts(filtered.slice(0, 4));
+
+      try {
+        const revRes = await api.get(`/reviews/product/${id}`);
+        if (revRes.data?.data) {
+          setProductReviews(revRes.data.data);
+        }
+      } catch {
+        setProductReviews({ reviews: [], totalReviews: 0, averageRating: 0 });
+      }
+    } catch (error) {
+      console.error("Failed to fetch product details:", error);
+      toast.error("Failed to load product details.");
+    } finally {
+      setLoading(false);
+    }
   }, [id]);
+
+  useEffect(() => {
+    setLoading(true);
+    fetchProductAndRelated();
+  }, [fetchProductAndRelated]);
+
+  useRealtimeEvent("products:updated", fetchProductAndRelated);
+  useRealtimeEvent("reviews:updated", async () => {
+    try {
+      const revRes = await api.get(`/reviews/product/${id}`);
+      if (revRes.data?.data) {
+        setProductReviews(revRes.data.data);
+      }
+    } catch {
+      // Ignore
+    }
+  });
 
   if (loading) {
     return (

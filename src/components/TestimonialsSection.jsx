@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
 import { FiEdit3, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import api from "../utils/api.js";
+import { useRealtimeEvent } from "../utils/useRealtimeEvent.js";
 
 const getInitials = (user) => {
   const first = user?.firstName?.[0] || "";
@@ -22,23 +23,24 @@ const TestimonialsSection = () => {
   const [loading, setLoading] = useState(true);
   const [startIndex, setStartIndex] = useState(0);
 
-  useEffect(() => {
-    const fetchApprovedReviews = async () => {
-      try {
-        setLoading(true);
-        const res = await api.get("/reviews", {
-          params: { page: 1, limit: 24 },
-        });
-        setReviews(res.data?.data || []);
-      } catch {
-        setReviews([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchApprovedReviews();
+  const fetchApprovedReviews = useCallback(async () => {
+    try {
+      const res = await api.get("/reviews", {
+        params: { page: 1, limit: 24 },
+      });
+      setReviews(res.data?.data || []);
+    } catch {
+      setReviews([]);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchApprovedReviews();
+  }, [fetchApprovedReviews]);
+
+  useRealtimeEvent("reviews:updated", fetchApprovedReviews);
 
   const canPrev = startIndex > 0;
   const canNext = startIndex + VISIBLE_COUNT < reviews.length;

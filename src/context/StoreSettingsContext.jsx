@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import api from "../utils/api.js";
+import { useRealtimeEvent } from "../utils/useRealtimeEvent.js";
 import {
   DEFAULT_PUBLIC_SETTINGS,
   StoreSettingsContext,
@@ -41,6 +42,8 @@ export const StoreSettingsProvider = ({ children }) => {
       cancelled = true;
     };
   }, []);
+
+  useRealtimeEvent("settings:updated", refreshSettings);
 
   return (
     <StoreSettingsContext.Provider value={{ settings, refreshSettings }}>

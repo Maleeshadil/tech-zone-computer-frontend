@@ -1,6 +1,7 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { IoSearchOutline } from "react-icons/io5";
 import { FiSliders } from "react-icons/fi";
+import { useRealtimeEvent } from "../utils/useRealtimeEvent.js";
 import ProductCard from "../components/ProductCard";
 import ProductBanner from "../components/ProductBanner";
 import ProductGrid from "../components/ProductGrid";
@@ -37,29 +38,30 @@ const ProductsPage = () => {
   const [availability, setAvailability] = useState({ inStock: true, outOfStock: true });
 
   // Fetch all products ONCE on mount for filter metadata/counts
-  useEffect(() => {
-    const fetchAllProductsForCounts = async () => {
-      try {
-        setLoadingCounts(true);
-        const response = await api.get("/products", { params: { all: true } });
-        const data = response.data.data || [];
-        setProductsData(data);
+  const fetchAllProductsForCounts = useCallback(async () => {
+    try {
+      const response = await api.get("/products", { params: { all: true } });
+      const data = response.data.data || [];
+      setProductsData(data);
 
-        // Dynamically set max price from products if any exist
-        if (data.length > 0) {
-          const maxPriceFound = Math.max(...data.map((p) => p.price));
-          setPriceRange(maxPriceFound > 0 ? maxPriceFound : 1000000);
-        }
-      } catch (error) {
-        console.error("Failed to fetch all products for counts:", error);
-        setProductsData([]);
-      } finally {
-        setLoadingCounts(false);
+      // Dynamically set max price from products if any exist
+      if (data.length > 0) {
+        const maxPriceFound = Math.max(...data.map((p) => p.price));
+        setPriceRange((prev) =>
+          prev === 1000000 ? (maxPriceFound > 0 ? maxPriceFound : 1000000) : prev,
+        );
       }
-    };
-
-    fetchAllProductsForCounts();
+    } catch (error) {
+      console.error("Failed to fetch all products for counts:", error);
+      setProductsData([]);
+    } finally {
+      setLoadingCounts(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchAllProductsForCounts();
+  }, [fetchAllProductsForCounts]);
 
   // Reset to page 1 when any filter changes
   useEffect(() => {
@@ -67,37 +69,42 @@ const ProductsPage = () => {
   }, [searchQuery, selectedCategory, priceRange, selectedBrands, availability, sortBy]);
 
   // Fetch paginated products from the backend when page or filters change
-  useEffect(() => {
-    const fetchPaginatedProducts = async () => {
-      try {
-        setGridLoading(true);
-        const params = {
-          page: currentPage,
-          limit: 9,
-          search: searchQuery || undefined,
-          category: selectedCategory !== "All" ? selectedCategory : undefined,
-          maxPrice: priceRange,
-          brands: selectedBrands.length > 0 ? selectedBrands.join(",") : undefined,
-          inStock: availability.inStock,
-          outOfStock: availability.outOfStock,
-          sortBy: sortBy,
-        };
-        const response = await api.get("/products", { params });
-        setPaginatedProducts(response.data.data || []);
-        setTotalPages(response.data.pagination?.totalPages || 1);
-        setTotalProducts(response.data.pagination?.total || 0);
-      } catch (error) {
-        console.error("Error fetching paginated products:", error);
-        setPaginatedProducts([]);
-        setTotalPages(1);
-        setTotalProducts(0);
-      } finally {
-        setGridLoading(false);
-      }
-    };
-
-    fetchPaginatedProducts();
+  const fetchPaginatedProducts = useCallback(async () => {
+    try {
+      setGridLoading(true);
+      const params = {
+        page: currentPage,
+        limit: 9,
+        search: searchQuery || undefined,
+        category: selectedCategory !== "All" ? selectedCategory : undefined,
+        maxPrice: priceRange,
+        brands: selectedBrands.length > 0 ? selectedBrands.join(",") : undefined,
+        inStock: availability.inStock,
+        outOfStock: availability.outOfStock,
+        sortBy: sortBy,
+      };
+      const response = await api.get("/products", { params });
+      setPaginatedProducts(response.data.data || []);
+      setTotalPages(response.data.pagination?.totalPages || 1);
+      setTotalProducts(response.data.pagination?.total || 0);
+    } catch (error) {
+      console.error("Error fetching paginated products:", error);
+      setPaginatedProducts([]);
+      setTotalPages(1);
+      setTotalProducts(0);
+    } finally {
+      setGridLoading(false);
+    }
   }, [currentPage, searchQuery, selectedCategory, priceRange, selectedBrands, availability, sortBy]);
+
+  useEffect(() => {
+    fetchPaginatedProducts();
+  }, [fetchPaginatedProducts]);
+
+  useRealtimeEvent("products:updated", () => {
+    fetchAllProductsForCounts();
+    fetchPaginatedProducts();
+  });
 
   // Dynamic max price
   const maxPrice = useMemo(() => {
