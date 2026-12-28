@@ -89,3 +89,12 @@ npm run preview
 # Run ESLint
 npm run lint
 ```
+
+---
+
+## Default Admin Panel Credentials
+
+Sign in at `/login` using the default administrator account to access `/admin/dashboard`:
+
+- **Email:** `admin@gmail.com`
+- **Password:** `admin123`
