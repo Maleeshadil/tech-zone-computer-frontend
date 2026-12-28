@@ -52,7 +52,9 @@ const HomeProductCard = ({ product }) => {
 
         {/* Badge */}
         {badge && (
-          <span className={`absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-md ${badge.className}`}>
+          <span
+            className={`absolute top-2 left-2 sm:top-3 sm:left-3 px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-xs font-bold rounded-md ${badge.className}`}
+          >
             {badge.text}
           </span>
         )}
@@ -67,49 +69,52 @@ const HomeProductCard = ({ product }) => {
           }
           aria-pressed={wishlisted}
           onClick={handleWishlist}
-          className={`absolute top-3 right-3 backdrop-blur-sm border rounded-full p-1.5 transition-all cursor-pointer ${wishlisted
-            ? "bg-rose-500/20 border-rose-400/70 text-rose-400"
-            : "bg-[#0b1627]/80 border-white/10 text-gray-300 hover:border-red-400/50 hover:text-red-400"
-            }`}
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 backdrop-blur-sm border rounded-full p-1 sm:p-1.5 transition-all cursor-pointer ${
+            wishlisted
+              ? "bg-rose-500/20 border-rose-400/70 text-rose-400"
+              : "bg-[#0b1627]/80 border-white/10 text-gray-300 hover:border-red-400/50 hover:text-red-400"
+          }`}
         >
-          {wishlisted ? <FaHeart size={16} /> : <CiHeart size={18} />}
+          {wishlisted ? <FaHeart size={14} /> : <CiHeart size={16} />}
         </button>
       </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 p-4 gap-2">
-        <p className="text-[10px] font-inter tracking-widest text-blue-400/70 uppercase">
+      <div className="flex flex-col flex-1 p-2.5 sm:p-4 gap-1.5 sm:gap-2 min-w-0">
+        <p className="truncate text-[9px] sm:text-[10px] font-inter tracking-widest text-blue-400/70 uppercase">
           {product.category}
         </p>
 
-        <h3 className="text-sm font-inter font-semibold text-[#e8eaf0] line-clamp-2 leading-snug">
+        <h3 className="min-h-[2.1rem] sm:min-h-[2.5rem] text-xs sm:text-sm font-inter font-semibold text-[#e8eaf0] line-clamp-2 leading-snug">
           {product.name}
         </h3>
 
         {/* Price */}
-        <div className="flex items-center gap-2 mt-1">
-          <span className="text-base font-bold text-white">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-0.5 sm:mt-1">
+          <span className="text-sm sm:text-base font-bold text-white">
             {getFormattedPrice(product.price)}
           </span>
           {product.labelledPrice > product.price && (
-            <span className="text-xs text-gray-500 line-through">
+            <span className="text-[11px] sm:text-xs text-gray-500 line-through">
               {getFormattedPrice(product.labelledPrice)}
             </span>
           )}
         </div>
 
         {/* Actions */}
-        <div className="mt-auto pt-3 flex gap-2">
+        <div className="mt-auto pt-2 sm:pt-3 flex items-center gap-1.5 sm:gap-2">
           <button
+            type="button"
+            aria-label={`Add ${product.name} to cart`}
             onClick={handleAddToCart}
-            className="flex items-center justify-center w-10 h-10 rounded-xl border border-[#10213c] text-gray-400 hover:border-blue-500 hover:text-blue-400 transition-all"
+            className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg sm:rounded-xl border border-[#10213c] text-gray-400 hover:border-blue-500 hover:text-blue-400 transition-all cursor-pointer"
           >
-            <BsCart3 size={17} />
+            <BsCart3 size={15} className="sm:w-[17px] sm:h-[17px]" />
           </button>
 
-          <span className="flex-1 flex items-center justify-center gap-1 home-shop-now-btn-bg rounded-xl py-2 text-sm font-inter font-medium text-white tracking-wide hover:opacity-90 transition-opacity">
+          <span className="flex-1 h-8 sm:h-10 flex items-center justify-center gap-1 home-shop-now-btn-bg rounded-lg sm:rounded-xl px-2 sm:px-3 text-[11px] sm:text-sm font-inter font-medium text-white tracking-wide whitespace-nowrap hover:opacity-90 transition-opacity">
             View Details
-            <IoIosArrowForward size={15} />
+            <IoIosArrowForward size={13} className="sm:w-[15px] sm:h-[15px]" />
           </span>
         </div>
       </div>
