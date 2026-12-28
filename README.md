@@ -27,6 +27,7 @@ Modern e-commerce storefront and Admin Dashboard for **Tech Zone Computer Soluti
 - **My Orders (`/my-orders`)**: Order history with status filtering, search, estimated delivery dates, and **Write Review** buttons for items delivered within 3–7 days.
 - **Account & Settings (`/settings`)**: Profile info & avatar upload, password change, logout, and account deletion.
 - **Header & Footer**: Live Wishlist dropdown, Cart badge, Profile dropdown, Mobile bottom navigation bar, dynamic Contact Info, and Stay Connected newsletter subscription.
+- **Real-Time Storefront Sync**: Uses a shared `EventSource` hook (`utils/useRealtimeEvent.js`) connected to `/api/events` so Admin updates to Products, Store Settings, and Review Approvals reflect across open storefront pages immediately without manual refresh.
 
 ### Admin Panel (`/admin`)
 - **Dashboard (`/admin/dashboard`)**: KPI cards with sparklines, interactive Sales Overview chart, Recent Orders, Top Selling Products, and Stock Alerts.
@@ -52,7 +53,7 @@ frontend/
     ├── layout/      # RootLayout, AuthLayout, AdminLayout
     ├── pages/       # Storefront pages & pages/Admin/ dashboard pages
     ├── routes/      # ProtectedRoute, PublicRoute, AdminRoute
-    ├── utils/       # api.js (Axios + refresh interceptor), mediaUpload.js, productImageProcessor.js, price-format.js
+    ├── utils/       # api.js (Axios + refresh interceptor), mediaUpload.js, productImageProcessor.js, price-format.js, useRealtimeEvent.js
     ├── validations/ # Form validation helpers
     ├── App.jsx      # Application route configuration
     └── main.jsx     # App entry point & context providers
